@@ -8,9 +8,9 @@ using System.Windows.Forms;
 
 namespace LibraryManagement
 {
-    public partial class MainForm : Form
+    public partial class Student : Form
     {
-        public MainForm()
+        public Student()
         {
             InitializeComponent();
         }

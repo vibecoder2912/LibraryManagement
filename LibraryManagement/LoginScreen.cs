@@ -139,10 +139,10 @@ namespace LibraryManagement
             using (var registerForm = new RegisterForm())
             {
                 DialogResult result = registerForm.ShowDialog(this);
-                
+
                 // Clear password field for security
                 passtb.Clear();
-                
+
                 // If user successfully registered, optionally pre-fill username
                 if (result == DialogResult.OK)
                 {
@@ -151,9 +151,19 @@ namespace LibraryManagement
                         MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             }
-            
+
             // Return focus to username field
             usernametb.Focus();
         }
+
+        private void forgetpasslb_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            using (var forgotForm = new ForgotPassword())
+            {
+                forgotForm.ShowDialog(this);
+            }
+        }
+
+        
     }
 }

@@ -43,6 +43,7 @@
             exitbtn = new Button();
             passtb = new TextBox();
             NoAcclb = new LinkLabel();
+            Forgetpasslb = new LinkLabel();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -199,6 +200,17 @@
             NoAcclb.Text = "Chưa có tài khoản?";
             NoAcclb.LinkClicked += linkLabel1_LinkClicked;
             // 
+            // Forgetpasslb
+            // 
+            Forgetpasslb.AutoSize = true;
+            Forgetpasslb.Location = new Point(69, 450);
+            Forgetpasslb.Name = "Forgetpasslb";
+            Forgetpasslb.Size = new Size(116, 20);
+            Forgetpasslb.TabIndex = 12;
+            Forgetpasslb.TabStop = true;
+            Forgetpasslb.Text = "Quên mật khẩu?";
+            Forgetpasslb.LinkClicked += forgetpasslb_LinkClicked;
+            // 
             // LoginScreen
             // 
             AcceptButton = Loginbtn;
@@ -208,6 +220,7 @@
             BackgroundImageLayout = ImageLayout.Stretch;
             CancelButton = exitbtn;
             ClientSize = new Size(782, 553);
+            Controls.Add(Forgetpasslb);
             Controls.Add(NoAcclb);
             Controls.Add(passtb);
             Controls.Add(exitbtn);
@@ -249,5 +262,6 @@
         private TextBox passtb;
         private LinkLabel linkLabel1;
         private LinkLabel NoAcclb;
+        private LinkLabel Forgetpasslb;
     }
 }
