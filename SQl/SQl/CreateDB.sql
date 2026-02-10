@@ -1,0 +1,72 @@
+-- Tạo Database mới
+IF DB_ID('LibraryManagement') IS NOT NULL
+    DROP DATABASE LibraryManagement;
+GO
+
+CREATE DATABASE LibraryManagement;
+GO
+
+USE LibraryManagement;
+GO
+
+-- =============================================
+-- PHẦN 1: TẠO CẤU TRÚC BẢNG
+-- =============================================
+
+-- Bảng 1: Vai trò (Roles)
+CREATE TABLE Roles (
+    RoleID INT PRIMARY KEY IDENTITY(1,1),
+    RoleName NVARCHAR(50) NOT NULL UNIQUE
+);
+GO
+
+-- Bảng 2: Tài khoản (Accounts)
+CREATE TABLE Accounts (
+    Username NVARCHAR(50) PRIMARY KEY,
+    Password NVARCHAR(255) NOT NULL, -- Trong thực tế nên mã hóa
+    RoleID INT NOT NULL,
+    Status NVARCHAR(20) DEFAULT N'Active' CHECK (Status IN (N'Active', N'Locked')),
+    CONSTRAINT FK_Accounts_Roles FOREIGN KEY (RoleID) REFERENCES Roles(RoleID)
+);
+GO
+
+-- Bảng 3: Người dùng (Users)
+CREATE TABLE Users (
+    UserID INT PRIMARY KEY IDENTITY(1,1),
+    FullName NVARCHAR(100) NOT NULL,
+    Email NVARCHAR(100),
+    Phone NVARCHAR(20),
+    UserType NVARCHAR(20) CHECK (UserType IN (N'Student', N'Lecturer')),
+    Username NVARCHAR(50) NOT NULL,
+    CONSTRAINT FK_Users_Accounts FOREIGN KEY (Username) REFERENCES Accounts(Username)
+);
+GO
+
+-- Bảng 4: Sách (Books)
+CREATE TABLE Books (
+    BookID INT PRIMARY KEY IDENTITY(1,1),
+    Title NVARCHAR(200) NOT NULL,
+    Author NVARCHAR(100) NOT NULL,
+    Category NVARCHAR(50),
+    TotalQuantity INT DEFAULT 0 CHECK (TotalQuantity >= 0),
+    AvailableQuantity INT DEFAULT 0 CHECK (AvailableQuantity >= 0),
+    CONSTRAINT CHK_Books_Quantity CHECK (AvailableQuantity <= TotalQuantity)
+);
+GO
+
+-- Bảng 5: Yêu cầu (Requests) - Bảng trung tâm
+CREATE TABLE Requests (
+    RequestID INT PRIMARY KEY IDENTITY(1,1),
+    SenderID INT NOT NULL, -- Người gửi yêu cầu
+    BookID INT NULL, -- NULL nếu là yêu cầu thêm sách mới
+    RequestType NVARCHAR(20) NOT NULL CHECK (RequestType IN (N'Muon', N'Tra', N'ThemSachMoi', N'TaiBan')),
+    Description NVARCHAR(500), -- Mô tả chi tiết từ Giảng viên
+    RequestDate DATETIME DEFAULT GETDATE(),
+    Status INT DEFAULT 0 CHECK (Status IN (0, 1, 2)), -- 0: Chờ, 1: Duyệt, 2: Từ chối
+    ApproverID INT NULL, -- Thủ thư duyệt
+    ApprovalDate DATETIME NULL,
+    CONSTRAINT FK_Requests_Sender FOREIGN KEY (SenderID) REFERENCES Users(UserID),
+    CONSTRAINT FK_Requests_Book FOREIGN KEY (BookID) REFERENCES Books(BookID),
+    CONSTRAINT FK_Requests_Approver FOREIGN KEY (ApproverID) REFERENCES Users(UserID)
+);
+GO
