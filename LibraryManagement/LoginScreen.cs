@@ -1,11 +1,12 @@
-﻿using System;
+﻿using LibraryManagement.Main_Forms;
+using Microsoft.Data.SqlClient;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
-using Microsoft.Data.SqlClient;
 
 namespace LibraryManagement
 {
@@ -70,9 +71,12 @@ namespace LibraryManagement
                 using SqlConnection conn = new SqlConnection(ConnectionString);
                 conn.Open();
 
-                // Parameterized query to prevent SQL injection
+                // Parameterized query to prevent SQL injection and get role information
                 const string query =
-                    "SELECT Password, Status FROM Accounts WHERE Username = @Username";
+                    "SELECT a.Password, a.Status, r.RoleName " +
+                    "FROM Accounts a " +
+                    "INNER JOIN Roles r ON a.RoleID = r.RoleID " +
+                    "WHERE a.Username = @Username";
 
                 using SqlCommand cmd = new SqlCommand(query, conn);
                 cmd.Parameters.Add("@Username", SqlDbType.NVarChar, 50).Value = username;
@@ -89,6 +93,7 @@ namespace LibraryManagement
 
                 string storedPassword = reader.GetString(reader.GetOrdinal("Password"));
                 string status = reader.GetString(reader.GetOrdinal("Status"));
+                string roleName = reader.GetString(reader.GetOrdinal("RoleName"));
 
                 // Check if the account is locked
                 if (status == "Locked")
@@ -110,9 +115,15 @@ namespace LibraryManagement
                 MessageBox.Show("Đăng nhập thành công!", "Thành công",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                // Hide login form and show main form
+                // Hide login form and show appropriate form based on role
                 this.Hide();
-                MainForm mainForm = new MainForm();
+                Form mainForm = roleName switch
+                {
+                    "Student" => new Student(),
+                    "Lecturer" => new Lecturer(),
+                    "Librarian" => new Librarian(),
+                    
+                };
                 mainForm.FormClosed += (s, args) => this.Close(); // Close login form when main form closes
                 mainForm.Show();
             }

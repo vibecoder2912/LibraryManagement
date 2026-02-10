@@ -7,19 +7,6 @@
         /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
-        protected override void Dispose(bool disposing)
-        {
-            if (disposing && (components != null))
-            {
-                components.Dispose();
-            }
-            base.Dispose(disposing);
-        }
-
         #region Windows Form Designer generated code
 
         /// <summary>
@@ -32,10 +19,14 @@
             label2 = new Label();
             label1 = new Label();
             label3 = new Label();
-            textBox1 = new TextBox();
+            recoveryemailtb = new TextBox();
             label4 = new Label();
-            comboBox1 = new ComboBox();
-            button1 = new Button();
+            Accountcombo = new ComboBox();
+            Restorebtn = new Button();
+            OTPResendbtn = new Button();
+            otpTextBox = new TextBox();
+            label5 = new Label();
+            Confirmbtn = new Button();
             SuspendLayout();
             // 
             // label2
@@ -66,44 +57,84 @@
             // label3
             // 
             label3.AutoSize = true;
+            label3.BackColor = Color.Transparent;
+            label3.ForeColor = Color.White;
             label3.Location = new Point(99, 205);
             label3.Name = "label3";
             label3.Size = new Size(86, 20);
             label3.TabIndex = 4;
             label3.Text = "Nhập email";
             // 
-            // textBox1
+            // recoveryemailtb
             // 
-            textBox1.Location = new Point(208, 198);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(302, 27);
-            textBox1.TabIndex = 5;
+            recoveryemailtb.Location = new Point(208, 198);
+            recoveryemailtb.Name = "recoveryemailtb";
+            recoveryemailtb.Size = new Size(302, 27);
+            recoveryemailtb.TabIndex = 5;
             // 
             // label4
             // 
             label4.AutoSize = true;
+            label4.BackColor = Color.Transparent;
+            label4.ForeColor = Color.White;
             label4.Location = new Point(78, 243);
             label4.Name = "label4";
             label4.Size = new Size(176, 20);
             label4.TabIndex = 6;
             label4.Text = "Chọn tài khoản khôi phục";
             // 
-            // comboBox1
+            // Accountcombo
             // 
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(260, 240);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(151, 28);
-            comboBox1.TabIndex = 7;
+            Accountcombo.FormattingEnabled = true;
+            Accountcombo.Location = new Point(260, 240);
+            Accountcombo.Name = "Accountcombo";
+            Accountcombo.Size = new Size(151, 28);
+            Accountcombo.TabIndex = 7;
             // 
-            // button1
+            // Restorebtn
             // 
-            button1.Location = new Point(562, 203);
-            button1.Name = "button1";
-            button1.Size = new Size(159, 78);
-            button1.TabIndex = 8;
-            button1.Text = "Khôi phục";
-            button1.UseVisualStyleBackColor = true;
+            Restorebtn.Location = new Point(562, 203);
+            Restorebtn.Name = "Restorebtn";
+            Restorebtn.Size = new Size(159, 78);
+            Restorebtn.TabIndex = 8;
+            Restorebtn.Text = "Khôi phục";
+            Restorebtn.UseVisualStyleBackColor = true;
+            // 
+            // OTPResendbtn
+            // 
+            OTPResendbtn.Location = new Point(358, 280);
+            OTPResendbtn.Name = "OTPResendbtn";
+            OTPResendbtn.Size = new Size(101, 32);
+            OTPResendbtn.TabIndex = 16;
+            OTPResendbtn.Text = "Gửi lại OTP";
+            OTPResendbtn.UseVisualStyleBackColor = true;
+            // 
+            // otpTextBox
+            // 
+            otpTextBox.Location = new Point(208, 283);
+            otpTextBox.Name = "otpTextBox";
+            otpTextBox.Size = new Size(116, 27);
+            otpTextBox.TabIndex = 15;
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.BackColor = Color.Transparent;
+            label5.ForeColor = Color.White;
+            label5.Location = new Point(104, 286);
+            label5.Name = "label5";
+            label5.Size = new Size(75, 20);
+            label5.TabIndex = 14;
+            label5.Text = "Nhập OTP";
+            // 
+            // Confirmbtn
+            // 
+            Confirmbtn.Location = new Point(443, 239);
+            Confirmbtn.Name = "Confirmbtn";
+            Confirmbtn.Size = new Size(100, 28);
+            Confirmbtn.TabIndex = 17;
+            Confirmbtn.Text = "Xác nhận";
+            Confirmbtn.UseVisualStyleBackColor = true;
             // 
             // ForgotPassword
             // 
@@ -112,10 +143,14 @@
             BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
             BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(800, 450);
-            Controls.Add(button1);
-            Controls.Add(comboBox1);
+            Controls.Add(Confirmbtn);
+            Controls.Add(OTPResendbtn);
+            Controls.Add(otpTextBox);
+            Controls.Add(label5);
+            Controls.Add(Restorebtn);
+            Controls.Add(Accountcombo);
             Controls.Add(label4);
-            Controls.Add(textBox1);
+            Controls.Add(recoveryemailtb);
             Controls.Add(label3);
             Controls.Add(label2);
             Controls.Add(label1);
@@ -130,9 +165,13 @@
         private Label label2;
         private Label label1;
         private Label label3;
-        private TextBox textBox1;
+        private TextBox recoveryemailtb;
         private Label label4;
-        private ComboBox comboBox1;
-        private Button button1;
+        private ComboBox Accountcombo;
+        private Button Restorebtn;
+        private Button OTPResendbtn;
+        private TextBox otpTextBox;
+        private Label label5;
+        private Button Confirmbtn;
     }
 }
