@@ -269,7 +269,6 @@
         private Button Revealbtn2;
         private Label label6;
         private TextBox emailtb;
-        private LinkLabel linkLabel1;
         private LinkLabel HaveAcclb;
         private Label label7;
         private ComboBox rolecombo;

@@ -260,7 +260,6 @@
         private ToolStripMenuItem toolStripMenuItem1;
         private Button exitbtn;
         private TextBox passtb;
-        private LinkLabel linkLabel1;
         private LinkLabel NoAcclb;
         private LinkLabel Forgetpasslb;
     }

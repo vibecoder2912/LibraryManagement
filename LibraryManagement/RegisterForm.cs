@@ -15,7 +15,7 @@ namespace LibraryManagement
         private const string ConnectionString =
             @"Server=.\SQLEXPRESS;Database=LibraryManagement;Trusted_Connection=True;TrustServerCertificate=True;";
 
-        public string RegisteredUsername { get; private set; }
+        public string? RegisteredUsername { get; private set; }
 
         public RegisterForm()
         {
