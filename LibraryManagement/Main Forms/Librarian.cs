@@ -14,5 +14,10 @@ namespace LibraryManagement.Main_Forms
         {
             InitializeComponent();
         }
+
+        private void btnXem_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
