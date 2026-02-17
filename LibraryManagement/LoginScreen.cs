@@ -119,10 +119,10 @@ namespace LibraryManagement
                 this.Hide();
                 Form mainForm = roleName switch
                 {
-                    "Student" => new Student(),
-                    "Lecturer" => new Lecturer(),
-                    "Librarian" => new Librarian(),
-                    
+                    "Student" => new Student(username),
+                    "Lecturer" => new Lecturer(username),
+                    "Librarian" => new Librarian(username),
+                    _ => throw new InvalidOperationException($"Unknown role: {roleName}")
                 };
                 mainForm.FormClosed += (s, args) => this.Close(); // Close login form when main form closes
                 mainForm.Show();

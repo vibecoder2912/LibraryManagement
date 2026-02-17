@@ -540,15 +540,163 @@ BEGIN
 END
 GO
 
-PRINT N'✓ Đã tạo thành công 8 Stored Procedures';
+-- =============================================
+-- SP9: LẤY UserID THEO Username
+-- =============================================
+IF OBJECT_ID('sp_GetUserIdByUsername', 'P') IS NOT NULL
+    DROP PROCEDURE sp_GetUserIdByUsername;
+GO
+
+CREATE PROCEDURE sp_GetUserIdByUsername
+    @Username NVARCHAR(50)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    
+    SELECT UserID
+    FROM Users
+    WHERE Username = @Username;
+END
+GO
+
+-- =============================================
+-- SP10: LẤY DANH SÁCH SÁCH (cho ComboBox)
+-- =============================================
+IF OBJECT_ID('sp_GetBooks', 'P') IS NOT NULL
+    DROP PROCEDURE sp_GetBooks;
+GO
+
+CREATE PROCEDURE sp_GetBooks
+    @OnlyAvailable BIT = 0 -- 0: tất cả sách, 1: chỉ sách còn
+AS
+BEGIN
+    SET NOCOUNT ON;
+    
+    SELECT 
+        BookID,
+        Title + N' (' + Author + N') [Còn: ' + CAST(AvailableQuantity AS NVARCHAR) + N']' AS Display
+    FROM Books
+    WHERE (@OnlyAvailable = 0 OR AvailableQuantity > 0)
+    ORDER BY Title;
+END
+GO
+
+-- =============================================
+-- SP11: DUYỆT YÊU CẦU CHUNG (ThemSachMoi / TaiBan)
+-- =============================================
+IF OBJECT_ID('sp_ApproveGenericRequest', 'P') IS NOT NULL
+    DROP PROCEDURE sp_ApproveGenericRequest;
+GO
+
+CREATE PROCEDURE sp_ApproveGenericRequest
+    @RequestID INT,
+    @ApproverID INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    
+    BEGIN TRY
+        BEGIN TRANSACTION;
+        
+        DECLARE @CurrentStatus INT, @RequestType NVARCHAR(20);
+        
+        SELECT @CurrentStatus = Status, @RequestType = RequestType
+        FROM Requests
+        WHERE RequestID = @RequestID;
+        
+        IF @CurrentStatus IS NULL
+        BEGIN
+            RAISERROR(N'Không tìm thấy yêu cầu với RequestID này', 16, 1);
+            RETURN;
+        END
+        
+        IF @RequestType NOT IN (N'ThemSachMoi', N'TaiBan')
+        BEGIN
+            RAISERROR(N'Procedure này chỉ áp dụng cho yêu cầu ThemSachMoi hoặc TaiBan', 16, 1);
+            RETURN;
+        END
+        
+        IF @CurrentStatus != 0
+        BEGIN
+            RAISERROR(N'Yêu cầu này đã được xử lý trước đó', 16, 1);
+            RETURN;
+        END
+        
+        UPDATE Requests
+        SET Status = 1,
+            ApproverID = @ApproverID,
+            ApprovalDate = GETDATE()
+        WHERE RequestID = @RequestID;
+        
+        COMMIT TRANSACTION;
+        
+        SELECT 
+            @RequestID AS RequestID,
+            N'Thành công' AS Status,
+            N'Yêu cầu đã được duyệt!' AS Message;
+        
+    END TRY
+    BEGIN CATCH
+        IF @@TRANCOUNT > 0
+            ROLLBACK TRANSACTION;
+        THROW;
+    END CATCH
+END
+GO
+
+-- =============================================
+-- SP12: XEM TẤT CẢ YÊU CẦU (Thủ thư - mọi trạng thái)
+-- =============================================
+IF OBJECT_ID('sp_ViewAllRequests', 'P') IS NOT NULL
+    DROP PROCEDURE sp_ViewAllRequests;
+GO
+
+CREATE PROCEDURE sp_ViewAllRequests
+    @Status INT = NULL, -- NULL: tất cả, 0: Chờ, 1: Duyệt, 2: Từ chối
+    @RequestType NVARCHAR(20) = NULL -- NULL: tất cả loại
+AS
+BEGIN
+    SET NOCOUNT ON;
+    
+    SELECT 
+        r.RequestID,
+        u.FullName AS [Người gửi],
+        u.UserType AS [Loại user],
+        r.RequestType AS [Loại yêu cầu],
+        b.Title AS [Tên sách],
+        b.AvailableQuantity AS [SL còn],
+        r.Description AS [Mô tả],
+        r.RequestDate AS [Ngày gửi],
+        CASE r.Status 
+            WHEN 0 THEN N'Chờ duyệt'
+            WHEN 1 THEN N'Đã duyệt'
+            WHEN 2 THEN N'Từ chối'
+        END AS [Trạng thái],
+        approver.FullName AS [Người duyệt],
+        r.ApprovalDate AS [Ngày duyệt]
+    FROM Requests r
+    INNER JOIN Users u ON r.SenderID = u.UserID
+    LEFT JOIN Books b ON r.BookID = b.BookID
+    LEFT JOIN Users approver ON r.ApproverID = approver.UserID
+    WHERE (@Status IS NULL OR r.Status = @Status)
+        AND (@RequestType IS NULL OR r.RequestType = @RequestType)
+    ORDER BY r.RequestDate DESC;
+END
+GO
+
+PRINT N'✓ Đã tạo thành công 12 Stored Procedures';
 PRINT N'';
 PRINT N'Danh sách Procedures:';
-PRINT N'  1. sp_SubmitRequest - Gửi yêu cầu';
-PRINT N'  2. sp_ApproveBorrow - Duyệt mượn sách';
-PRINT N'  3. sp_ApproveReturn - Duyệt trả sách';
-PRINT N'  4. sp_ManageStock - Quản lý kho sách';
-PRINT N'  5. sp_RejectRequest - Từ chối yêu cầu';
-PRINT N'  6. sp_ViewMyRequests - Xem yêu cầu của tôi';
-PRINT N'  7. sp_ViewPendingRequests - Xem yêu cầu chờ duyệt';
-PRINT N'  8. sp_BookStatistics - Thống kê sách';
+PRINT N'  1.  sp_SubmitRequest        - Gửi yêu cầu';
+PRINT N'  2.  sp_ApproveBorrow        - Duyệt mượn sách';
+PRINT N'  3.  sp_ApproveReturn        - Duyệt trả sách';
+PRINT N'  4.  sp_ManageStock          - Quản lý kho sách';
+PRINT N'  5.  sp_RejectRequest        - Từ chối yêu cầu';
+PRINT N'  6.  sp_ViewMyRequests       - Xem yêu cầu của tôi';
+PRINT N'  7.  sp_ViewPendingRequests  - Xem yêu cầu chờ duyệt';
+PRINT N'  8.  sp_BookStatistics       - Thống kê sách';
+PRINT N'  9.  sp_GetUserIdByUsername  - Lấy UserID theo Username';
+PRINT N'  10. sp_GetBooks             - Lấy danh sách sách';
+PRINT N'  11. sp_ApproveGenericRequest- Duyệt yêu cầu ThemSachMoi/TaiBan';
+PRINT N'  12. sp_ViewAllRequests      - Xem tất cả yêu cầu (Thủ thư)';
 GO
