@@ -70,3 +70,20 @@ CREATE TABLE Requests (
     CONSTRAINT FK_Requests_Approver FOREIGN KEY (ApproverID) REFERENCES Users(UserID)
 );
 GO
+
+-- =============================================
+-- PHẦN 2: DỮ LIỆU MẪU
+-- =============================================
+
+-- Thêm vai trò
+INSERT INTO Roles (RoleName) VALUES (N'Student'), (N'Lecturer'), (N'Librarian');
+GO
+
+-- Thêm sách mẫu
+INSERT INTO Books (Title, Author, Category, TotalQuantity, AvailableQuantity) VALUES
+(N'Lập trình C#', N'Nguyễn Văn A', N'Công nghệ', 5, 5),
+(N'Cơ sở dữ liệu', N'Trần Thị B', N'Công nghệ', 3, 3),
+(N'Giải tích 1', N'Lê Văn C', N'Toán học', 4, 4),
+(N'Vật lý đại cương', N'Phạm Thị D', N'Vật lý', 2, 2),
+(N'Triết học Mác-Lênin', N'Hoàng Văn E', N'Chính trị', 6, 6);
+GO

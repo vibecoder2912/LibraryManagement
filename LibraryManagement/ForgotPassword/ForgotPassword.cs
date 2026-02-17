@@ -30,7 +30,7 @@ namespace LibraryManagement
         // ── OTP state ──────────────────────────────────────────────
         private string? _generatedOtp;
         private DateTime _otpSentTime;
-        private readonly TimeSpan _otpExpiry = TimeSpan.FromSeconds(30);
+        private readonly TimeSpan _otpExpiry = TimeSpan.FromSeconds(120);
         private readonly int _resendCooldownSeconds = 30;
         private System.Windows.Forms.Timer? _resendTimer;
         private int _resendCountdown;
@@ -235,7 +235,7 @@ namespace LibraryManagement
             message.Body =
                 $"Xin chào,\n\n" +
                 $"Mã OTP của bạn là: {otp}\n\n" +
-                $"Mã này có hiệu lực trong 30 giây.\n" +
+                $"Mã này có hiệu lực trong 2 phút.\n" +
                 $"Nếu bạn không yêu cầu khôi phục mật khẩu, vui lòng bỏ qua email này.\n\n" +
                 $"Trân trọng,\nHệ thống quản lí thư viện";
             message.IsBodyHtml = false;
