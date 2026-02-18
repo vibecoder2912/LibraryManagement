@@ -1,0 +1,53 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Text;
+using System.Windows.Forms;
+
+namespace LibraryManagement.Main_Forms
+{
+    public partial class FormBookInput : Form
+    {
+        public string BookTitle { get; private set; }
+        public string Author { get; private set; }
+        public string Category { get; private set; }
+        public int TotalQuantity { get; private set; }
+        public FormBookInput()
+        {
+            InitializeComponent();
+        }
+
+        private void btnOK_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtTitle.Text) ||
+       string.IsNullOrWhiteSpace(txtAuthor.Text) ||
+       string.IsNullOrWhiteSpace(txtCategory.Text) ||
+       string.IsNullOrWhiteSpace(txtTotalQuantity.Text))
+            {
+                MessageBox.Show("Vui lòng nhập đầy đủ thông tin!");
+                return;
+            }
+
+            if (!int.TryParse(txtTotalQuantity.Text, out int quantity) || quantity <= 0)
+            {
+                MessageBox.Show("Số lượng phải là số > 0!");
+                return;
+            }
+
+            BookTitle = txtTitle.Text;
+            Author = txtAuthor.Text;
+            Category = txtCategory.Text;
+            TotalQuantity = quantity;
+
+            this.DialogResult = DialogResult.OK;
+            this.Close();
+        }
+
+        private void btnCancel_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+    }
+}
