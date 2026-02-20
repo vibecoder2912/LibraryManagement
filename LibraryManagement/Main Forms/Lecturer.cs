@@ -1,18 +1,19 @@
-﻿using System;
+﻿using LibraryManagement.Main_Forms;
+using Microsoft.Data.SqlClient;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
-using Microsoft.Data.SqlClient;
 
 namespace LibraryManagement
 {
     public partial class Lecturer : Form
     {
         private const string ConnectionString =
-            @"Server=.\SQLEXPRESS;Database=LibraryManagement;Trusted_Connection=True;TrustServerCertificate=True;";
+            @"Server=DESKTOP-ASKNUO9;Database=LibraryManagement;Trusted_Connection=True;TrustServerCertificate=True;";
 
         private readonly string _username;
         private int _userId;
@@ -357,6 +358,40 @@ namespace LibraryManagement
 
             object? result = cmd.ExecuteScalar();
             return result != null && result != DBNull.Value ? (int)result : 0;
+        }
+
+        private void btnTaiBan_Click_1(object sender, EventArgs e)
+        {
+            FormBookInput popup = new FormBookInput();
+
+            if (popup.ShowDialog() == DialogResult.OK)
+            {
+                // Lấy dữ liệu từ popup
+                string title = popup.BookTitle;
+                string author = popup.Author;
+                string category = popup.Category;
+                int quantity = popup.TotalQuantity;
+
+                // Gửi xuống database (ví dụ gọi procedure)
+                MessageBox.Show("Đã gửi yêu cầu thêm sách!");
+            }
+        }
+
+        private void btnThemSachMoi_Click_1(object sender, EventArgs e)
+        {
+            FormBookInput popup = new FormBookInput();
+
+            if (popup.ShowDialog() == DialogResult.OK)
+            {
+                // Lấy dữ liệu từ popup
+                string title = popup.BookTitle;
+                string author = popup.Author;
+                string category = popup.Category;
+                int quantity = popup.TotalQuantity;
+
+                // Gửi xuống database (ví dụ gọi procedure)
+                MessageBox.Show("Đã gửi yêu cầu thêm sách!");
+            }
         }
     }
 }
