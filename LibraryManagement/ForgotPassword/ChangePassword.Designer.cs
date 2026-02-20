@@ -68,6 +68,8 @@
             // label3
             // 
             label3.AutoSize = true;
+            label3.BackColor = Color.Transparent;
+            label3.ForeColor = Color.White;
             label3.Location = new Point(97, 188);
             label3.Name = "label3";
             label3.Size = new Size(100, 20);
@@ -77,6 +79,8 @@
             // label4
             // 
             label4.AutoSize = true;
+            label4.BackColor = Color.Transparent;
+            label4.ForeColor = Color.White;
             label4.Location = new Point(70, 228);
             label4.Name = "label4";
             label4.Size = new Size(160, 20);
@@ -110,6 +114,7 @@
             // 
             Revealbtn1.Anchor = AnchorStyles.None;
             Revealbtn1.BackgroundImageLayout = ImageLayout.Stretch;
+            Revealbtn1.ForeColor = SystemColors.ControlText;
             Revealbtn1.Location = new Point(530, 176);
             Revealbtn1.Name = "Revealbtn1";
             Revealbtn1.Size = new Size(37, 32);
@@ -128,7 +133,7 @@
             Revealbtn2.TabIndex = 12;
             Revealbtn2.TabStop = false;
             Revealbtn2.UseVisualStyleBackColor = true;
-            Revealbtn2.Click += Revealbtn1_Click;
+            Revealbtn2.Click += Revealbtn2_Click;
             // 
             // ChangePassword
             // 
@@ -146,6 +151,7 @@
             Controls.Add(label3);
             Controls.Add(label2);
             Controls.Add(label1);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "ChangePassword";
             Text = "ChangePassword";
             ResumeLayout(false);

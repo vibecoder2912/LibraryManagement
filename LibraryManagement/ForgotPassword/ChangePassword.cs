@@ -110,5 +110,16 @@ namespace LibraryManagement
                 ? Properties.Resources.Eye      // password hidden - show eye
                 : Properties.Resources.Eye_off;  // password visible - show eye_off
         }
+
+        private void Revealbtn2_Click(object sender, EventArgs e)
+        {
+            // Toggle password visibility
+            newpassconfirmtb.UseSystemPasswordChar = !newpassconfirmtb.UseSystemPasswordChar;
+
+            // Toggle between eye and eye_off images
+            Revealbtn2.BackgroundImage = newpassconfirmtb.UseSystemPasswordChar
+                ? Properties.Resources.Eye      // password hidden - show eye
+                : Properties.Resources.Eye_off;  // password visible - show eye_off
+        }
     }
 }

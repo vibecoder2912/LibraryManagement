@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Librarian));
             dgvRequests = new DataGridView();
             label2 = new Label();
             cbStatus = new ComboBox();
@@ -38,10 +39,10 @@
             btnTuChoi = new Button();
             btnDuyet = new Button();
             btnXem = new Button();
-            contextMenuStrip1 = new ContextMenuStrip(components);
             menuStrip1 = new MenuStrip();
             menuToolStripMenuItem = new ToolStripMenuItem();
             logOutToolStripMenuItem = new ToolStripMenuItem();
+            contextMenuStrip1 = new ContextMenuStrip(components);
             ((System.ComponentModel.ISupportInitialize)dgvRequests).BeginInit();
             t.SuspendLayout();
             tableLayoutPanel1.SuspendLayout();
@@ -83,7 +84,6 @@
             cbStatus.Name = "cbStatus";
             cbStatus.Size = new Size(150, 28);
             cbStatus.TabIndex = 13;
-            
             // 
             // t
             // 
@@ -163,12 +163,6 @@
             btnXem.UseVisualStyleBackColor = true;
             btnXem.Click += btnXem_Click;
             // 
-            // contextMenuStrip1
-            // 
-            contextMenuStrip1.ImageScalingSize = new Size(20, 20);
-            contextMenuStrip1.Name = "contextMenuStrip1";
-            contextMenuStrip1.Size = new Size(61, 4);
-            // 
             // menuStrip1
             // 
             menuStrip1.ImageScalingSize = new Size(20, 20);
@@ -189,8 +183,14 @@
             // logOutToolStripMenuItem
             // 
             logOutToolStripMenuItem.Name = "logOutToolStripMenuItem";
-            logOutToolStripMenuItem.Size = new Size(224, 26);
+            logOutToolStripMenuItem.Size = new Size(143, 26);
             logOutToolStripMenuItem.Text = "Log out";
+            // 
+            // contextMenuStrip1
+            // 
+            contextMenuStrip1.ImageScalingSize = new Size(20, 20);
+            contextMenuStrip1.Name = "contextMenuStrip1";
+            contextMenuStrip1.Size = new Size(61, 4);
             // 
             // Librarian
             // 
@@ -199,6 +199,7 @@
             ClientSize = new Size(914, 600);
             Controls.Add(dgvRequests);
             Controls.Add(t);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             MainMenuStrip = menuStrip1;
             Margin = new Padding(3, 4, 3, 4);
             Name = "Librarian";
