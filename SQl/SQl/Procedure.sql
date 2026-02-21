@@ -16,7 +16,11 @@ CREATE PROCEDURE sp_SubmitRequest
     @SenderID INT,
     @BookID INT = NULL,
     @RequestType NVARCHAR(20),
-    @Description NVARCHAR(500) = NULL
+    @Description NVARCHAR(500) = NULL,
+    @RequestedTitle NVARCHAR(200) = NULL,
+    @RequestedAuthor NVARCHAR(100) = NULL,
+    @RequestedCategory NVARCHAR(50) = NULL,
+    @RequestedQuantity INT = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -40,6 +44,12 @@ BEGIN
                 RETURN;
             END
             
+            IF @RequestedQuantity IS NULL OR @RequestedQuantity <= 0
+            BEGIN
+                RAISERROR(N'Số lượng mượn phải lớn hơn 0', 16, 1);
+                RETURN;
+            END
+            
             DECLARE @Available INT;
             SELECT @Available = AvailableQuantity 
             FROM Books 
@@ -51,9 +61,9 @@ BEGIN
                 RETURN;
             END
             
-            IF @Available <= 0
+            IF @Available < @RequestedQuantity
             BEGIN
-                RAISERROR(N'Sách đã hết. Không thể tạo yêu cầu mượn', 16, 1);
+                RAISERROR(N'Sách không đủ số lượng để mượn', 16, 1);
                 RETURN;
             END
         END
@@ -64,19 +74,54 @@ BEGIN
                 RAISERROR(N'Yêu cầu trả sách phải chỉ định BookID', 16, 1);
                 RETURN;
             END
-        END
-        ELSE IF @RequestType IN (N'ThemSachMoi', N'TaiBan')
-        BEGIN
-            IF @Description IS NULL OR LEN(@Description) < 10
+            
+            IF @RequestedQuantity IS NULL OR @RequestedQuantity <= 0
             BEGIN
-                RAISERROR(N'Yêu cầu thêm sách/tái bản phải có mô tả chi tiết (tối thiểu 10 ký tự)', 16, 1);
+                RAISERROR(N'Số lượng trả phải lớn hơn 0', 16, 1);
+                RETURN;
+            END
+        END
+        ELSE IF @RequestType = N'ThemSachMoi'
+        BEGIN
+            -- Yêu cầu thêm sách mới: phải có thông tin sách
+            IF @RequestedTitle IS NULL OR LEN(@RequestedTitle) = 0
+            BEGIN
+                RAISERROR(N'Yêu cầu thêm sách mới phải có tên sách', 16, 1);
+                RETURN;
+            END
+            IF @RequestedAuthor IS NULL OR LEN(@RequestedAuthor) = 0
+            BEGIN
+                RAISERROR(N'Yêu cầu thêm sách mới phải có tác giả', 16, 1);
+                RETURN;
+            END
+            IF @RequestedQuantity IS NULL OR @RequestedQuantity <= 0
+            BEGIN
+                RAISERROR(N'Số lượng phải lớn hơn 0', 16, 1);
+                RETURN;
+            END
+        END
+        ELSE IF @RequestType = N'TaiBan'
+        BEGIN
+            -- Yêu cầu tái bản: phải có thông tin sách
+            IF @RequestedTitle IS NULL OR LEN(@RequestedTitle) = 0
+            BEGIN
+                RAISERROR(N'Yêu cầu tái bản phải có tên sách', 16, 1);
+                RETURN;
+            END
+            IF @RequestedQuantity IS NULL OR @RequestedQuantity <= 0
+            BEGIN
+                RAISERROR(N'Số lượng tái bản phải lớn hơn 0', 16, 1);
                 RETURN;
             END
         END
         
         -- Thêm yêu cầu
-        INSERT INTO Requests (SenderID, BookID, RequestType, Description, RequestDate, Status)
-        VALUES (@SenderID, @BookID, @RequestType, @Description, GETDATE(), 0);
+        INSERT INTO Requests (SenderID, BookID, RequestType, Description, 
+                              RequestedTitle, RequestedAuthor, RequestedCategory, RequestedQuantity,
+                              RequestDate, Status)
+        VALUES (@SenderID, @BookID, @RequestType, @Description,
+                @RequestedTitle, @RequestedAuthor, @RequestedCategory, @RequestedQuantity,
+                GETDATE(), 0);
         
         DECLARE @NewRequestID INT = SCOPE_IDENTITY();
         
@@ -113,14 +158,15 @@ BEGIN
     BEGIN TRY
         BEGIN TRANSACTION;
         
-        DECLARE @BookID INT, @CurrentStatus INT, @RequestType NVARCHAR(20), @SenderID INT;
+        DECLARE @BookID INT, @CurrentStatus INT, @RequestType NVARCHAR(20), @SenderID INT, @RequestedQuantity INT;
         
         -- Lấy thông tin yêu cầu
         SELECT 
             @BookID = BookID, 
             @CurrentStatus = Status, 
             @RequestType = RequestType,
-            @SenderID = SenderID
+            @SenderID = SenderID,
+            @RequestedQuantity = ISNULL(RequestedQuantity, 1)
         FROM Requests
         WHERE RequestID = @RequestID;
         
@@ -153,9 +199,9 @@ BEGIN
         DECLARE @Available INT;
         SELECT @Available = AvailableQuantity FROM Books WHERE BookID = @BookID;
         
-        IF @Available <= 0
+        IF @Available < @RequestedQuantity
         BEGIN
-            RAISERROR(N'Sách đã hết. Không thể duyệt yêu cầu', 16, 1);
+            RAISERROR(N'Sách không đủ số lượng để duyệt yêu cầu', 16, 1);
             RETURN;
         END
         
@@ -163,12 +209,13 @@ BEGIN
         UPDATE Requests
         SET Status = 1,
             ApproverID = @ApproverID,
-            ApprovalDate = GETDATE()
+            ApprovalDate = GETDATE(),
+            DueDate = DATEADD(day, 7, GETDATE())
         WHERE RequestID = @RequestID;
         
         -- Giảm số lượng sách
         UPDATE Books
-        SET AvailableQuantity = AvailableQuantity - 1
+        SET AvailableQuantity = AvailableQuantity - @RequestedQuantity
         WHERE BookID = @BookID;
         
         COMMIT TRANSACTION;
@@ -207,14 +254,15 @@ BEGIN
     BEGIN TRY
         BEGIN TRANSACTION;
         
-        DECLARE @BookID INT, @CurrentStatus INT, @RequestType NVARCHAR(20), @SenderID INT;
+        DECLARE @BookID INT, @CurrentStatus INT, @RequestType NVARCHAR(20), @SenderID INT, @RequestedQuantity INT;
         
         -- Lấy thông tin yêu cầu
         SELECT 
             @BookID = BookID, 
             @CurrentStatus = Status, 
             @RequestType = RequestType,
-            @SenderID = SenderID
+            @SenderID = SenderID,
+            @RequestedQuantity = ISNULL(RequestedQuantity, 1)
         FROM Requests
         WHERE RequestID = @RequestID;
         
@@ -247,12 +295,13 @@ BEGIN
         UPDATE Requests
         SET Status = 1,
             ApproverID = @ApproverID,
-            ApprovalDate = GETDATE()
+            ApprovalDate = GETDATE(),
+            ReturnDate = GETDATE()
         WHERE RequestID = @RequestID;
         
         -- Tăng số lượng sách
         UPDATE Books
-        SET AvailableQuantity = AvailableQuantity + 1
+        SET AvailableQuantity = AvailableQuantity + @RequestedQuantity
         WHERE BookID = @BookID;
         
         COMMIT TRANSACTION;
@@ -453,7 +502,10 @@ BEGIN
     SELECT 
         r.RequestID,
         r.RequestType AS [Loại yêu cầu],
-        b.Title AS [Tên sách],
+        COALESCE(b.Title, r.RequestedTitle) AS [Tên sách],
+        COALESCE(b.Author, r.RequestedAuthor) AS [Tác giả YC],
+        COALESCE(b.Category, r.RequestedCategory) AS [Thể loại YC],
+        r.RequestedQuantity AS [Số lượng YC],
         r.Description AS [Mô tả],
         r.RequestDate AS [Ngày gửi],
         CASE r.Status 
@@ -462,7 +514,17 @@ BEGIN
             WHEN 2 THEN N'Từ chối'
         END AS [Trạng thái],
         u.FullName AS [Người duyệt],
-        r.ApprovalDate AS [Ngày duyệt]
+        r.ApprovalDate AS [Ngày duyệt],
+        CASE 
+            WHEN r.RequestType = 'Muon' AND r.Status = 1 AND r.DueDate IS NOT NULL AND r.DueDate >= GETDATE() 
+            THEN DATEDIFF(day, GETDATE(), r.DueDate) 
+            ELSE NULL 
+        END AS DaysRemaining,
+        CASE 
+            WHEN r.RequestType = 'Muon' AND r.Status = 1 AND r.DueDate IS NOT NULL AND r.DueDate < GETDATE() 
+            THEN DATEDIFF(day, r.DueDate, GETDATE()) 
+            ELSE NULL 
+        END AS OverdueDays
     FROM Requests r
     LEFT JOIN Books b ON r.BookID = b.BookID
     LEFT JOIN Users u ON r.ApproverID = u.UserID
@@ -490,7 +552,10 @@ BEGIN
         u.FullName AS [Người gửi],
         u.UserType AS [Loại user],
         r.RequestType AS [Loại yêu cầu],
-        b.Title AS [Tên sách],
+        COALESCE(b.Title, r.RequestedTitle) AS [Tên sách],
+        COALESCE(b.Author, r.RequestedAuthor) AS [Tác giả YC],
+        COALESCE(b.Category, r.RequestedCategory) AS [Thể loại YC],
+        r.RequestedQuantity AS [Số lượng YC],
         b.AvailableQuantity AS [SL còn],
         r.Description AS [Mô tả],
         r.RequestDate AS [Ngày gửi],
@@ -574,6 +639,8 @@ BEGIN
     
     SELECT 
         BookID,
+        Title,
+        Author,
         Title + N' (' + Author + N') [Còn: ' + CAST(AvailableQuantity AS NVARCHAR) + N']' AS Display
     FROM Books
     WHERE (@OnlyAvailable = 0 OR AvailableQuantity > 0)
@@ -598,9 +665,18 @@ BEGIN
     BEGIN TRY
         BEGIN TRANSACTION;
         
-        DECLARE @CurrentStatus INT, @RequestType NVARCHAR(20);
+        DECLARE @CurrentStatus INT, @RequestType NVARCHAR(20), @BookID INT;
+        DECLARE @ReqTitle NVARCHAR(200), @ReqAuthor NVARCHAR(100), 
+                @ReqCategory NVARCHAR(50), @ReqQuantity INT;
         
-        SELECT @CurrentStatus = Status, @RequestType = RequestType
+        SELECT 
+            @CurrentStatus = Status, 
+            @RequestType = RequestType,
+            @BookID = BookID,
+            @ReqTitle = RequestedTitle,
+            @ReqAuthor = RequestedAuthor,
+            @ReqCategory = RequestedCategory,
+            @ReqQuantity = RequestedQuantity
         FROM Requests
         WHERE RequestID = @RequestID;
         
@@ -622,6 +698,64 @@ BEGIN
             RETURN;
         END
         
+        -- Xử lý theo loại yêu cầu
+        IF @RequestType = N'ThemSachMoi'
+        BEGIN
+            -- Kiểm tra dữ liệu sách
+            IF @ReqTitle IS NULL OR @ReqAuthor IS NULL OR @ReqQuantity IS NULL OR @ReqQuantity <= 0
+            BEGIN
+                RAISERROR(N'Yêu cầu thiếu thông tin sách (Tên, Tác giả, Số lượng)', 16, 1);
+                RETURN;
+            END
+            
+            -- Thêm sách mới vào Books
+            INSERT INTO Books (Title, Author, Category, TotalQuantity, AvailableQuantity)
+            VALUES (@ReqTitle, @ReqAuthor, @ReqCategory, @ReqQuantity, @ReqQuantity);
+            
+            DECLARE @NewBookID INT = SCOPE_IDENTITY();
+            
+            -- Cập nhật BookID trong Requests để liên kết
+            UPDATE Requests
+            SET BookID = @NewBookID
+            WHERE RequestID = @RequestID;
+        END
+        ELSE IF @RequestType = N'TaiBan'
+        BEGIN
+            -- Kiểm tra dữ liệu tái bản
+            IF @ReqQuantity IS NULL OR @ReqQuantity <= 0
+            BEGIN
+                RAISERROR(N'Số lượng tái bản phải lớn hơn 0', 16, 1);
+                RETURN;
+            END
+            
+            IF @BookID IS NOT NULL
+            BEGIN
+                -- Tái bản cho sách đã có trong hệ thống
+                UPDATE Books
+                SET TotalQuantity = TotalQuantity + @ReqQuantity,
+                    AvailableQuantity = AvailableQuantity + @ReqQuantity
+                WHERE BookID = @BookID;
+            END
+            ELSE IF @ReqTitle IS NOT NULL AND @ReqAuthor IS NOT NULL
+            BEGIN
+                -- Tái bản nhưng sách chưa có → thêm mới
+                INSERT INTO Books (Title, Author, Category, TotalQuantity, AvailableQuantity)
+                VALUES (@ReqTitle, @ReqAuthor, @ReqCategory, @ReqQuantity, @ReqQuantity);
+                
+                DECLARE @NewReprintBookID INT = SCOPE_IDENTITY();
+                
+                UPDATE Requests
+                SET BookID = @NewReprintBookID
+                WHERE RequestID = @RequestID;
+            END
+            ELSE
+            BEGIN
+                RAISERROR(N'Yêu cầu tái bản thiếu thông tin sách hoặc BookID', 16, 1);
+                RETURN;
+            END
+        END
+        
+        -- Cập nhật trạng thái yêu cầu
         UPDATE Requests
         SET Status = 1,
             ApproverID = @ApproverID,
@@ -633,7 +767,7 @@ BEGIN
         SELECT 
             @RequestID AS RequestID,
             N'Thành công' AS Status,
-            N'Yêu cầu đã được duyệt!' AS Message;
+            N'Yêu cầu đã được duyệt và xử lý thành công!' AS Message;
         
     END TRY
     BEGIN CATCH
@@ -663,7 +797,10 @@ BEGIN
         u.FullName AS [Người gửi],
         u.UserType AS [Loại user],
         r.RequestType AS [Loại yêu cầu],
-        b.Title AS [Tên sách],
+        COALESCE(b.Title, r.RequestedTitle) AS [Tên sách],
+        COALESCE(b.Author, r.RequestedAuthor) AS [Tác giả YC],
+        COALESCE(b.Category, r.RequestedCategory) AS [Thể loại YC],
+        r.RequestedQuantity AS [Số lượng YC],
         b.AvailableQuantity AS [SL còn],
         r.Description AS [Mô tả],
         r.RequestDate AS [Ngày gửi],
@@ -673,7 +810,17 @@ BEGIN
             WHEN 2 THEN N'Từ chối'
         END AS [Trạng thái],
         approver.FullName AS [Người duyệt],
-        r.ApprovalDate AS [Ngày duyệt]
+        r.ApprovalDate AS [Ngày duyệt],
+        CASE 
+            WHEN r.RequestType = 'Muon' AND r.Status = 1 AND r.DueDate IS NOT NULL AND r.DueDate >= GETDATE() 
+            THEN DATEDIFF(day, GETDATE(), r.DueDate) 
+            ELSE NULL 
+        END AS DaysRemaining,
+        CASE 
+            WHEN r.RequestType = 'Muon' AND r.Status = 1 AND r.DueDate IS NOT NULL AND r.DueDate < GETDATE() 
+            THEN DATEDIFF(day, r.DueDate, GETDATE()) 
+            ELSE NULL 
+        END AS OverdueDays
     FROM Requests r
     INNER JOIN Users u ON r.SenderID = u.UserID
     LEFT JOIN Books b ON r.BookID = b.BookID
@@ -684,7 +831,174 @@ BEGIN
 END
 GO
 
-PRINT N'✓ Đã tạo thành công 12 Stored Procedures';
+-- =============================================
+-- SP13: ĐĂNG NHẬP (Login)
+-- =============================================
+IF OBJECT_ID('sp_Login', 'P') IS NOT NULL
+    DROP PROCEDURE sp_Login;
+GO
+
+CREATE PROCEDURE sp_Login
+    @Username NVARCHAR(50)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    
+    SELECT a.Password, a.Status, r.RoleName
+    FROM Accounts a
+    INNER JOIN Roles r ON a.RoleID = r.RoleID
+    WHERE a.Username = @Username;
+END
+GO
+
+-- =============================================
+-- SP14: ĐĂNG KÝ TÀI KHOẢN (Register)
+-- =============================================
+IF OBJECT_ID('sp_Register', 'P') IS NOT NULL
+    DROP PROCEDURE sp_Register;
+GO
+
+CREATE PROCEDURE sp_Register
+    @Username NVARCHAR(50),
+    @Password NVARCHAR(255),
+    @Email NVARCHAR(100),
+    @RoleName NVARCHAR(50) -- 'Student', 'Lecturer', 'Librarian'
+AS
+BEGIN
+    SET NOCOUNT ON;
+    
+    BEGIN TRY
+        BEGIN TRANSACTION;
+        
+        -- Kiểm tra username đã tồn tại
+        IF EXISTS (SELECT 1 FROM Accounts WHERE Username = @Username)
+        BEGIN
+            RAISERROR(N'Tên đăng nhập đã tồn tại.', 16, 1);
+            RETURN;
+        END
+        
+        -- Lấy RoleID
+        DECLARE @RoleID INT;
+        SELECT @RoleID = RoleID FROM Roles WHERE RoleName = @RoleName;
+        
+        IF @RoleID IS NULL
+        BEGIN
+            -- Tạo role nếu chưa có
+            INSERT INTO Roles (RoleName) VALUES (@RoleName);
+            SET @RoleID = SCOPE_IDENTITY();
+        END
+        
+        -- Tạo tài khoản
+        INSERT INTO Accounts (Username, Password, RoleID, Status)
+        VALUES (@Username, @Password, @RoleID, N'Active');
+        
+        -- Tạo thông tin người dùng
+        -- UserType map từ RoleName
+        DECLARE @UserType NVARCHAR(20) = @RoleName;
+        
+        INSERT INTO Users (FullName, Email, Username, UserType)
+        VALUES (@Username, @Email, @Username, @UserType);
+        
+        COMMIT TRANSACTION;
+        
+        SELECT N'Thành công' AS Status, N'Đăng ký thành công!' AS Message;
+        
+    END TRY
+    BEGIN CATCH
+        IF @@TRANCOUNT > 0
+            ROLLBACK TRANSACTION;
+        THROW;
+    END CATCH
+END
+GO
+
+-- =============================================
+-- SP15: LẤY TÀI KHOẢN THEO EMAIL (ForgotPassword)
+-- =============================================
+IF OBJECT_ID('sp_GetAccountsByEmail', 'P') IS NOT NULL
+    DROP PROCEDURE sp_GetAccountsByEmail;
+GO
+
+CREATE PROCEDURE sp_GetAccountsByEmail
+    @Email NVARCHAR(100)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    
+    SELECT a.Username, r.RoleName
+    FROM Users u
+    INNER JOIN Accounts a ON u.Username = a.Username
+    INNER JOIN Roles r ON a.RoleID = r.RoleID
+    WHERE u.Email = @Email AND a.Status = N'Active';
+END
+GO
+
+-- =============================================
+-- SP16: ĐỔI MẬT KHẨU (ChangePassword)
+-- =============================================
+IF OBJECT_ID('sp_ChangePassword', 'P') IS NOT NULL
+    DROP PROCEDURE sp_ChangePassword;
+GO
+
+CREATE PROCEDURE sp_ChangePassword
+    @Username NVARCHAR(50),
+    @NewPassword NVARCHAR(255)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    
+    IF NOT EXISTS (SELECT 1 FROM Accounts WHERE Username = @Username)
+    BEGIN
+        RAISERROR(N'Không tìm thấy tài khoản.', 16, 1);
+        RETURN;
+    END
+    
+    UPDATE Accounts
+    SET Password = @NewPassword
+    WHERE Username = @Username;
+    
+    SELECT @@ROWCOUNT AS RowsAffected;
+END
+GO
+
+-- =============================================
+-- SP17: LẤY SÁCH ĐANG MƯỢN CỦA NGƯỜI DÙNG (cho Return)
+-- Trả về sách mà user đã mượn (Muon, Status=1 Duyệt)
+-- nhưng chưa có yêu cầu trả được duyệt (Tra, Status=1)
+-- và chưa có yêu cầu trả đang chờ (Tra, Status=0)
+-- =============================================
+IF OBJECT_ID('sp_GetBorrowedBooks', 'P') IS NOT NULL
+    DROP PROCEDURE sp_GetBorrowedBooks;
+GO
+
+CREATE PROCEDURE sp_GetBorrowedBooks
+    @UserID INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    
+    SELECT 
+        b.BookID,
+        b.Title + N' (' + b.Author + N')' AS Display
+    FROM Requests r
+    INNER JOIN Books b ON r.BookID = b.BookID
+    WHERE r.SenderID = @UserID
+        AND r.RequestType = N'Muon'
+        AND r.Status = 1  -- Đã duyệt mượn
+        AND NOT EXISTS (
+            -- Chưa có yêu cầu trả đã duyệt hoặc đang chờ cho cùng sách & user
+            SELECT 1 FROM Requests r2
+            WHERE r2.SenderID = @UserID
+                AND r2.BookID = r.BookID
+                AND r2.RequestType = N'Tra'
+                AND r2.Status IN (0, 1)  -- Đang chờ hoặc đã duyệt
+                AND r2.RequestDate > r.RequestDate
+        )
+    ORDER BY b.Title;
+END
+GO
+
+PRINT N'✓ Đã tạo thành công 17 Stored Procedures';
 PRINT N'';
 PRINT N'Danh sách Procedures:';
 PRINT N'  1.  sp_SubmitRequest        - Gửi yêu cầu';
@@ -699,4 +1013,37 @@ PRINT N'  9.  sp_GetUserIdByUsername  - Lấy UserID theo Username';
 PRINT N'  10. sp_GetBooks             - Lấy danh sách sách';
 PRINT N'  11. sp_ApproveGenericRequest- Duyệt yêu cầu ThemSachMoi/TaiBan';
 PRINT N'  12. sp_ViewAllRequests      - Xem tất cả yêu cầu (Thủ thư)';
+PRINT N'  13. sp_Login                - Đăng nhập';
+PRINT N'  14. sp_Register             - Đăng ký tài khoản';
+PRINT N'  15. sp_GetAccountsByEmail   - Lấy tài khoản theo email';
+PRINT N'  16. sp_ChangePassword       - Đổi mật khẩu';
+PRINT N'  17. sp_GetBorrowedBooks     - Lấy sách đang mượn của người dùng';
+GO
+-- =============================================
+-- SP9: GET BORROWED BOOKS (For Student/Lecturer Return)
+-- =============================================
+IF OBJECT_ID('sp_GetBorrowedBooks', 'P') IS NOT NULL
+    DROP PROCEDURE sp_GetBorrowedBooks;
+GO
+
+CREATE PROCEDURE sp_GetBorrowedBooks
+    @UserID INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT 
+        b.BookID,
+        b.Title + ' (ID: ' + CAST(b.BookID AS NVARCHAR(20)) + ')' AS Display
+    FROM Requests r
+    JOIN Books b ON r.BookID = b.BookID
+    WHERE r.SenderID = @UserID
+      AND r.Status = 1 -- Approved requests only
+      AND r.RequestType IN ('Muon', 'Tra')
+    GROUP BY b.BookID, b.Title
+    HAVING 
+        (SUM(CASE WHEN r.RequestType = 'Muon' THEN 1 ELSE 0 END) 
+         - 
+         SUM(CASE WHEN r.RequestType = 'Tra' THEN 1 ELSE 0 END)) > 0
+END
 GO

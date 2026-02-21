@@ -36,7 +36,7 @@ CREATE TABLE Users (
     FullName NVARCHAR(100) NOT NULL,
     Email NVARCHAR(100),
     Phone NVARCHAR(20),
-    UserType NVARCHAR(20) CHECK (UserType IN (N'Student', N'Lecturer')),
+    UserType NVARCHAR(20) CHECK (UserType IN (N'Student', N'Lecturer', N'Librarian')),
     Username NVARCHAR(50) NOT NULL,
     CONSTRAINT FK_Users_Accounts FOREIGN KEY (Username) REFERENCES Accounts(Username)
 );
@@ -61,6 +61,10 @@ CREATE TABLE Requests (
     BookID INT NULL, -- NULL nếu là yêu cầu thêm sách mới
     RequestType NVARCHAR(20) NOT NULL CHECK (RequestType IN (N'Muon', N'Tra', N'ThemSachMoi', N'TaiBan')),
     Description NVARCHAR(500), -- Mô tả chi tiết từ Giảng viên
+    RequestedTitle NVARCHAR(200) NULL, -- Tên sách yêu cầu (ThemSachMoi/TaiBan)
+    RequestedAuthor NVARCHAR(100) NULL, -- Tác giả yêu cầu
+    RequestedCategory NVARCHAR(50) NULL, -- Thể loại yêu cầu
+    RequestedQuantity INT NULL, -- Số lượng yêu cầu
     RequestDate DATETIME DEFAULT GETDATE(),
     Status INT DEFAULT 0 CHECK (Status IN (0, 1, 2)), -- 0: Chờ, 1: Duyệt, 2: Từ chối
     ApproverID INT NULL, -- Thủ thư duyệt

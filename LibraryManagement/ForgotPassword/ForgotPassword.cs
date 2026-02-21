@@ -18,16 +18,16 @@ namespace LibraryManagement
         private const string ConnectionString =
             @"Server=.\SQLEXPRESS;Database=LibraryManagement;Trusted_Connection=True;TrustServerCertificate=True;";
 
-        // ── SMTP settings ──────────────────────────────────────────
-        // Replace with your own sender email and App Password.
-        // For Gmail: enable 2FA then create an App Password at
+        // ── Cài đặt SMTP ──────────────────────────────────────────
+        // Thay thế bằng email người gửi và Mật khẩu ứng dụng của riêng bạn.
+        // Đối với Gmail: bật 2FA sau đó tạo Mật khẩu ứng dụng tại
         // https://myaccount.google.com/apppasswords
         private const string SmtpHost = "smtp.gmail.com";
         private const int SmtpPort = 587;
-        private const string SenderEmail = "tahuuviet2006@gmail.com";      // ← change
-        private const string SenderPassword = "jvny nwix bkeg tslh";       // ← change
+        private const string SenderEmail = "tahuuviet2006@gmail.com";      // ← thay đổi
+        private const string SenderPassword = "jvny nwix bkeg tslh";       // ← thay đổi
 
-        // ── OTP state ──────────────────────────────────────────────
+        // ── Trạng thái OTP ──────────────────────────────────────────────
         private string? _generatedOtp;
         private DateTime _otpSentTime;
         private readonly TimeSpan _otpExpiry = TimeSpan.FromSeconds(120);
@@ -39,13 +39,13 @@ namespace LibraryManagement
         {
             InitializeComponent();
 
-            // Initial UI state
+            // Trạng thái giao diện người dùng ban đầu
             Accountcombo.Enabled = false;
             otpTextBox.Enabled = false;
             OTPResendbtn.Enabled = false;
             Restorebtn.Enabled = false;
 
-            // Wire up events
+            // Gắn các sự kiện
             Confirmbtn.Click += Confirmbtn_Click;
             OTPResendbtn.Click += OTPResendbtn_Click;
             Restorebtn.Click += Restorebtn_Click;
@@ -53,13 +53,13 @@ namespace LibraryManagement
         }
 
         // ════════════════════════════════════════════════════════════
-        //  1. CONFIRM BUTTON – query accounts & send OTP
+        //  1. NÚT XÁC NHẬN – truy vấn tài khoản & gửi OTP
         // ════════════════════════════════════════════════════════════
         private void Confirmbtn_Click(object? sender, EventArgs e)
         {
             string email = recoveryemailtb.Text.Trim();
 
-            // Validate email format
+            // Xác thực định dạng email
             if (string.IsNullOrWhiteSpace(email) || !IsValidEmail(email))
             {
                 MessageBox.Show("Vui lòng nhập địa chỉ email hợp lệ.",
@@ -68,7 +68,7 @@ namespace LibraryManagement
                 return;
             }
 
-            // Query accounts registered with this email
+            // Truy vấn các tài khoản đã đăng ký với email này
             var accounts = GetAccountsByEmail(email);
 
             if (accounts.Count == 0)
@@ -78,7 +78,7 @@ namespace LibraryManagement
                 return;
             }
 
-            // Populate combo box: "username (Role)"
+            // Điền vào combo box: "username (Role)"
             Accountcombo.DataSource = null;
             Accountcombo.Items.Clear();
             Accountcombo.DataSource = accounts;
@@ -86,16 +86,16 @@ namespace LibraryManagement
             Accountcombo.ValueMember = "Username";
             Accountcombo.Enabled = true;
 
-            // Lock the email field so the user can't change it after confirming
+            // Khóa trường email để người dùng không thể thay đổi sau khi xác nhận
             recoveryemailtb.Enabled = false;
             Confirmbtn.Enabled = false;
 
-            // Generate and send OTP
+            // Tạo và gửi OTP
             SendOtp(email);
         }
 
         // ════════════════════════════════════════════════════════════
-        //  2. RESEND OTP BUTTON
+        //  2. NÚT GỬI LẠI OTP
         // ════════════════════════════════════════════════════════════
         private void OTPResendbtn_Click(object? sender, EventArgs e)
         {
@@ -106,7 +106,7 @@ namespace LibraryManagement
         }
 
         // ════════════════════════════════════════════════════════════
-        //  3. OTP TEXT CHANGED – auto-verify when 6 digits entered
+        //  3. VĂN BẢN OTP THAY ĐỔI – tự động xác minh khi nhập 6 chữ số
         // ════════════════════════════════════════════════════════════
         private void OtpTextBox_TextChanged(object? sender, EventArgs e)
         {
@@ -118,14 +118,14 @@ namespace LibraryManagement
                 return;
             }
 
-            // Verify OTP
+            // Xác minh OTP
             if (_generatedOtp == null)
             {
                 Restorebtn.Enabled = false;
                 return;
             }
 
-            // Check expiry
+            // Kiểm tra hết hạn
             if (DateTime.Now - _otpSentTime > _otpExpiry)
             {
                 MessageBox.Show("Mã OTP đã hết hạn. Vui lòng gửi lại.",
@@ -135,7 +135,7 @@ namespace LibraryManagement
                 return;
             }
 
-            // Compare OTP (constant-time comparison to prevent timing attacks)
+            // So sánh OTP (so sánh thời gian không đổi để ngăn chặn các cuộc tấn công định thời)
             if (CryptographicOperations.FixedTimeEquals(
                     Encoding.UTF8.GetBytes(enteredOtp),
                     Encoding.UTF8.GetBytes(_generatedOtp)))
@@ -149,7 +149,7 @@ namespace LibraryManagement
         }
 
         // ════════════════════════════════════════════════════════════
-        //  4. RESTORE BUTTON – open ChangePassword form
+        //  4. NÚT KHÔI PHỤC – mở form ChangePassword
         // ════════════════════════════════════════════════════════════
         private void Restorebtn_Click(object? sender, EventArgs e)
         {
@@ -160,7 +160,7 @@ namespace LibraryManagement
                 return;
             }
 
-            // Double-check OTP validity one more time
+            // Kiểm tra lại tính hợp lệ của OTP một lần nữa
             if (_generatedOtp == null || DateTime.Now - _otpSentTime > _otpExpiry)
             {
                 MessageBox.Show("Mã OTP đã hết hạn. Vui lòng gửi lại.",
@@ -171,7 +171,7 @@ namespace LibraryManagement
 
             string selectedUsername = Accountcombo.SelectedValue.ToString()!;
 
-            // Open ChangePassword form
+            // Mở form ChangePassword
             using (var changeForm = new ChangePassword(selectedUsername))
             {
                 this.Hide();
@@ -188,13 +188,13 @@ namespace LibraryManagement
         }
 
         // ════════════════════════════════════════════════════════════
-        //  HELPER: Generate & send OTP
+        //  HÀM HỖ TRỢ: Tạo & gửi OTP
         // ════════════════════════════════════════════════════════════
         private void SendOtp(string recipientEmail)
         {
             try
             {
-                // Generate a cryptographically secure 6-digit OTP
+                // Tạo OTP 6 chữ số an toàn về mặt mật mã
                 _generatedOtp = GenerateSecureOtp();
                 _otpSentTime = DateTime.Now;
 
@@ -291,14 +291,8 @@ namespace LibraryManagement
                 using var conn = new SqlConnection(ConnectionString);
                 conn.Open();
 
-                const string query = @"
-                    SELECT a.Username, r.RoleName
-                    FROM Users u
-                    INNER JOIN Accounts a ON u.Username = a.Username
-                    INNER JOIN Roles r ON a.RoleID = r.RoleID
-                    WHERE u.Email = @Email AND a.Status = 'Active'";
-
-                using var cmd = new SqlCommand(query, conn);
+                using var cmd = new SqlCommand("sp_GetAccountsByEmail", conn);
+                cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.Add("@Email", SqlDbType.NVarChar, 100).Value = email;
 
                 using var reader = cmd.ExecuteReader();
