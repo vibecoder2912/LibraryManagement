@@ -22,7 +22,7 @@ namespace LibraryManagement.Main_Forms
             InitializeComponent();
             _username = username;
 
-            // Wire up events
+            // Gắn các sự kiện
             this.Load += Librarian_Load;
             btnDuyet.Click += BtnDuyet_Click;
             btnTuChoi.Click += BtnTuChoi_Click;
@@ -41,7 +41,7 @@ namespace LibraryManagement.Main_Forms
 
                 this.Text = $"Thủ thư - {_username}";
 
-                // Default to showing pending requests
+                // Mặc định hiển thị các yêu cầu chờ duyệt
                 cbStatus.SelectedIndex = 1; // "Chờ duyệt"
                 LoadRequests();
             }
@@ -53,7 +53,7 @@ namespace LibraryManagement.Main_Forms
         }
 
         // ════════════════════════════════════════════════════════════
-        //  VIEW / FILTER BUTTON
+        //  NÚT XEM / LỌC
         // ════════════════════════════════════════════════════════════
         private void btnXem_Click(object sender, EventArgs e)
         {
@@ -61,7 +61,7 @@ namespace LibraryManagement.Main_Forms
         }
 
         // ════════════════════════════════════════════════════════════
-        //  APPROVE BUTTON (Duyệt)
+        //  NÚT DUYỆT (Duyệt)
         // ════════════════════════════════════════════════════════════
         private void BtnDuyet_Click(object? sender, EventArgs e)
         {
@@ -88,7 +88,7 @@ namespace LibraryManagement.Main_Forms
 
                 string spName;
 
-                // Determine which stored procedure to use based on request type
+                // Xác định stored procedure nào sẽ sử dụng dựa trên loại yêu cầu
                 switch (requestType)
                 {
                     case "Muon":
@@ -99,7 +99,7 @@ namespace LibraryManagement.Main_Forms
                         break;
                     case "ThemSachMoi":
                     case "TaiBan":
-                        // For new book / reprint requests, approve by setting status = 1
+                        // Đối với yêu cầu sách mới / tái bản, duyệt bằng cách đặt trạng thái = 1
                         ApproveGenericRequest(conn, requestId);
                         LoadRequests();
                         return;
@@ -132,7 +132,7 @@ namespace LibraryManagement.Main_Forms
         }
 
         // ════════════════════════════════════════════════════════════
-        //  REJECT BUTTON (Từ chối)
+        //  NÚT TỪ CHỐI (Từ chối)
         // ════════════════════════════════════════════════════════════
         private void BtnTuChoi_Click(object? sender, EventArgs e)
         {
@@ -145,10 +145,10 @@ namespace LibraryManagement.Main_Forms
 
             int requestId = Convert.ToInt32(dgvRequests.CurrentRow.Cells["RequestID"].Value);
 
-            // Ask for reason
+            // Hỏi lý do
             string? reason = ShowInputDialog("Nhập lý do từ chối:", "Từ chối yêu cầu");
 
-            if (reason == null) return; // user cancelled
+            if (reason == null) return; // người dùng đã hủy
 
             try
             {
@@ -179,7 +179,7 @@ namespace LibraryManagement.Main_Forms
         }
 
         // ════════════════════════════════════════════════════════════
-        //  REFRESH BUTTON
+        //  NÚT LÀM MỚI
         // ════════════════════════════════════════════════════════════
         private void BtnRefresh_Click(object? sender, EventArgs e)
         {
@@ -187,12 +187,12 @@ namespace LibraryManagement.Main_Forms
         }
 
         // ════════════════════════════════════════════════════════════
-        //  HELPERS
+        //  HÀM HỖ TRỢ
         // ════════════════════════════════════════════════════════════
 
         /// <summary>
-        /// Loads requests into the DataGridView based on the selected status filter.
-        /// Uses sp_ViewAllRequests stored procedure for all filtering.
+        /// Tải các yêu cầu vào DataGridView dựa trên bộ lọc trạng thái đã chọn.
+        /// Sử dụng stored procedure sp_ViewAllRequests cho tất cả các bộ lọc.
         /// </summary>
         private void LoadRequests()
         {
@@ -206,7 +206,7 @@ namespace LibraryManagement.Main_Forms
                 using var cmd = new SqlCommand("sp_ViewAllRequests", conn);
                 cmd.CommandType = CommandType.StoredProcedure;
 
-                // Map combo index to status parameter
+                // Ánh xạ chỉ số combo sang tham số trạng thái
                 int? statusFilter = selectedIndex switch
                 {
                     0 => null,  // "Tất cả"
@@ -230,7 +230,12 @@ namespace LibraryManagement.Main_Forms
                 dgvRequests.DataSource = dt;
                 dgvRequests.AutoResizeColumns();
 
-                // Keep RequestID visible for approve/reject operations but make it small
+                if (dgvRequests.Columns.Contains("DaysRemaining"))
+                    dgvRequests.Columns["DaysRemaining"]!.HeaderText = "Số ngày đến hạn";
+                if (dgvRequests.Columns.Contains("OverdueDays"))
+                    dgvRequests.Columns["OverdueDays"]!.HeaderText = "Số ngày trễ";
+
+                // Giữ RequestID hiển thị cho các thao tác duyệt/từ chối nhưng làm cho nó nhỏ lại
                 if (dgvRequests.Columns.Contains("RequestID"))
                 {
                     dgvRequests.Columns["RequestID"]!.Width = 50;
@@ -245,7 +250,7 @@ namespace LibraryManagement.Main_Forms
         }
 
         /// <summary>
-        /// Approves a ThemSachMoi or TaiBan request via sp_ApproveGenericRequest.
+        /// Duyệt yêu cầu ThemSachMoi hoặc TaiBan thông qua sp_ApproveGenericRequest.
         /// </summary>
         private void ApproveGenericRequest(SqlConnection conn, int requestId)
         {
@@ -277,7 +282,7 @@ namespace LibraryManagement.Main_Forms
         }
 
         /// <summary>
-        /// Shows a simple input dialog and returns the entered text, or null if cancelled.
+        /// Hiển thị hộp thoại nhập liệu đơn giản và trả về văn bản đã nhập, hoặc null nếu bị hủy.
         /// </summary>
         private static string? ShowInputDialog(string prompt, string title)
         {
@@ -302,7 +307,7 @@ namespace LibraryManagement.Main_Forms
         }
 
         // ════════════════════════════════════════════════════════════
-        //  LOGOUT
+        //  ĐĂNG XUẤT
         // ════════════════════════════════════════════════════════════
         private void LogOutToolStripMenuItem_Click(object? sender, EventArgs e)
         {

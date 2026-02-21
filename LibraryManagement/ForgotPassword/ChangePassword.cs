@@ -69,23 +69,25 @@ namespace LibraryManagement
                 using var conn = new SqlConnection(ConnectionString);
                 conn.Open();
 
-                const string query = "UPDATE Accounts SET Password = @Password WHERE Username = @Username";
-
-                using var cmd = new SqlCommand(query, conn);
-                cmd.Parameters.Add("@Password", SqlDbType.NVarChar, 255).Value = newPassword;
+                using var cmd = new SqlCommand("sp_ChangePassword", conn);
+                cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.Add("@Username", SqlDbType.NVarChar, 50).Value = _username;
+                cmd.Parameters.Add("@NewPassword", SqlDbType.NVarChar, 255).Value = newPassword;
 
-                int rowsAffected = cmd.ExecuteNonQuery();
-
-                if (rowsAffected > 0)
+                using var reader = cmd.ExecuteReader();
+                if (reader.Read())
                 {
-                    this.DialogResult = DialogResult.OK;
-                    this.Close();
-                }
-                else
-                {
-                    MessageBox.Show("Không tìm thấy tài khoản. Vui lòng thử lại.",
-                        "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    int rowsAffected = reader.GetInt32(reader.GetOrdinal("RowsAffected"));
+                    if (rowsAffected > 0)
+                    {
+                        this.DialogResult = DialogResult.OK;
+                        this.Close();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Không tìm thấy tài khoản. Vui lòng thử lại.",
+                            "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
                 }
             }
             catch (SqlException ex)

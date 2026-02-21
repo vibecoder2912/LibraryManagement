@@ -10,9 +10,9 @@ namespace LibraryManagement.Main_Forms
 {
     public partial class FormBookInput : Form
     {
-        public string BookTitle { get; private set; }
-        public string Author { get; private set; }
-        public string Category { get; private set; }
+        public string BookTitle { get; private set; } = string.Empty;
+        public string Author { get; private set; } = string.Empty;
+        public string Category { get; private set; } = string.Empty;
         public int TotalQuantity { get; private set; }
         public FormBookInput()
         {

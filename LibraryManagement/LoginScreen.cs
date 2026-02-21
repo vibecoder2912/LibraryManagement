@@ -12,7 +12,7 @@ namespace LibraryManagement
 {
     public partial class LoginScreen : Form
     {
-        // Update this connection string to match your SQL Server instance
+        // Cập nhật chuỗi kết nối này để khớp với phiên bản SQL Server của bạn
         private const string ConnectionString =
             @"Server=.\SQLEXPRESS;Database=LibraryManagement;Trusted_Connection=True;TrustServerCertificate=True;";
 
@@ -20,27 +20,27 @@ namespace LibraryManagement
         {
             InitializeComponent();
 
-            // Setup the reveal button with images
+            // Thiết lập nút hiển thị với hình ảnh
             Revealbtn.Text = "";
             Revealbtn.Size = new Size(30, 30);
             Revealbtn.FlatStyle = FlatStyle.Flat;
             Revealbtn.FlatAppearance.BorderSize = 0;
             Revealbtn.BackgroundImageLayout = ImageLayout.Zoom;
 
-            // Start with password hidden, show eye icon
+            // Bắt đầu với mật khẩu bị ẩn, hiển thị biểu tượng con mắt
             Revealbtn.BackgroundImage = Properties.Resources.Eye;
             passtb.UseSystemPasswordChar = true;
         }
 
         private void Revealbtn_Click(object sender, EventArgs e)
         {
-            // Toggle password visibility
+            // Chuyển đổi hiển thị mật khẩu
             passtb.UseSystemPasswordChar = !passtb.UseSystemPasswordChar;
 
-            // Toggle between eye and eye_off images
+            // Chuyển đổi giữa hình ảnh eye và eye_off
             Revealbtn.BackgroundImage = passtb.UseSystemPasswordChar
-                ? Properties.Resources.Eye      // password hidden - show eye
-                : Properties.Resources.Eye_off;  // password visible - show eye_off
+                ? Properties.Resources.Eye      // mật khẩu bị ẩn - hiển thị eye
+                : Properties.Resources.Eye_off;  // mật khẩu hiển thị - hiển thị eye_off
         }
 
         private void Loginbtn_Click(object sender, EventArgs e)
@@ -48,7 +48,7 @@ namespace LibraryManagement
             string username = usernametb.Text.Trim();
             string password = passtb.Text;
 
-            // --- Input validation ---
+            // --- Xác thực đầu vào ---
             if (string.IsNullOrWhiteSpace(username))
             {
                 MessageBox.Show("Vui lòng nhập tên đăng nhập.", "Lỗi",
@@ -65,27 +65,22 @@ namespace LibraryManagement
                 return;
             }
 
-            // --- Database authentication ---
+            // --- Xác thực cơ sở dữ liệu ---
             try
             {
                 using SqlConnection conn = new SqlConnection(ConnectionString);
                 conn.Open();
 
-                // Parameterized query to prevent SQL injection and get role information
-                const string query =
-                    "SELECT a.Password, a.Status, r.RoleName " +
-                    "FROM Accounts a " +
-                    "INNER JOIN Roles r ON a.RoleID = r.RoleID " +
-                    "WHERE a.Username = @Username";
-
-                using SqlCommand cmd = new SqlCommand(query, conn);
+                // Sử dụng stored procedure thay vì SQL nội tuyến
+                using SqlCommand cmd = new SqlCommand("sp_Login", conn);
+                cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.Add("@Username", SqlDbType.NVarChar, 50).Value = username;
 
                 using SqlDataReader reader = cmd.ExecuteReader();
 
                 if (!reader.Read())
                 {
-                    // Username not found – use a generic message to avoid username enumeration
+                    // Không tìm thấy tên đăng nhập – sử dụng thông báo chung để tránh liệt kê tên đăng nhập
                     MessageBox.Show("Tên đăng nhập hoặc mật khẩu không đúng.", "Đăng nhập thất bại",
                         MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
@@ -95,7 +90,7 @@ namespace LibraryManagement
                 string status = reader.GetString(reader.GetOrdinal("Status"));
                 string roleName = reader.GetString(reader.GetOrdinal("RoleName"));
 
-                // Check if the account is locked
+                // Kiểm tra xem tài khoản có bị khóa không
                 if (status == "Locked")
                 {
                     MessageBox.Show("Tài khoản của bạn đã bị khóa. Vui lòng liên hệ quản trị viên.",
@@ -103,7 +98,7 @@ namespace LibraryManagement
                     return;
                 }
 
-                // Verify password (plain-text comparison for now; replace with hash check later)
+                // Xác minh mật khẩu (hiện tại so sánh văn bản thuần túy; thay thế bằng kiểm tra băm sau)
                 if (storedPassword != password)
                 {
                     MessageBox.Show("Tên đăng nhập hoặc mật khẩu không đúng.", "Đăng nhập thất bại",
@@ -111,11 +106,11 @@ namespace LibraryManagement
                     return;
                 }
 
-                // --- Login successful ---
+                // --- Đăng nhập thành công ---
                 MessageBox.Show("Đăng nhập thành công!", "Thành công",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                // Hide login form and show appropriate form based on role
+                // Ẩn form đăng nhập và hiển thị form phù hợp dựa trên vai trò
                 this.Hide();
                 Form mainForm = roleName switch
                 {
@@ -124,7 +119,7 @@ namespace LibraryManagement
                     "Librarian" => new Librarian(username),
                     _ => throw new InvalidOperationException($"Unknown role: {roleName}")
                 };
-                mainForm.FormClosed += (s, args) => this.Close(); // Close login form when main form closes
+                mainForm.FormClosed += (s, args) => this.Close(); // Đóng form đăng nhập khi form chính đóng
                 mainForm.Show();
             }
             catch (SqlException ex)
@@ -146,24 +141,24 @@ namespace LibraryManagement
 
         private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            // Show register form as modal dialog
+            // Hiển thị form đăng ký dưới dạng hộp thoại modal
             using (var registerForm = new RegisterForm())
             {
                 DialogResult result = registerForm.ShowDialog(this);
 
-                // Clear password field for security
+                // Xóa trường mật khẩu để bảo mật
                 passtb.Clear();
 
-                // If user successfully registered, optionally pre-fill username
+                // Nếu người dùng đăng ký thành công, tùy chọn điền sẵn tên đăng nhập
                 if (result == DialogResult.OK)
                 {
-                    // Optionally: usernametb.Text = registerForm.RegisteredUsername;
+                    // Tùy chọn: usernametb.Text = registerForm.RegisteredUsername;
                     MessageBox.Show("Đăng ký thành công! Vui lòng đăng nhập.", "Thành công",
                         MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             }
 
-            // Return focus to username field
+            // Trả lại tiêu điểm cho trường tên đăng nhập
             usernametb.Focus();
         }
 
