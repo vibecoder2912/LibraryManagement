@@ -29,167 +29,365 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Student));
-            menuStrip1 = new MenuStrip();
-            menuToolStripMenuItem = new ToolStripMenuItem();
-            logOutToolStripMenuItem = new ToolStripMenuItem();
-            label1 = new Label();
-            cbBooks = new ComboBox();
-            btnMuon = new Button();
-            lblBorrowedBooks = new Label();
-            cbBorrowedBooks = new ComboBox();
-            btnTra = new Button();
+            textBox7 = new TextBox();
+            label7 = new Label();
+            tableLayoutPanel5 = new TableLayoutPanel();
+            btnReturn = new Button();
+            btnBorrow = new Button();
+            textBox6 = new TextBox();
+            label6 = new Label();
+            textBox5 = new TextBox();
+            label5 = new Label();
+            textBox4 = new TextBox();
+            label4 = new Label();
+            textBox3 = new TextBox();
+            label3 = new Label();
+            textBox2 = new TextBox();
             label2 = new Label();
-            cbStatus = new ComboBox();
-            btnXem = new Button();
-            dgvRequests = new DataGridView();
+            label1 = new Label();
+            textBox1 = new TextBox();
+            tableLayoutPanel1 = new TableLayoutPanel();
+            panel2 = new Panel();
+            dgvBorrowed = new DataGridView();
+            tabPage2 = new TabPage();
+            dgvAvailable = new DataGridView();
+            tabPage1 = new TabPage();
+            tabControl1 = new TabControl();
+            panel1 = new Panel();
+            logouttsmi = new ToolStripMenuItem();
+            toolStripMenuItem1 = new ToolStripMenuItem();
+            menuStrip1 = new MenuStrip();
+            tableLayoutPanel5.SuspendLayout();
+            tableLayoutPanel1.SuspendLayout();
+            panel2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvBorrowed).BeginInit();
+            tabPage2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvAvailable).BeginInit();
+            tabPage1.SuspendLayout();
+            tabControl1.SuspendLayout();
+            panel1.SuspendLayout();
             menuStrip1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvRequests).BeginInit();
             SuspendLayout();
             // 
-            // menuStrip1
+            // textBox7
             // 
-            menuStrip1.ImageScalingSize = new Size(20, 20);
-            menuStrip1.Items.AddRange(new ToolStripItem[] { menuToolStripMenuItem });
-            menuStrip1.Location = new Point(0, 0);
-            menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(914, 28);
-            menuStrip1.TabIndex = 0;
-            menuStrip1.Text = "menuStrip1";
+            textBox7.Dock = DockStyle.Fill;
+            textBox7.Location = new Point(91, 321);
+            textBox7.Name = "textBox7";
+            textBox7.Size = new Size(506, 23);
+            textBox7.TabIndex = 19;
             // 
-            // menuToolStripMenuItem
+            // label7
             // 
-            menuToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { logOutToolStripMenuItem });
-            menuToolStripMenuItem.Name = "menuToolStripMenuItem";
-            menuToolStripMenuItem.Size = new Size(60, 24);
-            menuToolStripMenuItem.Text = "Menu";
+            label7.AutoSize = true;
+            label7.Dock = DockStyle.Fill;
+            label7.Location = new Point(3, 318);
+            label7.Name = "label7";
+            label7.Size = new Size(82, 67);
+            label7.TabIndex = 18;
+            label7.Text = "Trạng Thái";
             // 
-            // logOutToolStripMenuItem
+            // tableLayoutPanel5
             // 
-            logOutToolStripMenuItem.Name = "logOutToolStripMenuItem";
-            logOutToolStripMenuItem.Size = new Size(145, 26);
-            logOutToolStripMenuItem.Text = "Log Out";
-            logOutToolStripMenuItem.Click += logOutToolStripMenuItem_Click;
+            tableLayoutPanel5.ColumnCount = 2;
+            tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tableLayoutPanel5.Controls.Add(btnReturn, 1, 0);
+            tableLayoutPanel5.Controls.Add(btnBorrow, 0, 0);
+            tableLayoutPanel5.Dock = DockStyle.Right;
+            tableLayoutPanel5.Location = new Point(450, 388);
+            tableLayoutPanel5.Name = "tableLayoutPanel5";
+            tableLayoutPanel5.RowCount = 1;
+            tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tableLayoutPanel5.Size = new Size(147, 35);
+            tableLayoutPanel5.TabIndex = 17;
             // 
-            // label1
+            // btnReturn
             // 
-            label1.AutoSize = true;
-            label1.Location = new Point(12, 40);
-            label1.Name = "label1";
-            label1.Size = new Size(79, 20);
-            label1.TabIndex = 1;
-            label1.Text = "Chọn sách:";
+            btnReturn.Dock = DockStyle.Fill;
+            btnReturn.Location = new Point(76, 3);
+            btnReturn.Name = "btnReturn";
+            btnReturn.Size = new Size(68, 29);
+            btnReturn.TabIndex = 1;
+            btnReturn.Text = "Trả";
+            btnReturn.UseVisualStyleBackColor = true;
             // 
-            // cbBooks
+            // btnBorrow
             // 
-            cbBooks.DropDownStyle = ComboBoxStyle.DropDownList;
-            cbBooks.FormattingEnabled = true;
-            cbBooks.Location = new Point(120, 36);
-            cbBooks.Name = "cbBooks";
-            cbBooks.Size = new Size(225, 28);
-            cbBooks.TabIndex = 2;
+            btnBorrow.Dock = DockStyle.Fill;
+            btnBorrow.Location = new Point(3, 3);
+            btnBorrow.Name = "btnBorrow";
+            btnBorrow.Size = new Size(67, 29);
+            btnBorrow.TabIndex = 0;
+            btnBorrow.Text = "Mượn";
+            btnBorrow.UseVisualStyleBackColor = true;
             // 
-            // btnMuon
+            // textBox6
             // 
-            btnMuon.Location = new Point(360, 35);
-            btnMuon.Name = "btnMuon";
-            btnMuon.Size = new Size(94, 29);
-            btnMuon.TabIndex = 3;
-            btnMuon.Text = "Mượn";
-            btnMuon.UseVisualStyleBackColor = true;
+            textBox6.Dock = DockStyle.Fill;
+            textBox6.Location = new Point(91, 268);
+            textBox6.Name = "textBox6";
+            textBox6.Size = new Size(506, 23);
+            textBox6.TabIndex = 11;
             // 
-            // lblBorrowedBooks
+            // label6
             // 
-            lblBorrowedBooks.AutoSize = true;
-            lblBorrowedBooks.Location = new Point(12, 80);
-            lblBorrowedBooks.Name = "lblBorrowedBooks";
-            lblBorrowedBooks.Size = new Size(124, 20);
-            lblBorrowedBooks.TabIndex = 4;
-            lblBorrowedBooks.Text = "Sách đang mượn:";
+            label6.AutoSize = true;
+            label6.Dock = DockStyle.Fill;
+            label6.Location = new Point(3, 265);
+            label6.Name = "label6";
+            label6.Size = new Size(82, 53);
+            label6.TabIndex = 10;
+            label6.Text = "Ngày Trả";
             // 
-            // cbBorrowedBooks
+            // textBox5
             // 
-            cbBorrowedBooks.DropDownStyle = ComboBoxStyle.DropDownList;
-            cbBorrowedBooks.FormattingEnabled = true;
-            cbBorrowedBooks.Location = new Point(136, 76);
-            cbBorrowedBooks.Name = "cbBorrowedBooks";
-            cbBorrowedBooks.Size = new Size(209, 28);
-            cbBorrowedBooks.TabIndex = 5;
+            textBox5.Dock = DockStyle.Fill;
+            textBox5.Location = new Point(91, 215);
+            textBox5.Name = "textBox5";
+            textBox5.Size = new Size(506, 23);
+            textBox5.TabIndex = 9;
             // 
-            // btnTra
+            // label5
             // 
-            btnTra.Location = new Point(360, 75);
-            btnTra.Name = "btnTra";
-            btnTra.Size = new Size(94, 29);
-            btnTra.TabIndex = 6;
-            btnTra.Text = "Trả sách";
-            btnTra.UseVisualStyleBackColor = true;
+            label5.AutoSize = true;
+            label5.Dock = DockStyle.Fill;
+            label5.Location = new Point(3, 212);
+            label5.Name = "label5";
+            label5.Size = new Size(82, 53);
+            label5.TabIndex = 8;
+            label5.Text = "Ngày Mượn";
+            // 
+            // textBox4
+            // 
+            textBox4.Dock = DockStyle.Fill;
+            textBox4.Location = new Point(91, 162);
+            textBox4.Name = "textBox4";
+            textBox4.Size = new Size(506, 23);
+            textBox4.TabIndex = 7;
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Dock = DockStyle.Fill;
+            label4.Location = new Point(3, 159);
+            label4.Name = "label4";
+            label4.Size = new Size(82, 53);
+            label4.TabIndex = 6;
+            label4.Text = "Loại Sách";
+            // 
+            // textBox3
+            // 
+            textBox3.Dock = DockStyle.Fill;
+            textBox3.Location = new Point(91, 109);
+            textBox3.Name = "textBox3";
+            textBox3.Size = new Size(506, 23);
+            textBox3.TabIndex = 5;
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Dock = DockStyle.Fill;
+            label3.Location = new Point(3, 106);
+            label3.Name = "label3";
+            label3.Size = new Size(82, 53);
+            label3.TabIndex = 4;
+            label3.Text = "Tác Giả";
+            // 
+            // textBox2
+            // 
+            textBox2.Dock = DockStyle.Fill;
+            textBox2.Location = new Point(91, 56);
+            textBox2.Name = "textBox2";
+            textBox2.Size = new Size(506, 23);
+            textBox2.TabIndex = 3;
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(480, 40);
+            label2.Dock = DockStyle.Fill;
+            label2.Location = new Point(3, 53);
             label2.Name = "label2";
-            label2.Size = new Size(137, 20);
-            label2.TabIndex = 7;
-            label2.Text = "Lọc theo trạng thái:";
+            label2.Size = new Size(82, 53);
+            label2.TabIndex = 2;
+            label2.Text = "Tên sách";
             // 
-            // cbStatus
+            // label1
             // 
-            cbStatus.DropDownStyle = ComboBoxStyle.DropDownList;
-            cbStatus.FormattingEnabled = true;
-            cbStatus.Items.AddRange(new object[] { "Tất cả", "Chờ duyệt", "Đã duyệt", "Từ chối" });
-            cbStatus.Location = new Point(631, 36);
-            cbStatus.Name = "cbStatus";
-            cbStatus.Size = new Size(151, 28);
-            cbStatus.TabIndex = 8;
+            label1.AutoSize = true;
+            label1.Dock = DockStyle.Fill;
+            label1.Location = new Point(3, 0);
+            label1.Name = "label1";
+            label1.Size = new Size(82, 53);
+            label1.TabIndex = 0;
+            label1.Text = "Mã Sách";
             // 
-            // btnXem
+            // textBox1
             // 
-            btnXem.Location = new Point(800, 35);
-            btnXem.Name = "btnXem";
-            btnXem.Size = new Size(94, 29);
-            btnXem.TabIndex = 9;
-            btnXem.Text = "Xem";
-            btnXem.UseVisualStyleBackColor = true;
+            textBox1.Dock = DockStyle.Fill;
+            textBox1.Location = new Point(91, 3);
+            textBox1.Name = "textBox1";
+            textBox1.Size = new Size(506, 23);
+            textBox1.TabIndex = 1;
             // 
-            // dgvRequests
+            // tableLayoutPanel1
             // 
-            dgvRequests.AllowUserToAddRows = false;
-            dgvRequests.AllowUserToDeleteRows = false;
-            dgvRequests.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvRequests.Location = new Point(12, 130);
-            dgvRequests.Name = "dgvRequests";
-            dgvRequests.ReadOnly = true;
-            dgvRequests.RowHeadersWidth = 51;
-            dgvRequests.Size = new Size(890, 458);
-            dgvRequests.TabIndex = 10;
+            tableLayoutPanel1.ColumnCount = 2;
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 14.666667F));
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 85.3333359F));
+            tableLayoutPanel1.Controls.Add(textBox7, 1, 6);
+            tableLayoutPanel1.Controls.Add(label7, 0, 6);
+            tableLayoutPanel1.Controls.Add(tableLayoutPanel5, 1, 7);
+            tableLayoutPanel1.Controls.Add(textBox6, 1, 5);
+            tableLayoutPanel1.Controls.Add(label6, 0, 5);
+            tableLayoutPanel1.Controls.Add(textBox5, 1, 4);
+            tableLayoutPanel1.Controls.Add(label5, 0, 4);
+            tableLayoutPanel1.Controls.Add(textBox4, 1, 3);
+            tableLayoutPanel1.Controls.Add(label4, 0, 3);
+            tableLayoutPanel1.Controls.Add(textBox3, 1, 2);
+            tableLayoutPanel1.Controls.Add(label3, 0, 2);
+            tableLayoutPanel1.Controls.Add(textBox2, 1, 1);
+            tableLayoutPanel1.Controls.Add(label2, 0, 1);
+            tableLayoutPanel1.Controls.Add(label1, 0, 0);
+            tableLayoutPanel1.Controls.Add(textBox1, 1, 0);
+            tableLayoutPanel1.Dock = DockStyle.Fill;
+            tableLayoutPanel1.Location = new Point(0, 0);
+            tableLayoutPanel1.Name = "tableLayoutPanel1";
+            tableLayoutPanel1.RowCount = 8;
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 12.5F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 12.5F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 12.5F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 12.5F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 12.5F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 12.5F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 15.9624414F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 9.389671F));
+            tableLayoutPanel1.Size = new Size(600, 426);
+            tableLayoutPanel1.TabIndex = 0;
+            // 
+            // panel2
+            // 
+            panel2.Controls.Add(tableLayoutPanel1);
+            panel2.Dock = DockStyle.Fill;
+            panel2.Location = new Point(200, 24);
+            panel2.Name = "panel2";
+            panel2.Size = new Size(600, 426);
+            panel2.TabIndex = 5;
+            // 
+            // dgvBorrowed
+            // 
+            dgvBorrowed.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvBorrowed.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvBorrowed.Dock = DockStyle.Fill;
+            dgvBorrowed.Location = new Point(3, 3);
+            dgvBorrowed.Name = "dgvBorrowed";
+            dgvBorrowed.ReadOnly = true;
+            dgvBorrowed.Size = new Size(186, 392);
+            dgvBorrowed.TabIndex = 1;
+            // 
+            // tabPage2
+            // 
+            tabPage2.Controls.Add(dgvBorrowed);
+            tabPage2.Location = new Point(4, 24);
+            tabPage2.Name = "tabPage2";
+            tabPage2.Padding = new Padding(3);
+            tabPage2.Size = new Size(192, 398);
+            tabPage2.TabIndex = 1;
+            tabPage2.Text = "Sách đã mượn";
+            tabPage2.UseVisualStyleBackColor = true;
+            // 
+            // dgvAvailable
+            // 
+            dgvAvailable.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvAvailable.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvAvailable.Dock = DockStyle.Fill;
+            dgvAvailable.Location = new Point(3, 3);
+            dgvAvailable.Name = "dgvAvailable";
+            dgvAvailable.ReadOnly = true;
+            dgvAvailable.Size = new Size(186, 392);
+            dgvAvailable.TabIndex = 0;
+            // 
+            // tabPage1
+            // 
+            tabPage1.Controls.Add(dgvAvailable);
+            tabPage1.Location = new Point(4, 24);
+            tabPage1.Name = "tabPage1";
+            tabPage1.Padding = new Padding(3);
+            tabPage1.Size = new Size(192, 398);
+            tabPage1.TabIndex = 0;
+            tabPage1.Text = "Sách có sẵn";
+            tabPage1.UseVisualStyleBackColor = true;
+            // 
+            // tabControl1
+            // 
+            tabControl1.Controls.Add(tabPage1);
+            tabControl1.Controls.Add(tabPage2);
+            tabControl1.Dock = DockStyle.Fill;
+            tabControl1.Location = new Point(0, 0);
+            tabControl1.Name = "tabControl1";
+            tabControl1.SelectedIndex = 0;
+            tabControl1.Size = new Size(200, 426);
+            tabControl1.TabIndex = 0;
+            // 
+            // panel1
+            // 
+            panel1.Controls.Add(tabControl1);
+            panel1.Dock = DockStyle.Left;
+            panel1.Location = new Point(0, 24);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(200, 426);
+            panel1.TabIndex = 4;
+            // 
+            // logouttsmi
+            // 
+            logouttsmi.Name = "logouttsmi";
+            logouttsmi.Size = new Size(128, 22);
+            logouttsmi.Text = "Đăng xuất";
+            // 
+            // toolStripMenuItem1
+            // 
+            toolStripMenuItem1.DropDownItems.AddRange(new ToolStripItem[] { logouttsmi });
+            toolStripMenuItem1.Name = "toolStripMenuItem1";
+            toolStripMenuItem1.Size = new Size(42, 20);
+            toolStripMenuItem1.Text = "help";
+            // 
+            // menuStrip1
+            // 
+            menuStrip1.Items.AddRange(new ToolStripItem[] { toolStripMenuItem1 });
+            menuStrip1.Location = new Point(0, 0);
+            menuStrip1.Name = "menuStrip1";
+            menuStrip1.Size = new Size(800, 24);
+            menuStrip1.TabIndex = 3;
+            menuStrip1.Text = "menuStrip1";
             // 
             // Student
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ActiveCaption;
-            ClientSize = new Size(914, 600);
-            Controls.Add(dgvRequests);
-            Controls.Add(btnXem);
-            Controls.Add(cbStatus);
-            Controls.Add(label2);
-            Controls.Add(btnTra);
-            Controls.Add(cbBorrowedBooks);
-            Controls.Add(lblBorrowedBooks);
-            Controls.Add(btnMuon);
-            Controls.Add(cbBooks);
-            Controls.Add(label1);
+            ClientSize = new Size(800, 450);
+            Controls.Add(panel2);
+            Controls.Add(panel1);
             Controls.Add(menuStrip1);
             Icon = (Icon)resources.GetObject("$this.Icon");
-            MainMenuStrip = menuStrip1;
+            Margin = new Padding(3, 2, 3, 2);
             MaximizeBox = false;
             Name = "Student";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Student";
+            Load += Student_Load_1;
+            tableLayoutPanel5.ResumeLayout(false);
+            tableLayoutPanel1.ResumeLayout(false);
+            tableLayoutPanel1.PerformLayout();
+            panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dgvBorrowed).EndInit();
+            tabPage2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dgvAvailable).EndInit();
+            tabPage1.ResumeLayout(false);
+            tabControl1.ResumeLayout(false);
+            panel1.ResumeLayout(false);
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvRequests).EndInit();
             ResumeLayout(false);
             PerformLayout();
 
@@ -197,18 +395,33 @@
 
         #endregion
 
-        private System.Windows.Forms.MenuStrip menuStrip1;
-        private System.Windows.Forms.ToolStripMenuItem menuToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem logOutToolStripMenuItem;
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.ComboBox cbBooks;
-        private System.Windows.Forms.Button btnMuon;
-        private System.Windows.Forms.Label lblBorrowedBooks;
-        private System.Windows.Forms.ComboBox cbBorrowedBooks;
-        private System.Windows.Forms.Button btnTra;
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.ComboBox cbStatus;
-        private System.Windows.Forms.Button btnXem;
-        private System.Windows.Forms.DataGridView dgvRequests;
+        private TextBox textBox7;
+        private Label label7;
+        private TableLayoutPanel tableLayoutPanel5;
+        private Button btnReturn;
+        private Button btnBorrow;
+        private TextBox textBox6;
+        private Label label6;
+        private TextBox textBox5;
+        private Label label5;
+        private TextBox textBox4;
+        private Label label4;
+        private TextBox textBox3;
+        private Label label3;
+        private TextBox textBox2;
+        private Label label2;
+        private Label label1;
+        private TextBox textBox1;
+        private TableLayoutPanel tableLayoutPanel1;
+        private Panel panel2;
+        private DataGridView dgvBorrowed;
+        private TabPage tabPage2;
+        private DataGridView dgvAvailable;
+        private TabPage tabPage1;
+        private TabControl tabControl1;
+        private Panel panel1;
+        private ToolStripMenuItem logouttsmi;
+        private ToolStripMenuItem toolStripMenuItem1;
+        private MenuStrip menuStrip1;
     }
 }
