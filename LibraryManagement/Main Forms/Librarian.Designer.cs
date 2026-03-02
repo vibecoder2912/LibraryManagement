@@ -31,6 +31,11 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Librarian));
             panel2 = new Panel();
             tableLayoutPanel1 = new TableLayoutPanel();
+            tableLayoutPanel5 = new TableLayoutPanel();
+            btnUpdateBook = new Button();
+            btnAddBook = new Button();
+            btnReject = new Button();
+            btnApprove = new Button();
             textBox7 = new TextBox();
             label7 = new Label();
             textBox6 = new TextBox();
@@ -46,9 +51,6 @@
             label1 = new Label();
             textBox1 = new TextBox();
             panel1 = new Panel();
-            logouttsmi = new ToolStripMenuItem();
-            menuStrip1 = new MenuStrip();
-            toolStripMenuItem1 = new ToolStripMenuItem();
             panel3 = new Panel();
             tabControl1 = new TabControl();
             tabPage1 = new TabPage();
@@ -59,15 +61,13 @@
             dgvBorrowing = new DataGridView();
             tabPage4 = new TabPage();
             dgvHistory = new DataGridView();
-            tableLayoutPanel5 = new TableLayoutPanel();
-            btnUpdateBook = new Button();
-            btnAddBook = new Button();
-            btnReject = new Button();
-            btnApprove = new Button();
+            logouttsmi = new ToolStripMenuItem();
+            menuStrip1 = new MenuStrip();
+            toolStripMenuItem1 = new ToolStripMenuItem();
             panel2.SuspendLayout();
             tableLayoutPanel1.SuspendLayout();
+            tableLayoutPanel5.SuspendLayout();
             panel1.SuspendLayout();
-            menuStrip1.SuspendLayout();
             panel3.SuspendLayout();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
@@ -78,7 +78,7 @@
             ((System.ComponentModel.ISupportInitialize)dgvBorrowing).BeginInit();
             tabPage4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvHistory).BeginInit();
-            tableLayoutPanel5.SuspendLayout();
+            menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
             // panel2
@@ -124,6 +124,65 @@
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 9.389671F));
             tableLayoutPanel1.Size = new Size(600, 426);
             tableLayoutPanel1.TabIndex = 0;
+            // 
+            // tableLayoutPanel5
+            // 
+            tableLayoutPanel5.ColumnCount = 4;
+            tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+            tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+            tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+            tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+            tableLayoutPanel5.Controls.Add(btnUpdateBook, 3, 0);
+            tableLayoutPanel5.Controls.Add(btnAddBook, 2, 0);
+            tableLayoutPanel5.Controls.Add(btnReject, 1, 0);
+            tableLayoutPanel5.Controls.Add(btnApprove, 0, 0);
+            tableLayoutPanel5.Dock = DockStyle.Right;
+            tableLayoutPanel5.Location = new Point(275, 388);
+            tableLayoutPanel5.Name = "tableLayoutPanel5";
+            tableLayoutPanel5.RowCount = 1;
+            tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tableLayoutPanel5.Size = new Size(322, 35);
+            tableLayoutPanel5.TabIndex = 21;
+            // 
+            // btnUpdateBook
+            // 
+            btnUpdateBook.Dock = DockStyle.Fill;
+            btnUpdateBook.Location = new Point(243, 3);
+            btnUpdateBook.Name = "btnUpdateBook";
+            btnUpdateBook.Size = new Size(76, 29);
+            btnUpdateBook.TabIndex = 3;
+            btnUpdateBook.Text = "Cập nhật";
+            btnUpdateBook.UseVisualStyleBackColor = true;
+            // 
+            // btnAddBook
+            // 
+            btnAddBook.Dock = DockStyle.Fill;
+            btnAddBook.Location = new Point(163, 3);
+            btnAddBook.Name = "btnAddBook";
+            btnAddBook.Size = new Size(74, 29);
+            btnAddBook.TabIndex = 2;
+            btnAddBook.Text = "Thêm";
+            btnAddBook.UseVisualStyleBackColor = true;
+            // 
+            // btnReject
+            // 
+            btnReject.Dock = DockStyle.Fill;
+            btnReject.Location = new Point(83, 3);
+            btnReject.Name = "btnReject";
+            btnReject.Size = new Size(74, 29);
+            btnReject.TabIndex = 1;
+            btnReject.Text = "Từ chối";
+            btnReject.UseVisualStyleBackColor = true;
+            // 
+            // btnApprove
+            // 
+            btnApprove.Dock = DockStyle.Fill;
+            btnApprove.Location = new Point(3, 3);
+            btnApprove.Name = "btnApprove";
+            btnApprove.Size = new Size(74, 29);
+            btnApprove.TabIndex = 0;
+            btnApprove.Text = "Duyệt";
+            btnApprove.UseVisualStyleBackColor = true;
             // 
             // textBox7
             // 
@@ -260,28 +319,6 @@
             panel1.Size = new Size(200, 426);
             panel1.TabIndex = 7;
             // 
-            // logouttsmi
-            // 
-            logouttsmi.Name = "logouttsmi";
-            logouttsmi.Size = new Size(128, 22);
-            logouttsmi.Text = "Đăng xuất";
-            // 
-            // menuStrip1
-            // 
-            menuStrip1.Items.AddRange(new ToolStripItem[] { toolStripMenuItem1 });
-            menuStrip1.Location = new Point(0, 0);
-            menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(800, 24);
-            menuStrip1.TabIndex = 6;
-            menuStrip1.Text = "menuStrip1";
-            // 
-            // toolStripMenuItem1
-            // 
-            toolStripMenuItem1.DropDownItems.AddRange(new ToolStripItem[] { logouttsmi });
-            toolStripMenuItem1.Name = "toolStripMenuItem1";
-            toolStripMenuItem1.Size = new Size(42, 20);
-            toolStripMenuItem1.Text = "help";
-            // 
             // panel3
             // 
             panel3.Controls.Add(tabControl1);
@@ -392,64 +429,27 @@
             dgvHistory.Size = new Size(186, 392);
             dgvHistory.TabIndex = 7;
             // 
-            // tableLayoutPanel5
+            // logouttsmi
             // 
-            tableLayoutPanel5.ColumnCount = 4;
-            tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
-            tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
-            tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
-            tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
-            tableLayoutPanel5.Controls.Add(btnUpdateBook, 3, 0);
-            tableLayoutPanel5.Controls.Add(btnAddBook, 2, 0);
-            tableLayoutPanel5.Controls.Add(btnReject, 1, 0);
-            tableLayoutPanel5.Controls.Add(btnApprove, 0, 0);
-            tableLayoutPanel5.Dock = DockStyle.Right;
-            tableLayoutPanel5.Location = new Point(275, 388);
-            tableLayoutPanel5.Name = "tableLayoutPanel5";
-            tableLayoutPanel5.RowCount = 1;
-            tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tableLayoutPanel5.Size = new Size(322, 35);
-            tableLayoutPanel5.TabIndex = 21;
+            logouttsmi.Name = "logouttsmi";
+            logouttsmi.Size = new Size(128, 22);
+            logouttsmi.Text = "Đăng xuất";
             // 
-            // btnUpdateBook
+            // menuStrip1
             // 
-            btnUpdateBook.Dock = DockStyle.Fill;
-            btnUpdateBook.Location = new Point(243, 3);
-            btnUpdateBook.Name = "btnUpdateBook";
-            btnUpdateBook.Size = new Size(76, 29);
-            btnUpdateBook.TabIndex = 3;
-            btnUpdateBook.Text = "Cập nhật";
-            btnUpdateBook.UseVisualStyleBackColor = true;
+            menuStrip1.Items.AddRange(new ToolStripItem[] { toolStripMenuItem1 });
+            menuStrip1.Location = new Point(0, 0);
+            menuStrip1.Name = "menuStrip1";
+            menuStrip1.Size = new Size(800, 24);
+            menuStrip1.TabIndex = 6;
+            menuStrip1.Text = "menuStrip1";
             // 
-            // btnAddBook
+            // toolStripMenuItem1
             // 
-            btnAddBook.Dock = DockStyle.Fill;
-            btnAddBook.Location = new Point(163, 3);
-            btnAddBook.Name = "btnAddBook";
-            btnAddBook.Size = new Size(74, 29);
-            btnAddBook.TabIndex = 2;
-            btnAddBook.Text = "Thêm";
-            btnAddBook.UseVisualStyleBackColor = true;
-            // 
-            // btnReject
-            // 
-            btnReject.Dock = DockStyle.Fill;
-            btnReject.Location = new Point(83, 3);
-            btnReject.Name = "btnReject";
-            btnReject.Size = new Size(74, 29);
-            btnReject.TabIndex = 1;
-            btnReject.Text = "Từ chối";
-            btnReject.UseVisualStyleBackColor = true;
-            // 
-            // btnApprove
-            // 
-            btnApprove.Dock = DockStyle.Fill;
-            btnApprove.Location = new Point(3, 3);
-            btnApprove.Name = "btnApprove";
-            btnApprove.Size = new Size(74, 29);
-            btnApprove.TabIndex = 0;
-            btnApprove.Text = "Duyệt";
-            btnApprove.UseVisualStyleBackColor = true;
+            toolStripMenuItem1.DropDownItems.AddRange(new ToolStripItem[] { logouttsmi });
+            toolStripMenuItem1.Name = "toolStripMenuItem1";
+            toolStripMenuItem1.Size = new Size(42, 20);
+            toolStripMenuItem1.Text = "help";
             // 
             // Librarian
             // 
@@ -465,9 +465,8 @@
             panel2.ResumeLayout(false);
             tableLayoutPanel1.ResumeLayout(false);
             tableLayoutPanel1.PerformLayout();
+            tableLayoutPanel5.ResumeLayout(false);
             panel1.ResumeLayout(false);
-            menuStrip1.ResumeLayout(false);
-            menuStrip1.PerformLayout();
             panel3.ResumeLayout(false);
             tabControl1.ResumeLayout(false);
             tabPage1.ResumeLayout(false);
@@ -478,7 +477,8 @@
             ((System.ComponentModel.ISupportInitialize)dgvBorrowing).EndInit();
             tabPage4.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvHistory).EndInit();
-            tableLayoutPanel5.ResumeLayout(false);
+            menuStrip1.ResumeLayout(false);
+            menuStrip1.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }

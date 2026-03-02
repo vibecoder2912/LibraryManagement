@@ -24,10 +24,7 @@ namespace LibraryManagement.Main_Forms
 
             // Gắn các sự kiện
             this.Load += Librarian_Load;
-            btnDuyet.Click += BtnDuyet_Click;
-            btnTuChoi.Click += BtnTuChoi_Click;
-            btnRefresh.Click += BtnRefresh_Click;
-            logOutToolStripMenuItem.Click += LogOutToolStripMenuItem_Click;
+           
         }
 
         // ════════════════════════════════════════════════════════════
@@ -42,7 +39,7 @@ namespace LibraryManagement.Main_Forms
                 this.Text = $"Thủ thư - {_username}";
 
                 // Mặc định hiển thị các yêu cầu chờ duyệt
-                cbStatus.SelectedIndex = 1; // "Chờ duyệt"
+                
                 LoadRequests();
             }
             catch (Exception ex)
@@ -65,70 +62,13 @@ namespace LibraryManagement.Main_Forms
         // ════════════════════════════════════════════════════════════
         private void BtnDuyet_Click(object? sender, EventArgs e)
         {
-            if (dgvRequests.CurrentRow == null)
-            {
-                MessageBox.Show("Vui lòng chọn một yêu cầu để duyệt.", "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
+           
 
-            int requestId = Convert.ToInt32(dgvRequests.CurrentRow.Cells["RequestID"].Value);
-            string requestType = dgvRequests.CurrentRow.Cells["Loại yêu cầu"].Value?.ToString() ?? "";
+         
 
-            DialogResult confirm = MessageBox.Show(
-                $"Bạn có chắc muốn duyệt yêu cầu #{requestId}?",
-                "Xác nhận duyệt", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            
 
-            if (confirm != DialogResult.Yes) return;
-
-            try
-            {
-                using var conn = new SqlConnection(ConnectionString);
-                conn.Open();
-
-                string spName;
-
-                // Xác định stored procedure nào sẽ sử dụng dựa trên loại yêu cầu
-                switch (requestType)
-                {
-                    case "Muon":
-                        spName = "sp_ApproveBorrow";
-                        break;
-                    case "Tra":
-                        spName = "sp_ApproveReturn";
-                        break;
-                    case "ThemSachMoi":
-                    case "TaiBan":
-                        // Đối với yêu cầu sách mới / tái bản, duyệt bằng cách đặt trạng thái = 1
-                        ApproveGenericRequest(conn, requestId);
-                        LoadRequests();
-                        return;
-                    default:
-                        MessageBox.Show("Loại yêu cầu không xác định.", "Lỗi",
-                            MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        return;
-                }
-
-                using var cmd = new SqlCommand(spName, conn);
-                cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.Add("@RequestID", SqlDbType.Int).Value = requestId;
-                cmd.Parameters.Add("@ApproverID", SqlDbType.Int).Value = _userId;
-
-                using var reader = cmd.ExecuteReader();
-                if (reader.Read())
-                {
-                    string msg = reader["Message"]?.ToString() ?? "Thành công";
-                    MessageBox.Show(msg, "Thành công",
-                        MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-
-                LoadRequests();
-            }
-            catch (SqlException ex)
-            {
-                MessageBox.Show($"Lỗi duyệt yêu cầu:\n{ex.Message}", "Lỗi",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            
         }
 
         // ════════════════════════════════════════════════════════════
@@ -136,46 +76,7 @@ namespace LibraryManagement.Main_Forms
         // ════════════════════════════════════════════════════════════
         private void BtnTuChoi_Click(object? sender, EventArgs e)
         {
-            if (dgvRequests.CurrentRow == null)
-            {
-                MessageBox.Show("Vui lòng chọn một yêu cầu để từ chối.", "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            int requestId = Convert.ToInt32(dgvRequests.CurrentRow.Cells["RequestID"].Value);
-
-            // Hỏi lý do
-            string? reason = ShowInputDialog("Nhập lý do từ chối:", "Từ chối yêu cầu");
-
-            if (reason == null) return; // người dùng đã hủy
-
-            try
-            {
-                using var conn = new SqlConnection(ConnectionString);
-                conn.Open();
-
-                using var cmd = new SqlCommand("sp_RejectRequest", conn);
-                cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.Add("@RequestID", SqlDbType.Int).Value = requestId;
-                cmd.Parameters.Add("@ApproverID", SqlDbType.Int).Value = _userId;
-                cmd.Parameters.Add("@RejectReason", SqlDbType.NVarChar, 500).Value = reason;
-
-                using var reader = cmd.ExecuteReader();
-                if (reader.Read())
-                {
-                    string msg = reader["Message"]?.ToString() ?? "Đã từ chối";
-                    MessageBox.Show(msg, "Đã từ chối",
-                        MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-
-                LoadRequests();
-            }
-            catch (SqlException ex)
-            {
-                MessageBox.Show($"Lỗi từ chối yêu cầu:\n{ex.Message}", "Lỗi",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            
         }
 
         // ════════════════════════════════════════════════════════════
@@ -196,57 +97,7 @@ namespace LibraryManagement.Main_Forms
         /// </summary>
         private void LoadRequests()
         {
-            try
-            {
-                int selectedIndex = cbStatus.SelectedIndex;
-
-                using var conn = new SqlConnection(ConnectionString);
-                conn.Open();
-
-                using var cmd = new SqlCommand("sp_ViewAllRequests", conn);
-                cmd.CommandType = CommandType.StoredProcedure;
-
-                // Ánh xạ chỉ số combo sang tham số trạng thái
-                int? statusFilter = selectedIndex switch
-                {
-                    0 => null,  // "Tất cả"
-                    1 => 0,     // "Chờ duyệt"
-                    2 => 1,     // "Đã duyệt"
-                    3 => 2,     // "Từ chối"
-                    _ => null
-                };
-
-                if (statusFilter.HasValue)
-                    cmd.Parameters.Add("@Status", SqlDbType.Int).Value = statusFilter.Value;
-                else
-                    cmd.Parameters.Add("@Status", SqlDbType.Int).Value = DBNull.Value;
-
-                cmd.Parameters.Add("@RequestType", SqlDbType.NVarChar, 20).Value = DBNull.Value;
-
-                using var adapter = new SqlDataAdapter(cmd);
-                var dt = new DataTable();
-                adapter.Fill(dt);
-
-                dgvRequests.DataSource = dt;
-                dgvRequests.AutoResizeColumns();
-
-                if (dgvRequests.Columns.Contains("DaysRemaining"))
-                    dgvRequests.Columns["DaysRemaining"]!.HeaderText = "Số ngày đến hạn";
-                if (dgvRequests.Columns.Contains("OverdueDays"))
-                    dgvRequests.Columns["OverdueDays"]!.HeaderText = "Số ngày trễ";
-
-                // Giữ RequestID hiển thị cho các thao tác duyệt/từ chối nhưng làm cho nó nhỏ lại
-                if (dgvRequests.Columns.Contains("RequestID"))
-                {
-                    dgvRequests.Columns["RequestID"]!.Width = 50;
-                    dgvRequests.Columns["RequestID"]!.HeaderText = "ID";
-                }
-            }
-            catch (SqlException ex)
-            {
-                MessageBox.Show($"Lỗi tải yêu cầu:\n{ex.Message}", "Lỗi",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            
         }
 
         /// <summary>
@@ -321,6 +172,11 @@ namespace LibraryManagement.Main_Forms
                 loginForm.FormClosed += (s, args) => this.Close();
                 loginForm.Show();
             }
+        }
+
+        private void panel2_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }

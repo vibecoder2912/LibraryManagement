@@ -374,5 +374,10 @@ namespace LibraryManagement
                 loginForm.Show();
             }
         }
+
+        private void Student_Load_1(object sender, EventArgs e)
+        {
+
+        }
     }
 }

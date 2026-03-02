@@ -523,5 +523,10 @@ namespace LibraryManagement
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
+        private void label7_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

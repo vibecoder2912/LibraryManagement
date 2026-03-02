@@ -31,6 +31,10 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Lecturer));
             panel2 = new Panel();
             tableLayoutPanel1 = new TableLayoutPanel();
+            tableLayoutPanel5 = new TableLayoutPanel();
+            btnExtend = new Button();
+            btnReturn = new Button();
+            btnBorrow = new Button();
             textBox7 = new TextBox();
             label7 = new Label();
             textBox6 = new TextBox();
@@ -46,9 +50,6 @@
             label1 = new Label();
             textBox1 = new TextBox();
             panel1 = new Panel();
-            logouttsmi = new ToolStripMenuItem();
-            menuStrip1 = new MenuStrip();
-            toolStripMenuItem1 = new ToolStripMenuItem();
             panel3 = new Panel();
             tabControl1 = new TabControl();
             tabPage1 = new TabPage();
@@ -58,14 +59,13 @@
             dgvBorrowed = new DataGridView();
             tabPage3 = new TabPage();
             dgvHistory = new DataGridView();
-            tableLayoutPanel5 = new TableLayoutPanel();
-            btnExtend = new Button();
-            btnReturn = new Button();
-            btnBorrow = new Button();
+            logouttsmi = new ToolStripMenuItem();
+            menuStrip1 = new MenuStrip();
+            toolStripMenuItem1 = new ToolStripMenuItem();
             panel2.SuspendLayout();
             tableLayoutPanel1.SuspendLayout();
+            tableLayoutPanel5.SuspendLayout();
             panel1.SuspendLayout();
-            menuStrip1.SuspendLayout();
             panel3.SuspendLayout();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
@@ -75,7 +75,7 @@
             ((System.ComponentModel.ISupportInitialize)dgvBorrowed).BeginInit();
             tabPage3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvHistory).BeginInit();
-            tableLayoutPanel5.SuspendLayout();
+            menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
             // panel2
@@ -122,6 +122,53 @@
             tableLayoutPanel1.Size = new Size(600, 426);
             tableLayoutPanel1.TabIndex = 0;
             // 
+            // tableLayoutPanel5
+            // 
+            tableLayoutPanel5.ColumnCount = 3;
+            tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
+            tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
+            tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
+            tableLayoutPanel5.Controls.Add(btnExtend, 2, 0);
+            tableLayoutPanel5.Controls.Add(btnReturn, 1, 0);
+            tableLayoutPanel5.Controls.Add(btnBorrow, 0, 0);
+            tableLayoutPanel5.Dock = DockStyle.Right;
+            tableLayoutPanel5.Location = new Point(383, 388);
+            tableLayoutPanel5.Name = "tableLayoutPanel5";
+            tableLayoutPanel5.RowCount = 1;
+            tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tableLayoutPanel5.Size = new Size(214, 35);
+            tableLayoutPanel5.TabIndex = 21;
+            // 
+            // btnExtend
+            // 
+            btnExtend.Dock = DockStyle.Fill;
+            btnExtend.Location = new Point(145, 3);
+            btnExtend.Name = "btnExtend";
+            btnExtend.Size = new Size(66, 29);
+            btnExtend.TabIndex = 2;
+            btnExtend.Text = "Gia Hạn";
+            btnExtend.UseVisualStyleBackColor = true;
+            // 
+            // btnReturn
+            // 
+            btnReturn.Dock = DockStyle.Fill;
+            btnReturn.Location = new Point(74, 3);
+            btnReturn.Name = "btnReturn";
+            btnReturn.Size = new Size(65, 29);
+            btnReturn.TabIndex = 1;
+            btnReturn.Text = "Trả";
+            btnReturn.UseVisualStyleBackColor = true;
+            // 
+            // btnBorrow
+            // 
+            btnBorrow.Dock = DockStyle.Fill;
+            btnBorrow.Location = new Point(3, 3);
+            btnBorrow.Name = "btnBorrow";
+            btnBorrow.Size = new Size(65, 29);
+            btnBorrow.TabIndex = 0;
+            btnBorrow.Text = "Mượn";
+            btnBorrow.UseVisualStyleBackColor = true;
+            // 
             // textBox7
             // 
             textBox7.Dock = DockStyle.Fill;
@@ -139,6 +186,7 @@
             label7.Size = new Size(82, 67);
             label7.TabIndex = 18;
             label7.Text = "Trạng Thái";
+            label7.Click += label7_Click;
             // 
             // textBox6
             // 
@@ -257,28 +305,6 @@
             panel1.Size = new Size(200, 426);
             panel1.TabIndex = 7;
             // 
-            // logouttsmi
-            // 
-            logouttsmi.Name = "logouttsmi";
-            logouttsmi.Size = new Size(128, 22);
-            logouttsmi.Text = "Đăng xuất";
-            // 
-            // menuStrip1
-            // 
-            menuStrip1.Items.AddRange(new ToolStripItem[] { toolStripMenuItem1 });
-            menuStrip1.Location = new Point(0, 0);
-            menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(800, 24);
-            menuStrip1.TabIndex = 6;
-            menuStrip1.Text = "menuStrip1";
-            // 
-            // toolStripMenuItem1
-            // 
-            toolStripMenuItem1.DropDownItems.AddRange(new ToolStripItem[] { logouttsmi });
-            toolStripMenuItem1.Name = "toolStripMenuItem1";
-            toolStripMenuItem1.Size = new Size(42, 20);
-            toolStripMenuItem1.Text = "help";
-            // 
             // panel3
             // 
             panel3.Controls.Add(tabControl1);
@@ -378,52 +404,27 @@
             dgvHistory.Size = new Size(186, 392);
             dgvHistory.TabIndex = 4;
             // 
-            // tableLayoutPanel5
+            // logouttsmi
             // 
-            tableLayoutPanel5.ColumnCount = 3;
-            tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
-            tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
-            tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
-            tableLayoutPanel5.Controls.Add(btnExtend, 2, 0);
-            tableLayoutPanel5.Controls.Add(btnReturn, 1, 0);
-            tableLayoutPanel5.Controls.Add(btnBorrow, 0, 0);
-            tableLayoutPanel5.Dock = DockStyle.Right;
-            tableLayoutPanel5.Location = new Point(383, 388);
-            tableLayoutPanel5.Name = "tableLayoutPanel5";
-            tableLayoutPanel5.RowCount = 1;
-            tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tableLayoutPanel5.Size = new Size(214, 35);
-            tableLayoutPanel5.TabIndex = 21;
+            logouttsmi.Name = "logouttsmi";
+            logouttsmi.Size = new Size(128, 22);
+            logouttsmi.Text = "Đăng xuất";
             // 
-            // btnExtend
+            // menuStrip1
             // 
-            btnExtend.Dock = DockStyle.Fill;
-            btnExtend.Location = new Point(145, 3);
-            btnExtend.Name = "btnExtend";
-            btnExtend.Size = new Size(66, 29);
-            btnExtend.TabIndex = 2;
-            btnExtend.Text = "Gia Hạn";
-            btnExtend.UseVisualStyleBackColor = true;
+            menuStrip1.Items.AddRange(new ToolStripItem[] { toolStripMenuItem1 });
+            menuStrip1.Location = new Point(0, 0);
+            menuStrip1.Name = "menuStrip1";
+            menuStrip1.Size = new Size(800, 24);
+            menuStrip1.TabIndex = 6;
+            menuStrip1.Text = "menuStrip1";
             // 
-            // btnReturn
+            // toolStripMenuItem1
             // 
-            btnReturn.Dock = DockStyle.Fill;
-            btnReturn.Location = new Point(74, 3);
-            btnReturn.Name = "btnReturn";
-            btnReturn.Size = new Size(65, 29);
-            btnReturn.TabIndex = 1;
-            btnReturn.Text = "Trả";
-            btnReturn.UseVisualStyleBackColor = true;
-            // 
-            // btnBorrow
-            // 
-            btnBorrow.Dock = DockStyle.Fill;
-            btnBorrow.Location = new Point(3, 3);
-            btnBorrow.Name = "btnBorrow";
-            btnBorrow.Size = new Size(65, 29);
-            btnBorrow.TabIndex = 0;
-            btnBorrow.Text = "Mượn";
-            btnBorrow.UseVisualStyleBackColor = true;
+            toolStripMenuItem1.DropDownItems.AddRange(new ToolStripItem[] { logouttsmi });
+            toolStripMenuItem1.Name = "toolStripMenuItem1";
+            toolStripMenuItem1.Size = new Size(42, 20);
+            toolStripMenuItem1.Text = "help";
             // 
             // Lecturer
             // 
@@ -439,9 +440,8 @@
             panel2.ResumeLayout(false);
             tableLayoutPanel1.ResumeLayout(false);
             tableLayoutPanel1.PerformLayout();
+            tableLayoutPanel5.ResumeLayout(false);
             panel1.ResumeLayout(false);
-            menuStrip1.ResumeLayout(false);
-            menuStrip1.PerformLayout();
             panel3.ResumeLayout(false);
             tabControl1.ResumeLayout(false);
             tabPage1.ResumeLayout(false);
@@ -451,7 +451,8 @@
             ((System.ComponentModel.ISupportInitialize)dgvBorrowed).EndInit();
             tabPage3.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvHistory).EndInit();
-            tableLayoutPanel5.ResumeLayout(false);
+            menuStrip1.ResumeLayout(false);
+            menuStrip1.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
