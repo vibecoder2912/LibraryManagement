@@ -71,7 +71,7 @@ namespace LibraryManagement
                 using SqlConnection conn = new SqlConnection(ConnectionString);
                 conn.Open();
 
-                // Sử dụng stored procedure thay vì SQL nội tuyến
+                // Sử dụng stored procedure thay vì inline SQL
                 using SqlCommand cmd = new SqlCommand("sp_Login", conn);
                 cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.Add("@Username", SqlDbType.NVarChar, 50).Value = username;
@@ -117,7 +117,7 @@ namespace LibraryManagement
                     "Student" => new Student(username),
                     "Lecturer" => new Lecturer(username),
                     "Librarian" => new Librarian(username),
-                    _ => throw new InvalidOperationException($"Unknown role: {roleName}")
+                    _ => throw new InvalidOperationException($"Không rõ người dùng: {roleName}")
                 };
                 mainForm.FormClosed += (s, args) => this.Close(); // Đóng form đăng nhập khi form chính đóng
                 mainForm.Show();
