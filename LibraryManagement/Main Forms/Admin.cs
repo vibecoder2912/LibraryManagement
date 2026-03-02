@@ -6,11 +6,11 @@ using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
 
-namespace LibraryManagement.Properties
+namespace LibraryManagement.Main_Forms
 {
-    public partial class ForgotPassword : Form
+    public partial class Admin : Form
     {
-        public ForgotPassword()
+        public Admin()
         {
             InitializeComponent();
         }
