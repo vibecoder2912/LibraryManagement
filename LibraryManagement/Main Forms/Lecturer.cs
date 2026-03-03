@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Linq;
 using System.Text;
 using System.Windows.Forms;
 
@@ -23,46 +24,126 @@ namespace LibraryManagement
             InitializeComponent();
             _username = username;
 
-            // Gắn các sự kiện
+            // Wire up events to new Designer controls
             this.Load += Lecturer_Load;
-            btnMuon.Click += BtnMuon_Click;
-            btnTra.Click += BtnTra_Click;
-            btnXem.Click += BtnXem_Click;
-            dgvRequests.CellFormatting += DgvRequests_CellFormatting;
-            dgvRequests.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            btnBorrow.Click += BtnMuon_Click;
+            btnReturn.Click += BtnTra_Click;
+            btnExtend.Click += BtnExtend_Click;
+            logouttsmi.Click += logOutToolStripMenuItem_Click;
+
+            // Configure DataGridView selection modes
+            dgvAvailable.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvBorrowed.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvHistory.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+
+            // Wire up click events for grids to populate detail textboxes
+            dgvAvailable.SelectionChanged += DgvAvailable_SelectionChanged;
+            dgvBorrowed.SelectionChanged += DgvBorrowed_SelectionChanged;
+            dgvHistory.SelectionChanged += DgvHistory_SelectionChanged;
+
+            // Color-code borrowed books by overdue status
+            dgvBorrowed.CellFormatting += DgvBorrowed_CellFormatting;
         }
 
-        private void DgvRequests_CellFormatting(object? sender, DataGridViewCellFormattingEventArgs e)
+        // ════════════════════════════════════════════════════════════
+        //  CELL FORMATTING — highlight overdue / near-due rows
+        // ════════════════════════════════════════════════════════════
+        private void DgvBorrowed_CellFormatting(object? sender, DataGridViewCellFormattingEventArgs e)
         {
-            if (e.RowIndex >= 0 && dgvRequests.Rows[e.RowIndex].Cells["Loại yêu cầu"].Value?.ToString() == "Muon" &&
-                dgvRequests.Rows[e.RowIndex].Cells["Trạng thái"].Value?.ToString() == "Đã duyệt")
-            {
-                var daysRemainingCell = dgvRequests.Rows[e.RowIndex].Cells["DaysRemaining"].Value;
-                var overdueDaysCell = dgvRequests.Rows[e.RowIndex].Cells["OverdueDays"].Value;
+            if (e.RowIndex < 0) return;
+            var row = dgvBorrowed.Rows[e.RowIndex];
 
+            if (row.Cells.Cast<DataGridViewCell>().Any(c => c.OwningColumn.Name == "OverdueDays"))
+            {
+                var overdueDaysCell = row.Cells["OverdueDays"].Value;
                 if (overdueDaysCell != DBNull.Value && overdueDaysCell != null)
                 {
                     int overdueDays = Convert.ToInt32(overdueDaysCell);
                     if (overdueDays > 0)
                     {
-                        dgvRequests.Rows[e.RowIndex].DefaultCellStyle.BackColor = Color.LightCoral;
+                        row.DefaultCellStyle.BackColor = Color.LightCoral;
                         return;
                     }
                 }
+            }
 
+            if (row.Cells.Cast<DataGridViewCell>().Any(c => c.OwningColumn.Name == "DaysRemaining"))
+            {
+                var daysRemainingCell = row.Cells["DaysRemaining"].Value;
                 if (daysRemainingCell != DBNull.Value && daysRemainingCell != null)
                 {
                     int daysRemaining = Convert.ToInt32(daysRemainingCell);
                     if (daysRemaining <= 1)
-                    {
-                        dgvRequests.Rows[e.RowIndex].DefaultCellStyle.BackColor = Color.LightYellow;
-                    }
+                        row.DefaultCellStyle.BackColor = Color.LightYellow;
                     else
-                    {
-                        dgvRequests.Rows[e.RowIndex].DefaultCellStyle.BackColor = Color.LightGreen;
-                    }
+                        row.DefaultCellStyle.BackColor = Color.LightGreen;
                 }
             }
+        }
+
+        // ════════════════════════════════════════════════════════════
+        //  SELECTION CHANGED — populate detail textboxes
+        // ════════════════════════════════════════════════════════════
+        private void DgvAvailable_SelectionChanged(object? sender, EventArgs e)
+        {
+            PopulateDetailFromGrid(dgvAvailable);
+        }
+
+        private void DgvBorrowed_SelectionChanged(object? sender, EventArgs e)
+        {
+            PopulateDetailFromGrid(dgvBorrowed);
+        }
+
+        private void DgvHistory_SelectionChanged(object? sender, EventArgs e)
+        {
+            PopulateDetailFromGrid(dgvHistory);
+        }
+
+        /// <summary>
+        /// Populate the right-hand detail textboxes from the selected row in any DataGridView.
+        /// Maps columns by known names; clears if no selection.
+        /// </summary>
+        private void PopulateDetailFromGrid(DataGridView dgv)
+        {
+            if (dgv.SelectedRows.Count == 0)
+            {
+                ClearDetailTextBoxes();
+                return;
+            }
+
+            var row = dgv.SelectedRows[0];
+            textBox1.Text = GetCellText(row, "BookID", "Mã sách");
+            textBox2.Text = GetCellText(row, "Title", "Tên sách");
+            textBox3.Text = GetCellText(row, "Author", "Tác giả");
+            textBox4.Text = GetCellText(row, "Category", "Loại sách", "Thể loại");
+            textBox5.Text = GetCellText(row, "BorrowDate", "Ngày mượn");
+            textBox6.Text = GetCellText(row, "ReturnDate", "Ngày trả", "DueDate");
+            textBox7.Text = GetCellText(row, "Status", "Trạng thái");
+        }
+
+        private static string GetCellText(DataGridViewRow row, params string[] possibleColumnNames)
+        {
+            foreach (var name in possibleColumnNames)
+            {
+                if (row.DataGridView!.Columns.Contains(name))
+                {
+                    var val = row.Cells[name].Value;
+                    if (val != null && val != DBNull.Value)
+                        return val.ToString() ?? "";
+                }
+            }
+            return "";
+        }
+
+        private void ClearDetailTextBoxes()
+        {
+            textBox1.Text = "";
+            textBox2.Text = "";
+            textBox3.Text = "";
+            textBox4.Text = "";
+            textBox5.Text = "";
+            textBox6.Text = "";
+            textBox7.Text = "";
         }
 
         // ════════════════════════════════════════════════════════════
@@ -85,10 +166,9 @@ namespace LibraryManagement
 
                 this.Text = $"Giảng viên - {_username}";
 
-                LoadBooksCombo();
-                LoadBorrowedBooksCombo();
-                LoadStatusFilter();
-                LoadRequests(null);
+                LoadAvailableBooks();
+                LoadBorrowedBooks();
+                LoadHistory();
             }
             catch (Exception ex)
             {
@@ -98,19 +178,20 @@ namespace LibraryManagement
         }
 
         // ════════════════════════════════════════════════════════════
-        //  NÚT MƯỢN SÁCH
+        //  NÚT MƯỢN SÁCH (btnBorrow)
         // ════════════════════════════════════════════════════════════
         private void BtnMuon_Click(object? sender, EventArgs e)
         {
-            if (cbBooks.SelectedValue == null)
+            if (dgvAvailable.SelectedRows.Count == 0)
             {
-                MessageBox.Show("Vui lòng chọn sách cần mượn.", "Thông báo",
+                MessageBox.Show("Vui lòng chọn sách cần mượn từ tab 'Sách có sẵn'.", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            int bookId = (int)cbBooks.SelectedValue;
-            string bookTitle = cbBooks.Text;
+            var row = dgvAvailable.SelectedRows[0];
+            int bookId = Convert.ToInt32(row.Cells["BookID"].Value);
+            string bookTitle = row.Cells["Title"]?.Value?.ToString() ?? "";
 
             using var form = new FormBorrowInput(bookTitle);
             if (form.ShowDialog() != DialogResult.OK)
@@ -138,9 +219,9 @@ namespace LibraryManagement
                         MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
 
-                LoadRequests(null);
-                LoadBooksCombo();
-                LoadBorrowedBooksCombo();
+                LoadAvailableBooks();
+                LoadBorrowedBooks();
+                LoadHistory();
             }
             catch (SqlException ex)
             {
@@ -150,53 +231,59 @@ namespace LibraryManagement
         }
 
         // ════════════════════════════════════════════════════════════
-        //  NÚT TRẢ SÁCH — sử dụng danh sách sách đã mượn
+        //  NÚT TRẢ SÁCH (btnReturn)
         // ════════════════════════════════════════════════════════════
         private void BtnTra_Click(object? sender, EventArgs e)
         {
-            if (dgvRequests.SelectedRows.Count == 0)
+            if (dgvBorrowed.SelectedRows.Count == 0)
             {
-                MessageBox.Show("Vui lòng chọn một yêu cầu mượn sách đã duyệt từ danh sách để trả.", "Thông báo",
+                MessageBox.Show("Vui lòng chọn sách cần trả từ tab 'Sách đã mượn'.", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            var row = dgvRequests.SelectedRows[0];
-            string requestType = row.Cells["Loại yêu cầu"].Value?.ToString() ?? "";
-            string status = row.Cells["Trạng thái"].Value?.ToString() ?? "";
+            var row = dgvBorrowed.SelectedRows[0];
 
-            if (requestType != "Muon" || status != "Đã duyệt")
+            int bookId = 0;
+            int quantity = 1;
+            int requestId = 0;
+
+            if (dgvBorrowed.Columns.Contains("BookID"))
+                bookId = Convert.ToInt32(row.Cells["BookID"].Value);
+            if (dgvBorrowed.Columns.Contains("RequestID"))
+                requestId = Convert.ToInt32(row.Cells["RequestID"].Value);
+            if (dgvBorrowed.Columns.Contains("Số lượng YC"))
+                quantity = Convert.ToInt32(row.Cells["Số lượng YC"].Value);
+            else if (dgvBorrowed.Columns.Contains("Quantity"))
+                quantity = Convert.ToInt32(row.Cells["Quantity"].Value);
+
+            // If BookID not directly available, fetch from RequestID
+            if (bookId == 0 && requestId > 0)
             {
-                MessageBox.Show("Chỉ có thể trả sách từ các yêu cầu mượn đã được duyệt.", "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
+                try
+                {
+                    using var connFetch = new SqlConnection(ConnectionString);
+                    connFetch.Open();
+                    using var cmdGetBook = new SqlCommand("SELECT BookID FROM Requests WHERE RequestID = @RequestID", connFetch);
+                    cmdGetBook.Parameters.AddWithValue("@RequestID", requestId);
+                    var result = cmdGetBook.ExecuteScalar();
+                    if (result != null && result != DBNull.Value)
+                        bookId = Convert.ToInt32(result);
+                }
+                catch { }
             }
 
-            int requestId = Convert.ToInt32(row.Cells["RequestID"].Value);
-            int quantity = Convert.ToInt32(row.Cells["Số lượng YC"].Value);
+            if (bookId == 0)
+            {
+                MessageBox.Show("Không tìm thấy thông tin sách cho mục này.", "Lỗi",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
 
             try
             {
                 using var conn = new SqlConnection(ConnectionString);
                 conn.Open();
-
-                // Lấy BookID từ RequestID
-                int bookId = 0;
-                using (var cmdGetBook = new SqlCommand("SELECT BookID FROM Requests WHERE RequestID = @RequestID", conn))
-                {
-                    cmdGetBook.Parameters.AddWithValue("@RequestID", requestId);
-                    var result = cmdGetBook.ExecuteScalar();
-                    if (result != null && result != DBNull.Value)
-                    {
-                        bookId = Convert.ToInt32(result);
-                    }
-                }
-
-                if (bookId == 0)
-                {
-                    MessageBox.Show("Không tìm thấy thông tin sách cho yêu cầu này.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
-                }
 
                 using var cmd = new SqlCommand("sp_SubmitRequest", conn);
                 cmd.CommandType = CommandType.StoredProcedure;
@@ -213,8 +300,9 @@ namespace LibraryManagement
                         MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
 
-                LoadRequests(null);
-                LoadBorrowedBooksCombo();
+                LoadAvailableBooks();
+                LoadBorrowedBooks();
+                LoadHistory();
             }
             catch (SqlException ex)
             {
@@ -224,26 +312,83 @@ namespace LibraryManagement
         }
 
         // ════════════════════════════════════════════════════════════
-        //  NÚT XEM / LỌC
+        //  NÚT GIA HẠN (btnExtend)
         // ════════════════════════════════════════════════════════════
-        private void BtnXem_Click(object? sender, EventArgs e)
+        private void BtnExtend_Click(object? sender, EventArgs e)
         {
-            int? statusFilter = cbStatus.SelectedIndex switch
+            if (dgvBorrowed.SelectedRows.Count == 0)
             {
-                0 => null,  // "Tất cả"
-                1 => 0,     // "Chờ duyệt"
-                2 => 1,     // "Đã duyệt"
-                3 => 2,     // "Từ chối"
-                _ => null
-            };
+                MessageBox.Show("Vui lòng chọn sách cần gia hạn từ tab 'Sách đã mượn'.", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
-            LoadRequests(statusFilter);
+            var row = dgvBorrowed.SelectedRows[0];
+
+            int bookId = 0;
+            int requestId = 0;
+
+            if (dgvBorrowed.Columns.Contains("BookID"))
+                bookId = Convert.ToInt32(row.Cells["BookID"].Value);
+            if (dgvBorrowed.Columns.Contains("RequestID"))
+                requestId = Convert.ToInt32(row.Cells["RequestID"].Value);
+
+            if (bookId == 0 && requestId > 0)
+            {
+                try
+                {
+                    using var connFetch = new SqlConnection(ConnectionString);
+                    connFetch.Open();
+                    using var cmdGetBook = new SqlCommand("SELECT BookID FROM Requests WHERE RequestID = @RequestID", connFetch);
+                    cmdGetBook.Parameters.AddWithValue("@RequestID", requestId);
+                    var result = cmdGetBook.ExecuteScalar();
+                    if (result != null && result != DBNull.Value)
+                        bookId = Convert.ToInt32(result);
+                }
+                catch { }
+            }
+
+            if (bookId == 0)
+            {
+                MessageBox.Show("Không tìm thấy thông tin sách cho mục này.", "Lỗi",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            try
+            {
+                using var conn = new SqlConnection(ConnectionString);
+                conn.Open();
+
+                using var cmd = new SqlCommand("sp_SubmitRequest", conn);
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.Add("@SenderID", SqlDbType.Int).Value = _userId;
+                cmd.Parameters.Add("@BookID", SqlDbType.Int).Value = bookId;
+                cmd.Parameters.Add("@RequestType", SqlDbType.NVarChar, 20).Value = "GiaHan";
+                cmd.Parameters.Add("@RequestedQuantity", SqlDbType.Int).Value = 1;
+
+                using var reader = cmd.ExecuteReader();
+                if (reader.Read())
+                {
+                    string msg = reader["Message"].ToString()!;
+                    MessageBox.Show(msg, "Thành công",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+
+                LoadBorrowedBooks();
+                LoadHistory();
+            }
+            catch (SqlException ex)
+            {
+                MessageBox.Show($"Lỗi gửi yêu cầu gia hạn:\n{ex.Message}", "Lỗi",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         // ════════════════════════════════════════════════════════════
         //  ĐĂNG XUẤT
         // ════════════════════════════════════════════════════════════
-        private void logOutToolStripMenuItem_Click(object sender, EventArgs e)
+        private void logOutToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             DialogResult confirm = MessageBox.Show("Bạn có chắc muốn đăng xuất?", "Xác nhận",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question);
@@ -257,15 +402,19 @@ namespace LibraryManagement
             }
         }
 
-        private void label1_Click(object sender, EventArgs e)
+        private void label7_Click(object sender, EventArgs e)
         {
             // no-op (designer event stub)
         }
 
         // ════════════════════════════════════════════════════════════
-        //  HÀM HỖ TRỢ
+        //  DATA LOADING — populate the three DataGridViews
         // ════════════════════════════════════════════════════════════
-        private void LoadBooksCombo()
+
+        /// <summary>
+        /// Loads available books into dgvAvailable (tab "Sách có sẵn").
+        /// </summary>
+        private void LoadAvailableBooks()
         {
             try
             {
@@ -274,18 +423,30 @@ namespace LibraryManagement
 
                 using var cmd = new SqlCommand("sp_GetBooks", conn);
                 cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.Add("@OnlyAvailable", SqlDbType.Bit).Value = 0;
+                cmd.Parameters.Add("@OnlyAvailable", SqlDbType.Bit).Value = 1;
 
                 using var adapter = new SqlDataAdapter(cmd);
                 var dt = new DataTable();
                 adapter.Fill(dt);
 
-                cbBooks.DataSource = dt;
-                cbBooks.DisplayMember = "Display";
-                cbBooks.ValueMember = "BookID";
+                dgvAvailable.DataSource = dt;
 
-                if (dt.Rows.Count == 0)
-                    cbBooks.Text = "";
+                // Hide all columns, then show only essential ones
+                foreach (DataGridViewColumn col in dgvAvailable.Columns)
+                    col.Visible = false;
+
+                if (dgvAvailable.Columns.Contains("Title"))
+                {
+                    dgvAvailable.Columns["Title"]!.Visible = true;
+                    dgvAvailable.Columns["Title"]!.HeaderText = "Tên sách";
+                    dgvAvailable.Columns["Title"]!.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+                }
+                if (dgvAvailable.Columns.Contains("AvailableQuantity"))
+                {
+                    dgvAvailable.Columns["AvailableQuantity"]!.Visible = true;
+                    dgvAvailable.Columns["AvailableQuantity"]!.HeaderText = "Số lượng còn";
+                    dgvAvailable.Columns["AvailableQuantity"]!.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+                }
             }
             catch (SqlException ex)
             {
@@ -294,7 +455,10 @@ namespace LibraryManagement
             }
         }
 
-        private void LoadBorrowedBooksCombo()
+        /// <summary>
+        /// Loads books currently borrowed by this user into dgvBorrowed (tab "Sách đã mượn").
+        /// </summary>
+        private void LoadBorrowedBooks()
         {
             try
             {
@@ -309,12 +473,23 @@ namespace LibraryManagement
                 var dt = new DataTable();
                 adapter.Fill(dt);
 
-                cbBorrowedBooks.DataSource = dt;
-                cbBorrowedBooks.DisplayMember = "Display";
-                cbBorrowedBooks.ValueMember = "BookID";
+                dgvBorrowed.DataSource = dt;
 
-                if (dt.Rows.Count == 0)
-                    cbBorrowedBooks.Text = "";
+                // Hide all columns, then show only essential ones
+                foreach (DataGridViewColumn col in dgvBorrowed.Columns)
+                    col.Visible = false;
+
+                if (dgvBorrowed.Columns.Contains("Title"))
+                {
+                    dgvBorrowed.Columns["Title"]!.Visible = true;
+                    dgvBorrowed.Columns["Title"]!.HeaderText = "Tên sách";
+                    dgvBorrowed.Columns["Title"]!.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+                }
+
+                if (dgvBorrowed.Columns.Contains("DaysRemaining"))
+                    dgvBorrowed.Columns["DaysRemaining"]!.HeaderText = "Số ngày đến hạn";
+                if (dgvBorrowed.Columns.Contains("OverdueDays"))
+                    dgvBorrowed.Columns["OverdueDays"]!.HeaderText = "Số ngày trễ";
             }
             catch (SqlException ex)
             {
@@ -323,14 +498,10 @@ namespace LibraryManagement
             }
         }
 
-        private void LoadStatusFilter()
-        {
-            cbStatus.Items.Clear();
-            cbStatus.Items.AddRange(new object[] { "Tất cả", "Chờ duyệt", "Đã duyệt", "Từ chối" });
-            cbStatus.SelectedIndex = 0;
-        }
-
-        private void LoadRequests(int? status)
+        /// <summary>
+        /// Loads borrowing history into dgvHistory (tab "Lịch sử mượn").
+        /// </summary>
+        private void LoadHistory()
         {
             try
             {
@@ -340,33 +511,40 @@ namespace LibraryManagement
                 using var cmd = new SqlCommand("sp_ViewMyRequests", conn);
                 cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.Add("@UserID", SqlDbType.Int).Value = _userId;
-
-                if (status.HasValue)
-                    cmd.Parameters.Add("@Status", SqlDbType.Int).Value = status.Value;
-                else
-                    cmd.Parameters.Add("@Status", SqlDbType.Int).Value = DBNull.Value;
+                cmd.Parameters.Add("@Status", SqlDbType.Int).Value = DBNull.Value;
 
                 using var adapter = new SqlDataAdapter(cmd);
                 var dt = new DataTable();
                 adapter.Fill(dt);
 
-                dgvRequests.DataSource = dt;
-                dgvRequests.AutoResizeColumns();
+                dgvHistory.DataSource = dt;
 
-                if (dgvRequests.Columns.Contains("DaysRemaining"))
-                    dgvRequests.Columns["DaysRemaining"]!.HeaderText = "Số ngày đến hạn";
-                if (dgvRequests.Columns.Contains("OverdueDays"))
-                    dgvRequests.Columns["OverdueDays"]!.HeaderText = "Số ngày trễ";
+                // Hide all columns, then show only essential ones
+                foreach (DataGridViewColumn col in dgvHistory.Columns)
+                    col.Visible = false;
 
-                if (dgvRequests.Columns.Contains("RequestID"))
-                    dgvRequests.Columns["RequestID"]!.Visible = false;
+                if (dgvHistory.Columns.Contains("Title"))
+                {
+                    dgvHistory.Columns["Title"]!.Visible = true;
+                    dgvHistory.Columns["Title"]!.HeaderText = "Tên sách";
+                    dgvHistory.Columns["Title"]!.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+                }
+
+                if (dgvHistory.Columns.Contains("DaysRemaining"))
+                    dgvHistory.Columns["DaysRemaining"]!.HeaderText = "Số ngày đến hạn";
+                if (dgvHistory.Columns.Contains("OverdueDays"))
+                    dgvHistory.Columns["OverdueDays"]!.HeaderText = "Số ngày trễ";
             }
             catch (SqlException ex)
             {
-                MessageBox.Show($"Lỗi tải yêu cầu:\n{ex.Message}", "Lỗi",
+                MessageBox.Show($"Lỗi tải lịch sử:\n{ex.Message}", "Lỗi",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
+        // ════════════════════════════════════════════════════════════
+        //  HÀM HỖ TRỢ
+        // ════════════════════════════════════════════════════════════
 
         private int GetUserIdByUsername(string username)
         {
@@ -379,154 +557,6 @@ namespace LibraryManagement
 
             object? result = cmd.ExecuteScalar();
             return result != null && result != DBNull.Value ? (int)result : 0;
-        }
-
-        /// <summary>
-        /// Hiển thị hộp thoại nhập liệu đơn giản và trả về văn bản của người dùng, hoặc null nếu bị hủy.
-        /// </summary>
-        private static string? ShowInputDialog(string prompt, string title)
-        {
-            using var form = new Form();
-            form.Text = title;
-            form.StartPosition = FormStartPosition.CenterParent;
-            form.FormBorderStyle = FormBorderStyle.FixedDialog;
-            form.MinimizeBox = false;
-            form.MaximizeBox = false;
-            form.ClientSize = new Size(350, 140);
-
-            var lblPrompt = new Label { Text = prompt, Left = 10, Top = 10, Width = 330, Height = 50 };
-            var txtInput = new TextBox { Left = 10, Top = 65, Width = 320, Text = "1" };
-            var btnOk = new Button { Text = "OK", DialogResult = DialogResult.OK, Left = 160, Top = 100, Width = 80 };
-            var btnCancel = new Button { Text = "Hủy", DialogResult = DialogResult.Cancel, Left = 250, Top = 100, Width = 80 };
-
-            form.Controls.AddRange(new Control[] { lblPrompt, txtInput, btnOk, btnCancel });
-            form.AcceptButton = btnOk;
-            form.CancelButton = btnCancel;
-
-            return form.ShowDialog() == DialogResult.OK ? txtInput.Text : null;
-        }
-
-        // ════════════════════════════════════════════════════════════
-        //  YÊU CẦU TÁI BẢN (TaiBan) — chọn sách hiện có + số lượng
-        // ════════════════════════════════════════════════════════════
-        private void btnTaiBan_Click_1(object sender, EventArgs e)
-        {
-            // For reprints, user selects from existing library books
-            if (cbBooks.SelectedValue == null)
-            {
-                MessageBox.Show("Vui lòng chọn sách cần tái bản từ danh sách.", "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            int bookId = (int)cbBooks.SelectedValue;
-            DataRowView? row = cbBooks.SelectedItem as DataRowView;
-            if (row == null) return;
-
-            string bookTitle = row["Title"].ToString() ?? "";
-            string bookAuthor = row["Author"].ToString() ?? "";
-            string bookDisplay = cbBooks.Text;
-
-            // Ask for quantity via a simple input dialog
-            string? quantityInput = ShowInputDialog(
-                $"Nhập số lượng tái bản cho:\n{bookDisplay}",
-                "Yêu cầu tái bản");
-
-            if (string.IsNullOrWhiteSpace(quantityInput)) return;
-
-            if (!int.TryParse(quantityInput, out int quantity) || quantity <= 0)
-            {
-                MessageBox.Show("Số lượng phải là số nguyên > 0!", "Lỗi",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            // Get the book's title from the display text for the Description field
-            string description = $"Yêu cầu tái bản: {bookDisplay} x{quantity}";
-
-            try
-            {
-                using var conn = new SqlConnection(ConnectionString);
-                conn.Open();
-
-                using var cmd = new SqlCommand("sp_SubmitRequest", conn);
-                cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.Add("@SenderID", SqlDbType.Int).Value = _userId;
-                cmd.Parameters.Add("@BookID", SqlDbType.Int).Value = bookId;
-                cmd.Parameters.Add("@RequestType", SqlDbType.NVarChar, 20).Value = "TaiBan";
-                cmd.Parameters.Add("@Description", SqlDbType.NVarChar, 500).Value = description;
-                cmd.Parameters.Add("@RequestedTitle", SqlDbType.NVarChar, 200).Value = bookTitle;
-                cmd.Parameters.Add("@RequestedAuthor", SqlDbType.NVarChar, 100).Value = bookAuthor;
-                cmd.Parameters.Add("@RequestedCategory", SqlDbType.NVarChar, 50).Value = DBNull.Value;
-                cmd.Parameters.Add("@RequestedQuantity", SqlDbType.Int).Value = quantity;
-
-                using var reader = cmd.ExecuteReader();
-                if (reader.Read())
-                {
-                    string msg = reader["Message"]?.ToString() ?? "Thành công";
-                    MessageBox.Show(msg, "Thành công",
-                        MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-
-                LoadRequests(null);
-                LoadBooksCombo();
-            }
-            catch (SqlException ex)
-            {
-                MessageBox.Show($"Lỗi gửi yêu cầu tái bản:\n{ex.Message}", "Lỗi",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
-
-        // ════════════════════════════════════════════════════════════
-        //  YÊU CẦU SÁCH MỚI (ThemSachMoi) — qua popup
-        // ════════════════════════════════════════════════════════════
-        private void btnThemSachMoi_Click_1(object sender, EventArgs e)
-        {
-            using var popup = new FormBookInput();
-            popup.Text = "Yêu cầu thêm sách mới";
-
-            if (popup.ShowDialog() != DialogResult.OK) return;
-
-            try
-            {
-                using var conn = new SqlConnection(ConnectionString);
-                conn.Open();
-
-                using var cmd = new SqlCommand("sp_SubmitRequest", conn);
-                cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.Add("@SenderID", SqlDbType.Int).Value = _userId;
-                cmd.Parameters.Add("@BookID", SqlDbType.Int).Value = DBNull.Value;
-                cmd.Parameters.Add("@RequestType", SqlDbType.NVarChar, 20).Value = "ThemSachMoi";
-                cmd.Parameters.Add("@Description", SqlDbType.NVarChar, 500).Value =
-                    $"Thêm sách mới: {popup.BookTitle} - {popup.Author}";
-                cmd.Parameters.Add("@RequestedTitle", SqlDbType.NVarChar, 200).Value = popup.BookTitle;
-                cmd.Parameters.Add("@RequestedAuthor", SqlDbType.NVarChar, 100).Value = popup.Author;
-                cmd.Parameters.Add("@RequestedCategory", SqlDbType.NVarChar, 50).Value =
-                    string.IsNullOrWhiteSpace(popup.Category) ? (object)DBNull.Value : popup.Category;
-                cmd.Parameters.Add("@RequestedQuantity", SqlDbType.Int).Value = popup.TotalQuantity;
-
-                using var reader = cmd.ExecuteReader();
-                if (reader.Read())
-                {
-                    string msg = reader["Message"]?.ToString() ?? "Thành công";
-                    MessageBox.Show(msg, "Thành công",
-                        MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-
-                LoadRequests(null);
-                LoadBooksCombo();
-            }
-            catch (SqlException ex)
-            {
-                MessageBox.Show($"Lỗi gửi yêu cầu thêm sách:\n{ex.Message}", "Lỗi",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
-
-        private void label7_Click(object sender, EventArgs e)
-        {
-
         }
     }
 }
