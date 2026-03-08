@@ -558,5 +558,10 @@ namespace LibraryManagement
             object? result = cmd.ExecuteScalar();
             return result != null && result != DBNull.Value ? (int)result : 0;
         }
+
+        private void tableLayoutPanel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }
