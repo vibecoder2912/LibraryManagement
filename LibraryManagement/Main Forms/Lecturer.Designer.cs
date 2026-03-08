@@ -35,6 +35,8 @@
             btnExtend = new Button();
             btnReturn = new Button();
             btnBorrow = new Button();
+            button1 = new Button();
+            button2 = new Button();
             textBox7 = new TextBox();
             label7 = new Label();
             textBox6 = new TextBox();
@@ -59,6 +61,10 @@
             dgvBorrowed = new DataGridView();
             tabPage3 = new TabPage();
             dgvHistory = new DataGridView();
+            tabPage4 = new TabPage();
+            dataGridView2 = new DataGridView();
+            tabPage5 = new TabPage();
+            dataGridView3 = new DataGridView();
             logouttsmi = new ToolStripMenuItem();
             menuStrip1 = new MenuStrip();
             toolStripMenuItem1 = new ToolStripMenuItem();
@@ -75,6 +81,10 @@
             ((System.ComponentModel.ISupportInitialize)dgvBorrowed).BeginInit();
             tabPage3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvHistory).BeginInit();
+            tabPage4.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dataGridView2).BeginInit();
+            tabPage5.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dataGridView3).BeginInit();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -123,32 +133,37 @@
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 9.389671F));
             tableLayoutPanel1.Size = new Size(685, 570);
             tableLayoutPanel1.TabIndex = 0;
+            tableLayoutPanel1.Paint += tableLayoutPanel1_Paint;
             // 
             // tableLayoutPanel5
             // 
-            tableLayoutPanel5.ColumnCount = 3;
-            tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
-            tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
-            tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
+            tableLayoutPanel5.ColumnCount = 5;
+            tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20.25316F));
+            tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20.2531643F));
+            tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 15.1898727F));
+            tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 24.0506325F));
+            tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20.2531643F));
             tableLayoutPanel5.Controls.Add(btnExtend, 2, 0);
             tableLayoutPanel5.Controls.Add(btnReturn, 1, 0);
             tableLayoutPanel5.Controls.Add(btnBorrow, 0, 0);
-            tableLayoutPanel5.Dock = DockStyle.Right;
-            tableLayoutPanel5.Location = new Point(437, 520);
+            tableLayoutPanel5.Controls.Add(button1, 3, 0);
+            tableLayoutPanel5.Controls.Add(button2, 4, 0);
+            tableLayoutPanel5.Dock = DockStyle.Fill;
+            tableLayoutPanel5.Location = new Point(103, 520);
             tableLayoutPanel5.Margin = new Padding(3, 4, 3, 4);
             tableLayoutPanel5.Name = "tableLayoutPanel5";
             tableLayoutPanel5.RowCount = 1;
             tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tableLayoutPanel5.Size = new Size(245, 46);
+            tableLayoutPanel5.Size = new Size(579, 46);
             tableLayoutPanel5.TabIndex = 21;
             // 
             // btnExtend
             // 
             btnExtend.Dock = DockStyle.Fill;
-            btnExtend.Location = new Point(165, 4);
+            btnExtend.Location = new Point(237, 4);
             btnExtend.Margin = new Padding(3, 4, 3, 4);
             btnExtend.Name = "btnExtend";
-            btnExtend.Size = new Size(77, 38);
+            btnExtend.Size = new Size(81, 38);
             btnExtend.TabIndex = 2;
             btnExtend.Text = "Gia Hạn";
             btnExtend.UseVisualStyleBackColor = true;
@@ -156,10 +171,10 @@
             // btnReturn
             // 
             btnReturn.Dock = DockStyle.Fill;
-            btnReturn.Location = new Point(84, 4);
+            btnReturn.Location = new Point(120, 4);
             btnReturn.Margin = new Padding(3, 4, 3, 4);
             btnReturn.Name = "btnReturn";
-            btnReturn.Size = new Size(75, 38);
+            btnReturn.Size = new Size(111, 38);
             btnReturn.TabIndex = 1;
             btnReturn.Text = "Trả";
             btnReturn.UseVisualStyleBackColor = true;
@@ -170,10 +185,30 @@
             btnBorrow.Location = new Point(3, 4);
             btnBorrow.Margin = new Padding(3, 4, 3, 4);
             btnBorrow.Name = "btnBorrow";
-            btnBorrow.Size = new Size(75, 38);
+            btnBorrow.Size = new Size(111, 38);
             btnBorrow.TabIndex = 0;
             btnBorrow.Text = "Mượn";
             btnBorrow.UseVisualStyleBackColor = true;
+            // 
+            // button1
+            // 
+            button1.Dock = DockStyle.Fill;
+            button1.Location = new Point(324, 3);
+            button1.Name = "button1";
+            button1.Size = new Size(133, 40);
+            button1.TabIndex = 3;
+            button1.Text = "Thêm sách mới";
+            button1.UseVisualStyleBackColor = true;
+            // 
+            // button2
+            // 
+            button2.Dock = DockStyle.Fill;
+            button2.Location = new Point(463, 3);
+            button2.Name = "button2";
+            button2.Size = new Size(113, 40);
+            button2.TabIndex = 4;
+            button2.Text = "Tái bản";
+            button2.UseVisualStyleBackColor = true;
             // 
             // textBox7
             // 
@@ -334,6 +369,8 @@
             tabControl1.Controls.Add(tabPage1);
             tabControl1.Controls.Add(tabPage2);
             tabControl1.Controls.Add(tabPage3);
+            tabControl1.Controls.Add(tabPage4);
+            tabControl1.Controls.Add(tabPage5);
             tabControl1.Dock = DockStyle.Fill;
             tabControl1.Location = new Point(0, 0);
             tabControl1.Margin = new Padding(3, 4, 3, 4);
@@ -375,7 +412,7 @@
             tabPage2.Margin = new Padding(3, 4, 3, 4);
             tabPage2.Name = "tabPage2";
             tabPage2.Padding = new Padding(3, 4, 3, 4);
-            tabPage2.Size = new Size(221, 535);
+            tabPage2.Size = new Size(221, 537);
             tabPage2.TabIndex = 1;
             tabPage2.Text = "Sách đã mượn";
             tabPage2.UseVisualStyleBackColor = true;
@@ -390,7 +427,7 @@
             dataGridView1.Name = "dataGridView1";
             dataGridView1.ReadOnly = true;
             dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(215, 527);
+            dataGridView1.Size = new Size(215, 529);
             dataGridView1.TabIndex = 2;
             // 
             // dgvBorrowed
@@ -403,7 +440,7 @@
             dgvBorrowed.Name = "dgvBorrowed";
             dgvBorrowed.ReadOnly = true;
             dgvBorrowed.RowHeadersWidth = 51;
-            dgvBorrowed.Size = new Size(215, 527);
+            dgvBorrowed.Size = new Size(215, 529);
             dgvBorrowed.TabIndex = 1;
             // 
             // tabPage3
@@ -413,7 +450,7 @@
             tabPage3.Margin = new Padding(3, 4, 3, 4);
             tabPage3.Name = "tabPage3";
             tabPage3.Padding = new Padding(3, 4, 3, 4);
-            tabPage3.Size = new Size(221, 535);
+            tabPage3.Size = new Size(221, 537);
             tabPage3.TabIndex = 2;
             tabPage3.Text = "Lịch sử mượn";
             tabPage3.UseVisualStyleBackColor = true;
@@ -428,8 +465,50 @@
             dgvHistory.Name = "dgvHistory";
             dgvHistory.ReadOnly = true;
             dgvHistory.RowHeadersWidth = 51;
-            dgvHistory.Size = new Size(215, 527);
+            dgvHistory.Size = new Size(215, 529);
             dgvHistory.TabIndex = 4;
+            // 
+            // tabPage4
+            // 
+            tabPage4.Controls.Add(dataGridView2);
+            tabPage4.Location = new Point(4, 29);
+            tabPage4.Name = "tabPage4";
+            tabPage4.Padding = new Padding(3);
+            tabPage4.Size = new Size(221, 537);
+            tabPage4.TabIndex = 3;
+            tabPage4.Text = "Yêu cầu thêm sách";
+            tabPage4.UseVisualStyleBackColor = true;
+            // 
+            // dataGridView2
+            // 
+            dataGridView2.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridView2.Dock = DockStyle.Fill;
+            dataGridView2.Location = new Point(3, 3);
+            dataGridView2.Name = "dataGridView2";
+            dataGridView2.RowHeadersWidth = 51;
+            dataGridView2.Size = new Size(215, 531);
+            dataGridView2.TabIndex = 0;
+            // 
+            // tabPage5
+            // 
+            tabPage5.Controls.Add(dataGridView3);
+            tabPage5.Location = new Point(4, 29);
+            tabPage5.Name = "tabPage5";
+            tabPage5.Padding = new Padding(3);
+            tabPage5.Size = new Size(221, 537);
+            tabPage5.TabIndex = 4;
+            tabPage5.Text = "Yêu cầu tái bản";
+            tabPage5.UseVisualStyleBackColor = true;
+            // 
+            // dataGridView3
+            // 
+            dataGridView3.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridView3.Dock = DockStyle.Fill;
+            dataGridView3.Location = new Point(3, 3);
+            dataGridView3.Name = "dataGridView3";
+            dataGridView3.RowHeadersWidth = 51;
+            dataGridView3.Size = new Size(215, 531);
+            dataGridView3.TabIndex = 0;
             // 
             // logouttsmi
             // 
@@ -481,6 +560,10 @@
             ((System.ComponentModel.ISupportInitialize)dgvBorrowed).EndInit();
             tabPage3.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvHistory).EndInit();
+            tabPage4.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dataGridView2).EndInit();
+            tabPage5.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dataGridView3).EndInit();
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
             ResumeLayout(false);
@@ -522,5 +605,11 @@
         private ToolStripMenuItem logouttsmi;
         private MenuStrip menuStrip1;
         private ToolStripMenuItem toolStripMenuItem1;
+        private Button button1;
+        private Button button2;
+        private TabPage tabPage4;
+        private DataGridView dataGridView2;
+        private TabPage tabPage5;
+        private DataGridView dataGridView3;
     }
 }
