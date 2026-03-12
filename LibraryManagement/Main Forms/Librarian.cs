@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,9 +12,6 @@ namespace LibraryManagement.Main_Forms
 {
     public partial class Librarian : Form
     {
-        private const string ConnectionString =
-            @"Server=.\SQLEXPRESS;Database=LibraryManagement;Trusted_Connection=True;TrustServerCertificate=True;";
-
         private readonly string _username;
         private int _userId;
 
@@ -23,101 +20,38 @@ namespace LibraryManagement.Main_Forms
             InitializeComponent();
             _username = username;
 
-            // Wire up events to new Designer controls
             this.Load += Librarian_Load;
             btnApprove.Click += BtnDuyet_Click;
             btnReject.Click += BtnTuChoi_Click;
             btnAddBook.Click += BtnAddBook_Click;
             btnUpdateBook.Click += BtnUpdateBook_Click;
-            logouttsmi.Click += LogOutToolStripMenuItem_Click;
+            logouttsmi.Click += (s, e) => RoleFormHelper.Logout(this);
 
-            // Configure DataGridView selection modes
             dgvPending.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvBooks.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvBorrowing.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvHistory.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
 
-            // Wire up selection changed events to populate detail textboxes
-            dgvPending.SelectionChanged += DgvPending_SelectionChanged;
-            dgvBooks.SelectionChanged += DgvBooks_SelectionChanged;
-            dgvBorrowing.SelectionChanged += DgvBorrowing_SelectionChanged;
-            dgvHistory.SelectionChanged += DgvHistory_SelectionChanged;
+            dgvPending.SelectionChanged += (s, e) =>
+                RoleFormHelper.PopulateDetailFromGrid(dgvPending, txtBookId, txtTitle, txtAuthor, txtCategory, txtBorrowDate, txtReturnDate, txtStatus);
+            dgvBooks.SelectionChanged += (s, e) =>
+                RoleFormHelper.PopulateDetailFromGrid(dgvBooks, txtBookId, txtTitle, txtAuthor, txtCategory, txtBorrowDate, txtReturnDate, txtStatus);
+            dgvBorrowing.SelectionChanged += (s, e) =>
+                RoleFormHelper.PopulateDetailFromGrid(dgvBorrowing, txtBookId, txtTitle, txtAuthor, txtCategory, txtBorrowDate, txtReturnDate, txtStatus);
+            dgvHistory.SelectionChanged += (s, e) =>
+                RoleFormHelper.PopulateDetailFromGrid(dgvHistory, txtBookId, txtTitle, txtAuthor, txtCategory, txtBorrowDate, txtReturnDate, txtStatus);
+
+            RoleFormHelper.AddSearchBar(tabPage1, dgvPending);
+            RoleFormHelper.AddSearchBar(tabPage2, dgvBooks);
+            RoleFormHelper.AddSearchBar(tabPage3, dgvBorrowing);
+            RoleFormHelper.AddSearchBar(tabPage4, dgvHistory);
         }
 
-        // ════════════════════════════════════════════════════════════
-        //  SELECTION CHANGED — populate detail textboxes
-        // ════════════════════════════════════════════════════════════
-        private void DgvPending_SelectionChanged(object? sender, EventArgs e)
-        {
-            PopulateDetailFromGrid(dgvPending);
-        }
-
-        private void DgvBooks_SelectionChanged(object? sender, EventArgs e)
-        {
-            PopulateDetailFromGrid(dgvBooks);
-        }
-
-        private void DgvBorrowing_SelectionChanged(object? sender, EventArgs e)
-        {
-            PopulateDetailFromGrid(dgvBorrowing);
-        }
-
-        private void DgvHistory_SelectionChanged(object? sender, EventArgs e)
-        {
-            PopulateDetailFromGrid(dgvHistory);
-        }
-
-        private void PopulateDetailFromGrid(DataGridView dgv)
-        {
-            if (dgv.SelectedRows.Count == 0)
-            {
-                ClearDetailTextBoxes();
-                return;
-            }
-
-            var row = dgv.SelectedRows[0];
-            textBox1.Text = GetCellText(row, "BookID", "Mã sách", "RequestID");
-            textBox2.Text = GetCellText(row, "Title", "Tên sách");
-            textBox3.Text = GetCellText(row, "Author", "Tác giả");
-            textBox4.Text = GetCellText(row, "Category", "Loại sách", "Thể loại");
-            textBox5.Text = GetCellText(row, "BorrowDate", "Ngày mượn");
-            textBox6.Text = GetCellText(row, "ReturnDate", "Ngày trả", "DueDate");
-            textBox7.Text = GetCellText(row, "Status", "Trạng thái");
-        }
-
-        private static string GetCellText(DataGridViewRow row, params string[] possibleColumnNames)
-        {
-            foreach (var name in possibleColumnNames)
-            {
-                if (row.DataGridView!.Columns.Contains(name))
-                {
-                    var val = row.Cells[name].Value;
-                    if (val != null && val != DBNull.Value)
-                        return val.ToString() ?? "";
-                }
-            }
-            return "";
-        }
-
-        private void ClearDetailTextBoxes()
-        {
-            textBox1.Text = "";
-            textBox2.Text = "";
-            textBox3.Text = "";
-            textBox4.Text = "";
-            textBox5.Text = "";
-            textBox6.Text = "";
-            textBox7.Text = "";
-        }
-
-        // ════════════════════════════════════════════════════════════
-        //  FORM LOAD
-        // ════════════════════════════════════════════════════════════
         private void Librarian_Load(object? sender, EventArgs e)
         {
             try
             {
-                _userId = GetUserIdByUsername(_username);
+                _userId = Data.DatabaseHelper.GetUserIdByUsername(_username);
 
                 this.Text = $"Thủ thư - {_username}";
 
@@ -165,7 +99,7 @@ namespace LibraryManagement.Main_Forms
 
             try
             {
-                using var conn = new SqlConnection(ConnectionString);
+                using var conn = new SqlConnection(AppConfig.ConnectionString);
                 conn.Open();
 
                 if (requestType == "ThemSachMoi" || requestType == "TaiBan")
@@ -231,14 +165,14 @@ namespace LibraryManagement.Main_Forms
 
             try
             {
-                using var conn = new SqlConnection(ConnectionString);
+                using var conn = new SqlConnection(AppConfig.ConnectionString);
                 conn.Open();
 
                 using var cmd = new SqlCommand("sp_RejectRequest", conn);
                 cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.Add("@RequestID", SqlDbType.Int).Value = requestId;
                 cmd.Parameters.Add("@ApproverID", SqlDbType.Int).Value = _userId;
-                cmd.Parameters.Add("@Reason", SqlDbType.NVarChar, 500).Value =
+                cmd.Parameters.Add("@RejectReason", SqlDbType.NVarChar, 500).Value =
                     string.IsNullOrWhiteSpace(reason) ? (object)DBNull.Value : reason;
 
                 using var reader = cmd.ExecuteReader();
@@ -271,7 +205,7 @@ namespace LibraryManagement.Main_Forms
 
             try
             {
-                using var conn = new SqlConnection(ConnectionString);
+                using var conn = new SqlConnection(AppConfig.ConnectionString);
                 conn.Open();
 
                 using var cmd = new SqlCommand(
@@ -320,18 +254,46 @@ namespace LibraryManagement.Main_Forms
 
             try
             {
-                using var conn = new SqlConnection(ConnectionString);
+                using var conn = new SqlConnection(AppConfig.ConnectionString);
                 conn.Open();
+
+                // Read current quantities to adjust AvailableQuantity proportionally
+                int oldTotal = 0, oldAvailable = 0;
+                using (var cmdRead = new SqlCommand("SELECT TotalQuantity, AvailableQuantity FROM Books WHERE BookID = @BookID", conn))
+                {
+                    cmdRead.Parameters.Add("@BookID", SqlDbType.Int).Value = bookId;
+                    using var r = cmdRead.ExecuteReader();
+                    if (r.Read())
+                    {
+                        oldTotal = r.GetInt32(0);
+                        oldAvailable = r.GetInt32(1);
+                    }
+                }
+
+                int newTotal = popup.TotalQuantity;
+                int borrowed = oldTotal - oldAvailable;
+
+                if (newTotal < borrowed)
+                {
+                    MessageBox.Show(
+                        $"Không thể giảm tổng số lượng xuống {newTotal}.\n" +
+                        $"Hiện đang có {borrowed} cuốn đang được mượn.",
+                        "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                int newAvailable = newTotal - borrowed;
 
                 using var cmd = new SqlCommand(
                     "UPDATE Books SET Title = @Title, Author = @Author, Category = @Category, " +
-                    "TotalQuantity = @TotalQuantity WHERE BookID = @BookID", conn);
+                    "TotalQuantity = @TotalQuantity, AvailableQuantity = @AvailableQuantity WHERE BookID = @BookID", conn);
                 cmd.Parameters.Add("@BookID", SqlDbType.Int).Value = bookId;
                 cmd.Parameters.Add("@Title", SqlDbType.NVarChar, 200).Value = popup.BookTitle;
                 cmd.Parameters.Add("@Author", SqlDbType.NVarChar, 100).Value = popup.Author;
                 cmd.Parameters.Add("@Category", SqlDbType.NVarChar, 50).Value =
                     string.IsNullOrWhiteSpace(popup.Category) ? (object)DBNull.Value : popup.Category;
-                cmd.Parameters.Add("@TotalQuantity", SqlDbType.Int).Value = popup.TotalQuantity;
+                cmd.Parameters.Add("@TotalQuantity", SqlDbType.Int).Value = newTotal;
+                cmd.Parameters.Add("@AvailableQuantity", SqlDbType.Int).Value = newAvailable;
 
                 int affected = cmd.ExecuteNonQuery();
 
@@ -362,7 +324,7 @@ namespace LibraryManagement.Main_Forms
         {
             try
             {
-                using var conn = new SqlConnection(ConnectionString);
+                using var conn = new SqlConnection(AppConfig.ConnectionString);
                 conn.Open();
 
                 using var cmd = new SqlCommand("sp_ViewAllRequests", conn);
@@ -406,7 +368,7 @@ namespace LibraryManagement.Main_Forms
         {
             try
             {
-                using var conn = new SqlConnection(ConnectionString);
+                using var conn = new SqlConnection(AppConfig.ConnectionString);
                 conn.Open();
 
                 using var cmd = new SqlCommand("sp_GetBooks", conn);
@@ -450,7 +412,7 @@ namespace LibraryManagement.Main_Forms
         {
             try
             {
-                using var conn = new SqlConnection(ConnectionString);
+                using var conn = new SqlConnection(AppConfig.ConnectionString);
                 conn.Open();
 
                 using var cmd = new SqlCommand("sp_ViewAllRequests", conn);
@@ -493,7 +455,7 @@ namespace LibraryManagement.Main_Forms
         {
             try
             {
-                using var conn = new SqlConnection(ConnectionString);
+                using var conn = new SqlConnection(AppConfig.ConnectionString);
                 conn.Open();
 
                 using var cmd = new SqlCommand("sp_ViewAllRequests", conn);
@@ -552,22 +514,6 @@ namespace LibraryManagement.Main_Forms
             }
         }
 
-        private int GetUserIdByUsername(string username)
-        {
-            using var conn = new SqlConnection(ConnectionString);
-            conn.Open();
-
-            using var cmd = new SqlCommand("sp_GetUserIdByUsername", conn);
-            cmd.CommandType = CommandType.StoredProcedure;
-            cmd.Parameters.Add("@Username", SqlDbType.NVarChar, 50).Value = username;
-
-            object? result = cmd.ExecuteScalar();
-            return result != null && result != DBNull.Value ? (int)result : 0;
-        }
-
-        /// <summary>
-        /// Hiển thị hộp thoại nhập liệu đơn giản và trả về văn bản đã nhập, hoặc null nếu bị hủy.
-        /// </summary>
         private static string? ShowInputDialog(string prompt, string title)
         {
             using Form inputForm = new Form();
@@ -590,21 +536,5 @@ namespace LibraryManagement.Main_Forms
             return inputForm.ShowDialog() == DialogResult.OK ? txtInput.Text : null;
         }
 
-        // ════════════════════════════════════════════════════════════
-        //  ĐĂNG XUẤT
-        // ════════════════════════════════════════════════════════════
-        private void LogOutToolStripMenuItem_Click(object? sender, EventArgs e)
-        {
-            DialogResult confirm = MessageBox.Show("Bạn có chắc muốn đăng xuất?", "Xác nhận",
-                MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-
-            if (confirm == DialogResult.Yes)
-            {
-                this.Hide();
-                var loginForm = new LoginScreen();
-                loginForm.FormClosed += (s, args) => this.Close();
-                loginForm.Show();
-            }
-        }
     }
 }

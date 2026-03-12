@@ -11,9 +11,6 @@ namespace LibraryManagement
 {
     public partial class ChangePassword : Form
     {
-        private const string ConnectionString =
-            @"Server=.\SQLEXPRESS;Database=LibraryManagement;Trusted_Connection=True;TrustServerCertificate=True;";
-
         private readonly string _username;
 
         /// <summary>
@@ -66,13 +63,16 @@ namespace LibraryManagement
             // ── Update password in database ─────────────────────────
             try
             {
-                using var conn = new SqlConnection(ConnectionString);
+                // Hash password with BCrypt
+                string hashedPassword = BCrypt.Net.BCrypt.HashPassword(newPassword);
+
+                using var conn = new SqlConnection(AppConfig.ConnectionString);
                 conn.Open();
 
                 using var cmd = new SqlCommand("sp_ChangePassword", conn);
                 cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.Add("@Username", SqlDbType.NVarChar, 50).Value = _username;
-                cmd.Parameters.Add("@NewPassword", SqlDbType.NVarChar, 255).Value = newPassword;
+                cmd.Parameters.Add("@NewPassword", SqlDbType.NVarChar, 255).Value = hashedPassword;
 
                 using var reader = cmd.ExecuteReader();
                 if (reader.Read())

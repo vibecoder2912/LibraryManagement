@@ -114,6 +114,31 @@ BEGIN
                 RETURN;
             END
         END
+        ELSE IF @RequestType = N'GiaHan'
+        BEGIN
+            -- Yêu cầu gia hạn: phải có BookID
+            IF @BookID IS NULL
+            BEGIN
+                RAISERROR(N'Yêu cầu gia hạn phải chỉ định BookID', 16, 1);
+                RETURN;
+            END
+            -- Kiểm tra có đang mượn sách này không
+            IF NOT EXISTS (
+                SELECT 1 FROM Requests
+                WHERE SenderID = @SenderID AND BookID = @BookID
+                    AND RequestType = N'Muon' AND Status = 1
+                    AND NOT EXISTS (
+                        SELECT 1 FROM Requests r2
+                        WHERE r2.SenderID = @SenderID AND r2.BookID = @BookID
+                            AND r2.RequestType = N'Tra' AND r2.Status IN (0, 1)
+                            AND r2.RequestDate > Requests.RequestDate
+                    )
+            )
+            BEGIN
+                RAISERROR(N'Bạn không có sách này đang mượn để gia hạn', 16, 1);
+                RETURN;
+            END
+        END
         
         -- Thêm yêu cầu
         INSERT INTO Requests (SenderID, BookID, RequestType, Description, 
@@ -641,6 +666,9 @@ BEGIN
         BookID,
         Title,
         Author,
+        Category,
+        TotalQuantity,
+        AvailableQuantity,
         Title + N' (' + Author + N') [Còn: ' + CAST(AvailableQuantity AS NVARCHAR) + N']' AS Display
     FROM Books
     WHERE (@OnlyAvailable = 0 OR AvailableQuantity > 0)
@@ -978,8 +1006,23 @@ BEGIN
     SET NOCOUNT ON;
     
     SELECT 
+        r.RequestID,
         b.BookID,
-        b.Title + N' (' + b.Author + N')' AS Display
+        b.Title,
+        b.Author,
+        b.Category,
+        r.RequestedQuantity AS [Số lượng YC],
+        r.DueDate,
+        CASE 
+            WHEN r.DueDate IS NOT NULL AND r.DueDate >= GETDATE() 
+            THEN DATEDIFF(day, GETDATE(), r.DueDate) 
+            ELSE NULL 
+        END AS DaysRemaining,
+        CASE 
+            WHEN r.DueDate IS NOT NULL AND r.DueDate < GETDATE() 
+            THEN DATEDIFF(day, r.DueDate, GETDATE()) 
+            ELSE NULL 
+        END AS OverdueDays
     FROM Requests r
     INNER JOIN Books b ON r.BookID = b.BookID
     WHERE r.SenderID = @UserID
@@ -1018,32 +1061,164 @@ PRINT N'  14. sp_Register             - Đăng ký tài khoản';
 PRINT N'  15. sp_GetAccountsByEmail   - Lấy tài khoản theo email';
 PRINT N'  16. sp_ChangePassword       - Đổi mật khẩu';
 PRINT N'  17. sp_GetBorrowedBooks     - Lấy sách đang mượn của người dùng';
-GO
--- =============================================
--- SP9: GET BORROWED BOOKS (For Student/Lecturer Return)
--- =============================================
-IF OBJECT_ID('sp_GetBorrowedBooks', 'P') IS NOT NULL
-    DROP PROCEDURE sp_GetBorrowedBooks;
+PRINT N'  18. sp_ApproveRequest       - Duyệt yêu cầu (route tự động)';
+PRINT N'  19. sp_ApproveExtend        - Duyệt gia hạn';
 GO
 
-CREATE PROCEDURE sp_GetBorrowedBooks
-    @UserID INT
+-- =============================================
+-- SP18: DUYỆT YÊU CẦU TỰ ĐỘNG (Route theo RequestType)
+-- Librarian.cs gọi SP này cho Muon/Tra/GiaHan
+-- =============================================
+IF OBJECT_ID('sp_ApproveRequest', 'P') IS NOT NULL
+    DROP PROCEDURE sp_ApproveRequest;
+GO
+
+CREATE PROCEDURE sp_ApproveRequest
+    @RequestID INT,
+    @ApproverID INT
 AS
 BEGIN
     SET NOCOUNT ON;
+    
+    DECLARE @RequestType NVARCHAR(20);
+    
+    SELECT @RequestType = RequestType
+    FROM Requests
+    WHERE RequestID = @RequestID;
+    
+    IF @RequestType IS NULL
+    BEGIN
+        RAISERROR(N'Không tìm thấy yêu cầu với RequestID này', 16, 1);
+        RETURN;
+    END
+    
+    IF @RequestType = N'Muon'
+    BEGIN
+        EXEC sp_ApproveBorrow @RequestID = @RequestID, @ApproverID = @ApproverID;
+    END
+    ELSE IF @RequestType = N'Tra'
+    BEGIN
+        EXEC sp_ApproveReturn @RequestID = @RequestID, @ApproverID = @ApproverID;
+    END
+    ELSE IF @RequestType = N'GiaHan'
+    BEGIN
+        EXEC sp_ApproveExtend @RequestID = @RequestID, @ApproverID = @ApproverID;
+    END
+    ELSE IF @RequestType IN (N'ThemSachMoi', N'TaiBan')
+    BEGIN
+        EXEC sp_ApproveGenericRequest @RequestID = @RequestID, @ApproverID = @ApproverID;
+    END
+    ELSE
+    BEGIN
+        RAISERROR(N'Loại yêu cầu không hợp lệ: %s', 16, 1, @RequestType);
+    END
+END
+GO
 
-    SELECT 
-        b.BookID,
-        b.Title + ' (ID: ' + CAST(b.BookID AS NVARCHAR(20)) + ')' AS Display
-    FROM Requests r
-    JOIN Books b ON r.BookID = b.BookID
-    WHERE r.SenderID = @UserID
-      AND r.Status = 1 -- Approved requests only
-      AND r.RequestType IN ('Muon', 'Tra')
-    GROUP BY b.BookID, b.Title
-    HAVING 
-        (SUM(CASE WHEN r.RequestType = 'Muon' THEN 1 ELSE 0 END) 
-         - 
-         SUM(CASE WHEN r.RequestType = 'Tra' THEN 1 ELSE 0 END)) > 0
+-- =============================================
+-- SP19: DUYỆT GIA HẠN (Thủ thư)
+-- Gia hạn thêm 7 ngày từ DueDate hiện tại (hoặc từ hôm nay nếu đã quá hạn)
+-- =============================================
+IF OBJECT_ID('sp_ApproveExtend', 'P') IS NOT NULL
+    DROP PROCEDURE sp_ApproveExtend;
+GO
+
+CREATE PROCEDURE sp_ApproveExtend
+    @RequestID INT,
+    @ApproverID INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    
+    BEGIN TRY
+        BEGIN TRANSACTION;
+        
+        DECLARE @BookID INT, @CurrentStatus INT, @RequestType NVARCHAR(20), @SenderID INT;
+        
+        SELECT 
+            @BookID = BookID, 
+            @CurrentStatus = Status, 
+            @RequestType = RequestType,
+            @SenderID = SenderID
+        FROM Requests
+        WHERE RequestID = @RequestID;
+        
+        IF @CurrentStatus IS NULL
+        BEGIN
+            RAISERROR(N'Không tìm thấy yêu cầu với RequestID này', 16, 1);
+            RETURN;
+        END
+        
+        IF @RequestType != N'GiaHan'
+        BEGIN
+            RAISERROR(N'Yêu cầu này không phải là yêu cầu gia hạn', 16, 1);
+            RETURN;
+        END
+        
+        IF @CurrentStatus != 0
+        BEGIN
+            RAISERROR(N'Yêu cầu này đã được xử lý trước đó', 16, 1);
+            RETURN;
+        END
+        
+        -- Tìm yêu cầu mượn gốc đang active để gia hạn DueDate
+        DECLARE @BorrowRequestID INT, @CurrentDueDate DATETIME;
+        
+        SELECT TOP 1 @BorrowRequestID = r.RequestID, @CurrentDueDate = r.DueDate
+        FROM Requests r
+        WHERE r.SenderID = @SenderID
+            AND r.BookID = @BookID
+            AND r.RequestType = N'Muon'
+            AND r.Status = 1
+            AND NOT EXISTS (
+                SELECT 1 FROM Requests r2
+                WHERE r2.SenderID = @SenderID
+                    AND r2.BookID = r.BookID
+                    AND r2.RequestType = N'Tra'
+                    AND r2.Status IN (0, 1)
+                    AND r2.RequestDate > r.RequestDate
+            )
+        ORDER BY r.RequestDate DESC;
+        
+        IF @BorrowRequestID IS NULL
+        BEGIN
+            RAISERROR(N'Không tìm thấy yêu cầu mượn đang active cho sách này', 16, 1);
+            RETURN;
+        END
+        
+        -- Gia hạn: thêm 7 ngày từ DueDate hiện tại hoặc từ hôm nay (nếu đã quá hạn)
+        DECLARE @NewDueDate DATETIME;
+        IF @CurrentDueDate IS NOT NULL AND @CurrentDueDate > GETDATE()
+            SET @NewDueDate = DATEADD(day, 7, @CurrentDueDate);
+        ELSE
+            SET @NewDueDate = DATEADD(day, 7, GETDATE());
+        
+        -- Cập nhật DueDate trên yêu cầu mượn gốc
+        UPDATE Requests
+        SET DueDate = @NewDueDate
+        WHERE RequestID = @BorrowRequestID;
+        
+        -- Cập nhật yêu cầu gia hạn
+        UPDATE Requests
+        SET Status = 1,
+            ApproverID = @ApproverID,
+            ApprovalDate = GETDATE()
+        WHERE RequestID = @RequestID;
+        
+        COMMIT TRANSACTION;
+        
+        SELECT 
+            @RequestID AS RequestID,
+            @SenderID AS SenderID,
+            @BookID AS BookID,
+            N'Thành công' AS Status,
+            N'Yêu cầu gia hạn đã được duyệt! Hạn mới: ' + CONVERT(NVARCHAR, @NewDueDate, 103) AS Message;
+        
+    END TRY
+    BEGIN CATCH
+        IF @@TRANCOUNT > 0
+            ROLLBACK TRANSACTION;
+        THROW;
+    END CATCH
 END
 GO

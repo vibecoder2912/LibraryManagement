@@ -12,10 +12,6 @@ namespace LibraryManagement
 {
     public partial class LoginScreen : Form
     {
-        // Cập nhật chuỗi kết nối này để khớp với phiên bản SQL Server của bạn
-        private const string ConnectionString =
-            @"Server=.\SQLEXPRESS;Database=LibraryManagement;Trusted_Connection=True;TrustServerCertificate=True;";
-
         public LoginScreen()
         {
             InitializeComponent();
@@ -68,7 +64,7 @@ namespace LibraryManagement
             // --- Xác thực cơ sở dữ liệu ---
             try
             {
-                using SqlConnection conn = new SqlConnection(ConnectionString);
+                using SqlConnection conn = new SqlConnection(AppConfig.ConnectionString);
                 conn.Open();
 
                 // Sử dụng stored procedure thay vì inline SQL
@@ -98,8 +94,8 @@ namespace LibraryManagement
                     return;
                 }
 
-                // Xác minh mật khẩu (hiện tại so sánh văn bản thuần túy; thay thế bằng kiểm tra băm sau)
-                if (storedPassword != password)
+                // Xác minh mật khẩu bằng BCrypt
+                if (!BCrypt.Net.BCrypt.Verify(password, storedPassword))
                 {
                     MessageBox.Show("Tên đăng nhập hoặc mật khẩu không đúng.", "Đăng nhập thất bại",
                         MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -117,6 +113,7 @@ namespace LibraryManagement
                     "Student" => new Student(username),
                     "Lecturer" => new Lecturer(username),
                     "Librarian" => new Librarian(username),
+                    "Admin" => new Admin(username),
                     _ => throw new InvalidOperationException($"Không rõ người dùng: {roleName}")
                 };
                 mainForm.FormClosed += (s, args) => this.Close(); // Đóng form đăng nhập khi form chính đóng
