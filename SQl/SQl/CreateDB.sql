@@ -36,7 +36,7 @@ CREATE TABLE Users (
     FullName NVARCHAR(100) NOT NULL,
     Email NVARCHAR(100),
     Phone NVARCHAR(20),
-    UserType NVARCHAR(20) CHECK (UserType IN (N'Student', N'Lecturer', N'Librarian')),
+    UserType NVARCHAR(20) CHECK (UserType IN (N'Student', N'Lecturer', N'Librarian', N'Admin')),
     Username NVARCHAR(50) NOT NULL,
     CONSTRAINT FK_Users_Accounts FOREIGN KEY (Username) REFERENCES Accounts(Username)
 );
@@ -80,7 +80,7 @@ GO
 -- =============================================
 
 -- Thêm vai trò
-INSERT INTO Roles (RoleName) VALUES (N'Student'), (N'Lecturer'), (N'Librarian');
+INSERT INTO Roles (RoleName) VALUES (N'Student'), (N'Lecturer'), (N'Librarian'), (N'Admin');
 GO
 
 -- Thêm sách mẫu

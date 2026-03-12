@@ -15,17 +15,6 @@ namespace LibraryManagement
 {
     public partial class ForgotPassword : Form
     {
-        private const string ConnectionString =
-            @"Server=.\SQLEXPRESS;Database=LibraryManagement;Trusted_Connection=True;TrustServerCertificate=True;";
-
-        // ── Cài đặt SMTP ──────────────────────────────────────────
-        // Thay thế bằng email người gửi và Mật khẩu ứng dụng của riêng bạn.
-        // Đối với Gmail: bật 2FA sau đó tạo Mật khẩu ứng dụng tại
-        // https://myaccount.google.com/apppasswords
-        private const string SmtpHost = "smtp.gmail.com";
-        private const int SmtpPort = 587;
-        private const string SenderEmail = "tahuuviet2006@gmail.com";      // ← thay đổi
-        private const string SenderPassword = "jvny nwix bkeg tslh";       // ← thay đổi
 
         // ── Trạng thái OTP ──────────────────────────────────────────────
         private string? _generatedOtp;
@@ -229,7 +218,7 @@ namespace LibraryManagement
         private static void SendEmail(string recipientEmail, string otp)
         {
             using var message = new MailMessage();
-            message.From = new MailAddress(SenderEmail, "Library Management System");
+            message.From = new MailAddress(AppConfig.SenderEmail, AppConfig.SenderDisplayName);
             message.To.Add(recipientEmail);
             message.Subject = "Mã OTP khôi phục mật khẩu - Hệ thống thư viện";
             message.Body =
@@ -240,10 +229,10 @@ namespace LibraryManagement
                 $"Trân trọng,\nHệ thống quản lí thư viện";
             message.IsBodyHtml = false;
 
-            using var smtp = new SmtpClient(SmtpHost, SmtpPort);
-            smtp.Credentials = new NetworkCredential(SenderEmail, SenderPassword);
-            smtp.EnableSsl = true;
-            smtp.Timeout = 15000; // 15 seconds
+            using var smtp = new SmtpClient(AppConfig.SmtpHost, AppConfig.SmtpPort);
+            smtp.Credentials = new NetworkCredential(AppConfig.SenderEmail, AppConfig.SenderPassword);
+            smtp.EnableSsl = AppConfig.SmtpEnableSsl;
+            smtp.Timeout = AppConfig.SmtpTimeoutMs;
             smtp.Send(message);
         }
 
@@ -288,7 +277,7 @@ namespace LibraryManagement
 
             try
             {
-                using var conn = new SqlConnection(ConnectionString);
+                using var conn = new SqlConnection(AppConfig.ConnectionString);
                 conn.Open();
 
                 using var cmd = new SqlCommand("sp_GetAccountsByEmail", conn);

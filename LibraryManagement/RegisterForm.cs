@@ -11,10 +11,6 @@ namespace LibraryManagement
 {
     public partial class RegisterForm : Form
     {
-        // Cập nhật chuỗi kết nối này để khớp với phiên bản SQL Server của bạn
-        private const string ConnectionString =
-            @"Server=.\SQLEXPRESS;Database=LibraryManagement;Trusted_Connection=True;TrustServerCertificate=True;";
-
         public string? RegisteredUsername { get; private set; }
 
         public RegisterForm()
@@ -79,11 +75,6 @@ namespace LibraryManagement
             this.Close();
         }
 
-        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
-
         public void RegisterButton_Click(object sender, EventArgs e)
         {
             // 1. Lấy giá trị
@@ -124,14 +115,17 @@ namespace LibraryManagement
             // 4. Gọi stored procedure
             try
             {
-                using (SqlConnection conn = new SqlConnection(ConnectionString))
+                using (SqlConnection conn = new SqlConnection(AppConfig.ConnectionString))
                 {
                     conn.Open();
+
+                    // Hash password with BCrypt before storing
+                    string hashedPassword = BCrypt.Net.BCrypt.HashPassword(password);
 
                     using SqlCommand cmd = new SqlCommand("sp_Register", conn);
                     cmd.CommandType = CommandType.StoredProcedure;
                     cmd.Parameters.Add("@Username", SqlDbType.NVarChar, 50).Value = username;
-                    cmd.Parameters.Add("@Password", SqlDbType.NVarChar, 255).Value = password;
+                    cmd.Parameters.Add("@Password", SqlDbType.NVarChar, 255).Value = hashedPassword;
                     cmd.Parameters.Add("@Email", SqlDbType.NVarChar, 100).Value = email;
                     cmd.Parameters.Add("@RoleName", SqlDbType.NVarChar, 50).Value = dbRoleName;
 

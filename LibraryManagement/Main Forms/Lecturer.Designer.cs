@@ -1,4 +1,4 @@
-﻿namespace LibraryManagement
+namespace LibraryManagement
 {
     partial class Lecturer
     {
@@ -37,20 +37,20 @@
             btnBorrow = new Button();
             button1 = new Button();
             button2 = new Button();
-            textBox7 = new TextBox();
+            txtStatus = new TextBox();
             label7 = new Label();
-            textBox6 = new TextBox();
+            txtReturnDate = new TextBox();
             label6 = new Label();
-            textBox5 = new TextBox();
+            txtBorrowDate = new TextBox();
             label5 = new Label();
-            textBox4 = new TextBox();
+            txtCategory = new TextBox();
             label4 = new Label();
-            textBox3 = new TextBox();
+            txtAuthor = new TextBox();
             label3 = new Label();
-            textBox2 = new TextBox();
+            txtTitle = new TextBox();
             label2 = new Label();
             label1 = new Label();
-            textBox1 = new TextBox();
+            txtBookId = new TextBox();
             panel1 = new Panel();
             panel3 = new Panel();
             tabControl1 = new TabControl();
@@ -104,20 +104,20 @@
             tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 14.666667F));
             tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 85.3333359F));
             tableLayoutPanel1.Controls.Add(tableLayoutPanel5, 1, 7);
-            tableLayoutPanel1.Controls.Add(textBox7, 1, 6);
+            tableLayoutPanel1.Controls.Add(txtStatus, 1, 6);
             tableLayoutPanel1.Controls.Add(label7, 0, 6);
-            tableLayoutPanel1.Controls.Add(textBox6, 1, 5);
+            tableLayoutPanel1.Controls.Add(txtReturnDate, 1, 5);
             tableLayoutPanel1.Controls.Add(label6, 0, 5);
-            tableLayoutPanel1.Controls.Add(textBox5, 1, 4);
+            tableLayoutPanel1.Controls.Add(txtBorrowDate, 1, 4);
             tableLayoutPanel1.Controls.Add(label5, 0, 4);
-            tableLayoutPanel1.Controls.Add(textBox4, 1, 3);
+            tableLayoutPanel1.Controls.Add(txtCategory, 1, 3);
             tableLayoutPanel1.Controls.Add(label4, 0, 3);
-            tableLayoutPanel1.Controls.Add(textBox3, 1, 2);
+            tableLayoutPanel1.Controls.Add(txtAuthor, 1, 2);
             tableLayoutPanel1.Controls.Add(label3, 0, 2);
-            tableLayoutPanel1.Controls.Add(textBox2, 1, 1);
+            tableLayoutPanel1.Controls.Add(txtTitle, 1, 1);
             tableLayoutPanel1.Controls.Add(label2, 0, 1);
             tableLayoutPanel1.Controls.Add(label1, 0, 0);
-            tableLayoutPanel1.Controls.Add(textBox1, 1, 0);
+            tableLayoutPanel1.Controls.Add(txtBookId, 1, 0);
             tableLayoutPanel1.Dock = DockStyle.Fill;
             tableLayoutPanel1.Location = new Point(0, 0);
             tableLayoutPanel1.Margin = new Padding(3, 4, 3, 4);
@@ -133,7 +133,6 @@
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 9.389671F));
             tableLayoutPanel1.Size = new Size(685, 570);
             tableLayoutPanel1.TabIndex = 0;
-            tableLayoutPanel1.Paint += tableLayoutPanel1_Paint;
             // 
             // tableLayoutPanel5
             // 
@@ -165,7 +164,7 @@
             btnExtend.Name = "btnExtend";
             btnExtend.Size = new Size(81, 38);
             btnExtend.TabIndex = 2;
-            btnExtend.Text = "Gia Hạn";
+            btnExtend.Text = "Gia Ha?n";
             btnExtend.UseVisualStyleBackColor = true;
             // 
             // btnReturn
@@ -176,7 +175,7 @@
             btnReturn.Name = "btnReturn";
             btnReturn.Size = new Size(111, 38);
             btnReturn.TabIndex = 1;
-            btnReturn.Text = "Trả";
+            btnReturn.Text = "Tra?";
             btnReturn.UseVisualStyleBackColor = true;
             // 
             // btnBorrow
@@ -187,7 +186,7 @@
             btnBorrow.Name = "btnBorrow";
             btnBorrow.Size = new Size(111, 38);
             btnBorrow.TabIndex = 0;
-            btnBorrow.Text = "Mượn";
+            btnBorrow.Text = "Muo?n";
             btnBorrow.UseVisualStyleBackColor = true;
             // 
             // button1
@@ -197,7 +196,7 @@
             button1.Name = "button1";
             button1.Size = new Size(133, 40);
             button1.TabIndex = 3;
-            button1.Text = "Thêm sách mới";
+            button1.Text = "Th�m s�ch m?i";
             button1.UseVisualStyleBackColor = true;
             // 
             // button2
@@ -207,17 +206,17 @@
             button2.Name = "button2";
             button2.Size = new Size(113, 40);
             button2.TabIndex = 4;
-            button2.Text = "Tái bản";
+            button2.Text = "T�i b?n";
             button2.UseVisualStyleBackColor = true;
             // 
-            // textBox7
+            // txtStatus
             // 
-            textBox7.Dock = DockStyle.Fill;
-            textBox7.Location = new Point(103, 430);
-            textBox7.Margin = new Padding(3, 4, 3, 4);
-            textBox7.Name = "textBox7";
-            textBox7.Size = new Size(579, 27);
-            textBox7.TabIndex = 19;
+            txtStatus.Dock = DockStyle.Fill;
+            txtStatus.Location = new Point(103, 430);
+            txtStatus.Margin = new Padding(3, 4, 3, 4);
+            txtStatus.Name = "txtStatus";
+            txtStatus.Size = new Size(579, 27);
+            txtStatus.TabIndex = 19;
             // 
             // label7
             // 
@@ -227,17 +226,16 @@
             label7.Name = "label7";
             label7.Size = new Size(94, 90);
             label7.TabIndex = 18;
-            label7.Text = "Trạng Thái";
-            label7.Click += label7_Click;
+            label7.Text = "Tra?ng Tha�i";
             // 
-            // textBox6
+            // txtReturnDate
             // 
-            textBox6.Dock = DockStyle.Fill;
-            textBox6.Location = new Point(103, 359);
-            textBox6.Margin = new Padding(3, 4, 3, 4);
-            textBox6.Name = "textBox6";
-            textBox6.Size = new Size(579, 27);
-            textBox6.TabIndex = 11;
+            txtReturnDate.Dock = DockStyle.Fill;
+            txtReturnDate.Location = new Point(103, 359);
+            txtReturnDate.Margin = new Padding(3, 4, 3, 4);
+            txtReturnDate.Name = "txtReturnDate";
+            txtReturnDate.Size = new Size(579, 27);
+            txtReturnDate.TabIndex = 11;
             // 
             // label6
             // 
@@ -247,16 +245,16 @@
             label6.Name = "label6";
             label6.Size = new Size(94, 71);
             label6.TabIndex = 10;
-            label6.Text = "Ngày Trả";
+            label6.Text = "Nga`y Tra?";
             // 
-            // textBox5
+            // txtBorrowDate
             // 
-            textBox5.Dock = DockStyle.Fill;
-            textBox5.Location = new Point(103, 288);
-            textBox5.Margin = new Padding(3, 4, 3, 4);
-            textBox5.Name = "textBox5";
-            textBox5.Size = new Size(579, 27);
-            textBox5.TabIndex = 9;
+            txtBorrowDate.Dock = DockStyle.Fill;
+            txtBorrowDate.Location = new Point(103, 288);
+            txtBorrowDate.Margin = new Padding(3, 4, 3, 4);
+            txtBorrowDate.Name = "txtBorrowDate";
+            txtBorrowDate.Size = new Size(579, 27);
+            txtBorrowDate.TabIndex = 9;
             // 
             // label5
             // 
@@ -266,16 +264,16 @@
             label5.Name = "label5";
             label5.Size = new Size(94, 71);
             label5.TabIndex = 8;
-            label5.Text = "Ngày Mượn";
+            label5.Text = "Nga`y Muo?n";
             // 
-            // textBox4
+            // txtCategory
             // 
-            textBox4.Dock = DockStyle.Fill;
-            textBox4.Location = new Point(103, 217);
-            textBox4.Margin = new Padding(3, 4, 3, 4);
-            textBox4.Name = "textBox4";
-            textBox4.Size = new Size(579, 27);
-            textBox4.TabIndex = 7;
+            txtCategory.Dock = DockStyle.Fill;
+            txtCategory.Location = new Point(103, 217);
+            txtCategory.Margin = new Padding(3, 4, 3, 4);
+            txtCategory.Name = "txtCategory";
+            txtCategory.Size = new Size(579, 27);
+            txtCategory.TabIndex = 7;
             // 
             // label4
             // 
@@ -285,16 +283,16 @@
             label4.Name = "label4";
             label4.Size = new Size(94, 71);
             label4.TabIndex = 6;
-            label4.Text = "Loại Sách";
+            label4.Text = "Loa?i Sa�ch";
             // 
-            // textBox3
+            // txtAuthor
             // 
-            textBox3.Dock = DockStyle.Fill;
-            textBox3.Location = new Point(103, 146);
-            textBox3.Margin = new Padding(3, 4, 3, 4);
-            textBox3.Name = "textBox3";
-            textBox3.Size = new Size(579, 27);
-            textBox3.TabIndex = 5;
+            txtAuthor.Dock = DockStyle.Fill;
+            txtAuthor.Location = new Point(103, 146);
+            txtAuthor.Margin = new Padding(3, 4, 3, 4);
+            txtAuthor.Name = "txtAuthor";
+            txtAuthor.Size = new Size(579, 27);
+            txtAuthor.TabIndex = 5;
             // 
             // label3
             // 
@@ -304,16 +302,16 @@
             label3.Name = "label3";
             label3.Size = new Size(94, 71);
             label3.TabIndex = 4;
-            label3.Text = "Tác Giả";
+            label3.Text = "Ta�c Gia?";
             // 
-            // textBox2
+            // txtTitle
             // 
-            textBox2.Dock = DockStyle.Fill;
-            textBox2.Location = new Point(103, 75);
-            textBox2.Margin = new Padding(3, 4, 3, 4);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(579, 27);
-            textBox2.TabIndex = 3;
+            txtTitle.Dock = DockStyle.Fill;
+            txtTitle.Location = new Point(103, 75);
+            txtTitle.Margin = new Padding(3, 4, 3, 4);
+            txtTitle.Name = "txtTitle";
+            txtTitle.Size = new Size(579, 27);
+            txtTitle.TabIndex = 3;
             // 
             // label2
             // 
@@ -323,7 +321,7 @@
             label2.Name = "label2";
             label2.Size = new Size(94, 71);
             label2.TabIndex = 2;
-            label2.Text = "Tên sách";
+            label2.Text = "T�n sa�ch";
             // 
             // label1
             // 
@@ -333,16 +331,16 @@
             label1.Name = "label1";
             label1.Size = new Size(94, 71);
             label1.TabIndex = 0;
-            label1.Text = "Mã Sách";
+            label1.Text = "Ma~ Sa�ch";
             // 
-            // textBox1
+            // txtBookId
             // 
-            textBox1.Dock = DockStyle.Fill;
-            textBox1.Location = new Point(103, 4);
-            textBox1.Margin = new Padding(3, 4, 3, 4);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(579, 27);
-            textBox1.TabIndex = 1;
+            txtBookId.Dock = DockStyle.Fill;
+            txtBookId.Location = new Point(103, 4);
+            txtBookId.Margin = new Padding(3, 4, 3, 4);
+            txtBookId.Name = "txtBookId";
+            txtBookId.Size = new Size(579, 27);
+            txtBookId.TabIndex = 1;
             // 
             // panel1
             // 
@@ -388,7 +386,7 @@
             tabPage1.Padding = new Padding(3, 4, 3, 4);
             tabPage1.Size = new Size(221, 537);
             tabPage1.TabIndex = 0;
-            tabPage1.Text = "Sách có sẵn";
+            tabPage1.Text = "S�ch c� s?n";
             tabPage1.UseVisualStyleBackColor = true;
             // 
             // dgvAvailable
@@ -414,7 +412,7 @@
             tabPage2.Padding = new Padding(3, 4, 3, 4);
             tabPage2.Size = new Size(221, 537);
             tabPage2.TabIndex = 1;
-            tabPage2.Text = "Sách đã mượn";
+            tabPage2.Text = "S�ch d� mu?n";
             tabPage2.UseVisualStyleBackColor = true;
             // 
             // dataGridView1
@@ -452,7 +450,7 @@
             tabPage3.Padding = new Padding(3, 4, 3, 4);
             tabPage3.Size = new Size(221, 537);
             tabPage3.TabIndex = 2;
-            tabPage3.Text = "Lịch sử mượn";
+            tabPage3.Text = "Li?ch su? muo?n";
             tabPage3.UseVisualStyleBackColor = true;
             // 
             // dgvHistory
@@ -476,7 +474,7 @@
             tabPage4.Padding = new Padding(3);
             tabPage4.Size = new Size(221, 537);
             tabPage4.TabIndex = 3;
-            tabPage4.Text = "Yêu cầu thêm sách";
+            tabPage4.Text = "Y�u c?u th�m s�ch";
             tabPage4.UseVisualStyleBackColor = true;
             // 
             // dataGridView2
@@ -497,7 +495,7 @@
             tabPage5.Padding = new Padding(3);
             tabPage5.Size = new Size(221, 537);
             tabPage5.TabIndex = 4;
-            tabPage5.Text = "Yêu cầu tái bản";
+            tabPage5.Text = "Y�u c?u t�i b?n";
             tabPage5.UseVisualStyleBackColor = true;
             // 
             // dataGridView3
@@ -514,7 +512,7 @@
             // 
             logouttsmi.Name = "logouttsmi";
             logouttsmi.Size = new Size(160, 26);
-            logouttsmi.Text = "Đăng xuất";
+            logouttsmi.Text = "�ang xu�t";
             // 
             // menuStrip1
             // 
@@ -578,20 +576,20 @@
         private Button btnExtend;
         private Button btnReturn;
         private Button btnBorrow;
-        private TextBox textBox7;
+        private TextBox txtStatus;
         private Label label7;
-        private TextBox textBox6;
+        private TextBox txtReturnDate;
         private Label label6;
-        private TextBox textBox5;
+        private TextBox txtBorrowDate;
         private Label label5;
-        private TextBox textBox4;
+        private TextBox txtCategory;
         private Label label4;
-        private TextBox textBox3;
+        private TextBox txtAuthor;
         private Label label3;
-        private TextBox textBox2;
+        private TextBox txtTitle;
         private Label label2;
         private Label label1;
-        private TextBox textBox1;
+        private TextBox txtBookId;
         private Panel panel1;
         private Panel panel3;
         private TabControl tabControl1;

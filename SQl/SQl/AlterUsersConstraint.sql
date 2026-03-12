@@ -30,10 +30,10 @@ BEGIN
 END
 GO
 
--- Bước 2: Thêm CHECK constraint mới cho phép 'Librarian'
+-- Bước 2: Thêm CHECK constraint mới cho phép 'Librarian' và 'Admin'
 ALTER TABLE Users
-ADD CONSTRAINT CHK_Users_UserType CHECK (UserType IN (N'Student', N'Lecturer', N'Librarian'));
+ADD CONSTRAINT CHK_Users_UserType CHECK (UserType IN (N'Student', N'Lecturer', N'Librarian', N'Admin'));
 GO
 
-PRINT N'✓ Đã thêm constraint mới: CHK_Users_UserType (Student, Lecturer, Librarian)';
+PRINT N'✓ Đã thêm constraint mới: CHK_Users_UserType (Student, Lecturer, Librarian, Admin)';
 GO
