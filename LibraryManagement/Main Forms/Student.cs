@@ -241,5 +241,13 @@ namespace LibraryManagement
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
+        private void đôiMâtKhâuToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            using (var changeForm = new ChangePassword())
+            {
+                changeForm.ShowDialog(this);
+            }
+        }
     }
 }
