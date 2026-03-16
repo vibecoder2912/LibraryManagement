@@ -23,8 +23,6 @@ namespace LibraryManagement
 
             this.Load += Lecturer_Load;
             btnBorrow.Click += BtnMuon_Click;
-            btnReturn.Click += BtnTra_Click;
-            btnExtend.Click += BtnExtend_Click;
             logouttsmi.Click += (s, e) => RoleFormHelper.Logout(this);
 
             dgvAvailable.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
