@@ -14,7 +14,6 @@ namespace LibraryManagement
     {
         private readonly string _username;
         private int _userId;
-        private DataGridView dgvHistory;
 
         public Student(string username)
         {
@@ -35,24 +34,7 @@ namespace LibraryManagement
 
             dgvBorrowed.CellFormatting += (s, e) => RoleFormHelper.FormatBorrowedRow(dgvBorrowed, e);
 
-            // Add History tab
-            var tabHistory = new TabPage("Lịch sử mượn");
-            dgvHistory = new DataGridView
-            {
-                Dock = DockStyle.Fill,
-                ReadOnly = true,
-                AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
-                SelectionMode = DataGridViewSelectionMode.FullRowSelect
-            };
-            tabHistory.Controls.Add(dgvHistory);
-            tabControl1.TabPages.Add(tabHistory);
-
-            dgvHistory.SelectionChanged += (s, e) =>
-                RoleFormHelper.PopulateDetailFromGrid(dgvHistory, txtBookId, txtTitle, txtAuthor, txtCategory, txtBorrowDate, txtReturnDate, txtStatus);
-
-            RoleFormHelper.AddSearchBar(tabPage1, dgvAvailable);
-            RoleFormHelper.AddSearchBar(tabPage2, dgvBorrowed);
-            RoleFormHelper.AddSearchBar(tabHistory, dgvHistory);
+            // Add Hi
         }
 
         private void Student_Load_1(object sender, EventArgs e)
@@ -74,7 +56,7 @@ namespace LibraryManagement
 
                 RoleFormHelper.LoadAvailableBooks(dgvAvailable);
                 RoleFormHelper.LoadBorrowedBooks(dgvBorrowed, _userId);
-                LoadHistory();
+               
             }
             catch (Exception ex)
             {
@@ -124,7 +106,7 @@ namespace LibraryManagement
 
                 RoleFormHelper.LoadAvailableBooks(dgvAvailable);
                 RoleFormHelper.LoadBorrowedBooks(dgvBorrowed, _userId);
-                LoadHistory();
+              
             }
             catch (SqlException ex)
             {
@@ -201,7 +183,7 @@ namespace LibraryManagement
 
                 RoleFormHelper.LoadAvailableBooks(dgvAvailable);
                 RoleFormHelper.LoadBorrowedBooks(dgvBorrowed, _userId);
-                LoadHistory();
+               
             }
             catch (SqlException ex)
             {
@@ -210,37 +192,7 @@ namespace LibraryManagement
             }
         }
 
-        private void LoadHistory()
-        {
-            try
-            {
-                var dt = Data.DatabaseHelper.ExecuteStoredProcedure("sp_ViewMyRequests",
-                    Data.DatabaseHelper.Param("@UserID", SqlDbType.Int, _userId),
-                    Data.DatabaseHelper.Param("@Status", SqlDbType.Int, null));
-
-                dgvHistory.DataSource = dt;
-
-                foreach (DataGridViewColumn col in dgvHistory.Columns)
-                    col.Visible = false;
-
-                if (dgvHistory.Columns.Contains("Tên sách"))
-                {
-                    dgvHistory.Columns["Tên sách"]!.Visible = true;
-                    dgvHistory.Columns["Tên sách"]!.HeaderText = "Tên sách";
-                    dgvHistory.Columns["Tên sách"]!.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-                }
-
-                if (dgvHistory.Columns.Contains("DaysRemaining"))
-                    dgvHistory.Columns["DaysRemaining"]!.HeaderText = "Số ngày đến hạn";
-                if (dgvHistory.Columns.Contains("OverdueDays"))
-                    dgvHistory.Columns["OverdueDays"]!.HeaderText = "Số ngày trễ";
-            }
-            catch (SqlException ex)
-            {
-                MessageBox.Show($"Lỗi tải lịch sử:\n{ex.Message}", "Lỗi",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
+        
 
         private void đôiMâtKhâuToolStripMenuItem_Click(object sender, EventArgs e)
         {
@@ -248,6 +200,26 @@ namespace LibraryManagement
             {
                 changeForm.ShowDialog(this);
             }
+        }
+
+        private void btnBorrow_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void splitContainer1_SplitterMoved(object sender, SplitterEventArgs e)
+        {
+
+        }
+
+        private void label3_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void splitContainer2_SplitterMoved(object sender, SplitterEventArgs e)
+        {
+
         }
     }
 }

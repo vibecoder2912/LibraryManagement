@@ -38,9 +38,7 @@ namespace LibraryManagement
 
             dgvBorrowed.CellFormatting += (s, e) => RoleFormHelper.FormatBorrowedRow(dgvBorrowed, e);
 
-            RoleFormHelper.AddSearchBar(tabPage1, dgvAvailable);
-            RoleFormHelper.AddSearchBar(tabPage2, dgvBorrowed);
-            RoleFormHelper.AddSearchBar(tabPage3, dgvHistory);
+
         }
 
         private void Lecturer_Load(object? sender, EventArgs e)
@@ -62,7 +60,7 @@ namespace LibraryManagement
 
                 RoleFormHelper.LoadAvailableBooks(dgvAvailable);
                 RoleFormHelper.LoadBorrowedBooks(dgvBorrowed, _userId);
-                LoadHistory();
+                
             }
             catch (Exception ex)
             {
@@ -112,7 +110,7 @@ namespace LibraryManagement
 
                 RoleFormHelper.LoadAvailableBooks(dgvAvailable);
                 RoleFormHelper.LoadBorrowedBooks(dgvBorrowed, _userId);
-                LoadHistory();
+               
             }
             catch (SqlException ex)
             {
@@ -189,7 +187,7 @@ namespace LibraryManagement
 
                 RoleFormHelper.LoadAvailableBooks(dgvAvailable);
                 RoleFormHelper.LoadBorrowedBooks(dgvBorrowed, _userId);
-                LoadHistory();
+              
             }
             catch (SqlException ex)
             {
@@ -260,7 +258,7 @@ namespace LibraryManagement
                 }
 
                 RoleFormHelper.LoadBorrowedBooks(dgvBorrowed, _userId);
-                LoadHistory();
+                
             }
             catch (SqlException ex)
             {
@@ -268,39 +266,6 @@ namespace LibraryManagement
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-
-        private void LoadHistory()
-        {
-            try
-            {
-                var dt = Data.DatabaseHelper.ExecuteStoredProcedure("sp_ViewMyRequests",
-                    Data.DatabaseHelper.Param("@UserID", SqlDbType.Int, _userId),
-                    Data.DatabaseHelper.Param("@Status", SqlDbType.Int, null));
-
-                dgvHistory.DataSource = dt;
-
-                foreach (DataGridViewColumn col in dgvHistory.Columns)
-                    col.Visible = false;
-
-                if (dgvHistory.Columns.Contains("Tên sách"))
-                {
-                    dgvHistory.Columns["Tên sách"]!.Visible = true;
-                    dgvHistory.Columns["Tên sách"]!.HeaderText = "Tên sách";
-                    dgvHistory.Columns["Tên sách"]!.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-                }
-
-                if (dgvHistory.Columns.Contains("DaysRemaining"))
-                    dgvHistory.Columns["DaysRemaining"]!.HeaderText = "Số ngày đến hạn";
-                if (dgvHistory.Columns.Contains("OverdueDays"))
-                    dgvHistory.Columns["OverdueDays"]!.HeaderText = "Số ngày trễ";
-            }
-            catch (SqlException ex)
-            {
-                MessageBox.Show($"Lỗi tải lịch sử:\n{ex.Message}", "Lỗi",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
-
         private void label4_Click(object sender, EventArgs e)
         {
 
@@ -331,6 +296,21 @@ namespace LibraryManagement
             {
                 changeForm.ShowDialog(this);
             }
+        }
+
+        private void btnBorrow_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void splitContainer4_SplitterMoved(object sender, SplitterEventArgs e)
+        {
+
+        }
+
+        private void splitContainer5_SplitterMoved(object sender, SplitterEventArgs e)
+        {
+
         }
     }
 }

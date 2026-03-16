@@ -478,5 +478,10 @@ namespace LibraryManagement.Main_Forms
             string password = (dlg.Controls.Find("txtPassword", true).FirstOrDefault() as TextBox)?.Text ?? "";
             return (username, fullName, email, role, password);
         }
+
+        private void label9_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
