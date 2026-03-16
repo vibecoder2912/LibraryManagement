@@ -536,5 +536,27 @@ namespace LibraryManagement.Main_Forms
             return inputForm.ShowDialog() == DialogResult.OK ? txtInput.Text : null;
         }
 
+        private void dgvBooks_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void dgvBooks_CellContentClick_1(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void label13_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void đôiMâtKhâuToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            using (var changeForm = new ChangePassword())
+            {
+                changeForm.ShowDialog(this);
+            }
+        }
     }
 }
