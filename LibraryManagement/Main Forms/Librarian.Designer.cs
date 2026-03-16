@@ -211,7 +211,7 @@
             // logouttsmi
             // 
             logouttsmi.Name = "logouttsmi";
-            logouttsmi.Size = new Size(180, 22);
+            logouttsmi.Size = new Size(145, 22);
             logouttsmi.Text = "Ðang xuâ´t";
             // 
             // menuStrip1
@@ -234,7 +234,7 @@
             // đôiMâtKhâuToolStripMenuItem
             // 
             đôiMâtKhâuToolStripMenuItem.Name = "đôiMâtKhâuToolStripMenuItem";
-            đôiMâtKhâuToolStripMenuItem.Size = new Size(180, 22);
+            đôiMâtKhâuToolStripMenuItem.Size = new Size(145, 22);
             đôiMâtKhâuToolStripMenuItem.Text = "Đổi mật khẩu";
             đôiMâtKhâuToolStripMenuItem.Click += đôiMâtKhâuToolStripMenuItem_Click;
             // 
