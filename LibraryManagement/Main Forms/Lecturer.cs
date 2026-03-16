@@ -327,10 +327,11 @@ namespace LibraryManagement
 
         private void đôiMâtKhâuToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            using (var changeForm = new ChangePassword())
+            using (var changeForm = new ChangePassword(_username))
             {
                 changeForm.ShowDialog(this);
             }
         }
     }
 }
+

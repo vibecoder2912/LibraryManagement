@@ -27,13 +27,13 @@ namespace LibraryManagement.Main_Forms
             btnUpdateBook.Click += BtnUpdateBook_Click;
             logouttsmi.Click += (s, e) => RoleFormHelper.Logout(this);
 
-            dgvPending.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvyccd.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvBooks.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvBorrowing.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvHistory.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
 
-            dgvPending.SelectionChanged += (s, e) =>
-                RoleFormHelper.PopulateDetailFromGrid(dgvPending, txtBookId, txtTitle, txtAuthor, txtCategory, txtBorrowDate, txtReturnDate, txtStatus);
+            dgvyccd.SelectionChanged += (s, e) =>
+                RoleFormHelper.PopulateDetailFromGrid(dgvyccd, txtBookId, txtTitle, txtAuthor, txtCategory, txtBorrowDate, txtReturnDate, txtStatus);
             dgvBooks.SelectionChanged += (s, e) =>
                 RoleFormHelper.PopulateDetailFromGrid(dgvBooks, txtBookId, txtTitle, txtAuthor, txtCategory, txtBorrowDate, txtReturnDate, txtStatus);
             dgvBorrowing.SelectionChanged += (s, e) =>
@@ -41,7 +41,7 @@ namespace LibraryManagement.Main_Forms
             dgvHistory.SelectionChanged += (s, e) =>
                 RoleFormHelper.PopulateDetailFromGrid(dgvHistory, txtBookId, txtTitle, txtAuthor, txtCategory, txtBorrowDate, txtReturnDate, txtStatus);
 
-            RoleFormHelper.AddSearchBar(tabPage1, dgvPending);
+            RoleFormHelper.AddSearchBar(tabPage1, dgvyccd);
             RoleFormHelper.AddSearchBar(tabPage2, dgvBooks);
             RoleFormHelper.AddSearchBar(tabPage3, dgvBorrowing);
             RoleFormHelper.AddSearchBar(tabPage4, dgvHistory);
@@ -72,22 +72,22 @@ namespace LibraryManagement.Main_Forms
         // ════════════════════════════════════════════════════════════
         private void BtnDuyet_Click(object? sender, EventArgs e)
         {
-            if (dgvPending.SelectedRows.Count == 0)
+            if (dgvyccd.SelectedRows.Count == 0)
             {
                 MessageBox.Show("Vui lòng chọn yêu cầu cần duyệt từ tab 'Yêu cầu chờ duyệt'.", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            var row = dgvPending.SelectedRows[0];
+            var row = dgvyccd.SelectedRows[0];
             int requestId = 0;
             string requestType = "";
 
-            if (dgvPending.Columns.Contains("RequestID"))
+            if (dgvyccd.Columns.Contains("RequestID"))
                 requestId = Convert.ToInt32(row.Cells["RequestID"].Value);
-            if (dgvPending.Columns.Contains("Loại yêu cầu"))
+            if (dgvyccd.Columns.Contains("Loại yêu cầu"))
                 requestType = row.Cells["Loại yêu cầu"].Value?.ToString() ?? "";
-            else if (dgvPending.Columns.Contains("RequestType"))
+            else if (dgvyccd.Columns.Contains("RequestType"))
                 requestType = row.Cells["RequestType"].Value?.ToString() ?? "";
 
             if (requestId == 0)
@@ -140,17 +140,17 @@ namespace LibraryManagement.Main_Forms
         // ════════════════════════════════════════════════════════════
         private void BtnTuChoi_Click(object? sender, EventArgs e)
         {
-            if (dgvPending.SelectedRows.Count == 0)
+            if (dgvyccd.SelectedRows.Count == 0)
             {
                 MessageBox.Show("Vui lòng chọn yêu cầu cần từ chối từ tab 'Yêu cầu chờ duyệt'.", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            var row = dgvPending.SelectedRows[0];
+            var row = dgvyccd.SelectedRows[0];
             int requestId = 0;
 
-            if (dgvPending.Columns.Contains("RequestID"))
+            if (dgvyccd.Columns.Contains("RequestID"))
                 requestId = Convert.ToInt32(row.Cells["RequestID"].Value);
 
             if (requestId == 0)
@@ -318,7 +318,7 @@ namespace LibraryManagement.Main_Forms
         // ════════════════════════════════════════════════════════════
 
         /// <summary>
-        /// Loads pending requests into dgvPending (tab "Yêu cầu chờ duyệt").
+        /// Loads pending requests into dgvyccd (tab "Yêu cầu chờ duyệt").
         /// </summary>
         private void LoadPendingRequests()
         {
@@ -335,23 +335,23 @@ namespace LibraryManagement.Main_Forms
                 var dt = new DataTable();
                 adapter.Fill(dt);
 
-                dgvPending.DataSource = dt;
+                dgvyccd.DataSource = dt;
 
                 // Hide all columns, then show only essential ones
-                foreach (DataGridViewColumn col in dgvPending.Columns)
+                foreach (DataGridViewColumn col in dgvyccd.Columns)
                     col.Visible = false;
 
-                if (dgvPending.Columns.Contains("RequestID"))
+                if (dgvyccd.Columns.Contains("RequestID"))
                 {
-                    dgvPending.Columns["RequestID"]!.Visible = true;
-                    dgvPending.Columns["RequestID"]!.HeaderText = "Mã yêu cầu";
-                    dgvPending.Columns["RequestID"]!.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+                    dgvyccd.Columns["RequestID"]!.Visible = true;
+                    dgvyccd.Columns["RequestID"]!.HeaderText = "Mã yêu cầu";
+                    dgvyccd.Columns["RequestID"]!.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
                 }
-                if (dgvPending.Columns.Contains("Title"))
+                if (dgvyccd.Columns.Contains("Title"))
                 {
-                    dgvPending.Columns["Title"]!.Visible = true;
-                    dgvPending.Columns["Title"]!.HeaderText = "Tên sách";
-                    dgvPending.Columns["Title"]!.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+                    dgvyccd.Columns["Title"]!.Visible = true;
+                    dgvyccd.Columns["Title"]!.HeaderText = "Tên sách";
+                    dgvyccd.Columns["Title"]!.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
                 }
             }
             catch (SqlException ex)
@@ -553,10 +553,11 @@ namespace LibraryManagement.Main_Forms
 
         private void đôiMâtKhâuToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            using (var changeForm = new ChangePassword())
+            using (var changeForm = new ChangePassword(_username))
             {
                 changeForm.ShowDialog(this);
             }
         }
     }
 }
+
