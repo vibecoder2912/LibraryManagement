@@ -1,5 +1,4 @@
 ﻿using LibraryManagement.Main_Forms;
-using Microsoft.Data.SqlClient;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -39,7 +38,7 @@ namespace LibraryManagement
                 : Properties.Resources.Eye_off;  // mật khẩu hiển thị - hiển thị eye_off
         }
 
-        private void Loginbtn_Click(object sender, EventArgs e)
+        private async void Loginbtn_Click(object sender, EventArgs e)
         {
             string username = usernametb.Text.Trim();
             string password = REMOVED;
@@ -61,46 +60,29 @@ namespace LibraryManagement
                 return;
             }
 
-            // --- Xác thực cơ sở dữ liệu ---
+            // --- Xác thực qua API ---
             try
             {
-                using SqlConnection conn = new SqlConnection(AppConfig.ConnectionString);
-                conn.Open();
+                Loginbtn.Enabled = false;
+                Loginbtn.Text = "Đang xác thực...";
 
-                // Sử dụng stored procedure thay vì inline SQL
-                using SqlCommand cmd = new SqlCommand("sp_Login", conn);
-                cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.Add("@Username", SqlDbType.NVarChar, 50).Value = username;
+                var apiClient = new Services.ApiClient();
+                var result = await apiClient.LoginAsync(username, password);
 
-                using SqlDataReader reader = cmd.ExecuteReader();
-
-                if (!reader.Read())
+                if (!result.Success || result.Data == null)
                 {
-                    // Không tìm thấy tên đăng nhập – sử dụng thông báo chung để tránh liệt kê tên đăng nhập
-                    MessageBox.Show("Tên đăng nhập hoặc mật khẩu không đúng.", "Đăng nhập thất bại",
+                    MessageBox.Show(result.Message, "Đăng nhập thất bại",
                         MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
 
-                string storedPassword = reader.GetString(reader.GetOrdinal("Password"));
-                string status = reader.GetString(reader.GetOrdinal("Status"));
-                string roleName = reader.GetString(reader.GetOrdinal("RoleName"));
-
-                // Kiểm tra xem tài khoản có bị khóa không
-                if (status == "Locked")
-                {
-                    MessageBox.Show("Tài khoản của bạn đã bị khóa. Vui lòng liên hệ quản trị viên.",
-                        "Tài khoản bị khóa", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-
-                // Xác minh mật khẩu bằng BCrypt
-                if (!BCrypt.Net.BCrypt.Verify(password, storedPassword))
-                {
-                    MessageBox.Show("Tên đăng nhập hoặc mật khẩu không đúng.", "Đăng nhập thất bại",
-                        MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
-                }
+                var loginResponse = result.Data;
+                
+                // Lưu token và thông tin người dùng vào AppConfig
+                AppConfig.JwtToken = loginResponse.Token;
+                AppConfig.CurrentUserId = loginResponse.User.UserID;
+                AppConfig.CurrentUsername = loginResponse.User.Username;
+                AppConfig.CurrentRoleName = loginResponse.User.RoleName;
 
                 // --- Đăng nhập thành công ---
                 MessageBox.Show("Đăng nhập thành công!", "Thành công",
@@ -108,26 +90,30 @@ namespace LibraryManagement
 
                 // Ẩn form đăng nhập và hiển thị form phù hợp dựa trên vai trò
                 this.Hide();
-                Form mainForm = roleName switch
+                Form mainForm = loginResponse.User.RoleName switch
                 {
                     "Student" => new Student(username),
                     "Lecturer" => new Lecturer(username),
                     "Librarian" => new Librarian(username),
                     "Admin" => new Admin(username),
-                    _ => throw new InvalidOperationException($"Không rõ người dùng: {roleName}")
+                    _ => throw new InvalidOperationException($"Không rõ người dùng: {loginResponse.User.RoleName}")
                 };
-                mainForm.FormClosed += (s, args) => this.Close(); // Đóng form đăng nhập khi form chính đóng
+                mainForm.FormClosed += (s, args) =>
+                {
+                    AppConfig.ClearAuthentication();
+                    this.Close();
+                };
                 mainForm.Show();
-            }
-            catch (SqlException ex)
-            {
-                MessageBox.Show($"Lỗi kết nối cơ sở dữ liệu:\n{ex.Message}", "Lỗi CSDL",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Đã xảy ra lỗi:\n{ex.Message}", "Lỗi",
+                MessageBox.Show($"Lỗi đăng nhập:\n{ex.Message}", "Lỗi",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                Loginbtn.Enabled = true;
+                Loginbtn.Text = "Đăng nhập";
             }
         }
 

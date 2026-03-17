@@ -5,7 +5,6 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
-using Microsoft.Data.SqlClient;
 
 namespace LibraryManagement
 {
@@ -75,7 +74,7 @@ namespace LibraryManagement
             this.Close();
         }
 
-        public void RegisterButton_Click(object sender, EventArgs e)
+        public async void RegisterButton_Click(object sender, EventArgs e)
         {
             // 1. Lấy giá trị
             string username = usernametb.Text.Trim();
@@ -97,6 +96,12 @@ namespace LibraryManagement
                 return;
             }
 
+            if (password.Length < 6)
+            {
+                MessageBox.Show("Mật khẩu phải có ít nhất 6 ký tự.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             if (string.IsNullOrEmpty(role))
             {
                 MessageBox.Show("Vui lòng chọn vai trò.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -112,49 +117,40 @@ namespace LibraryManagement
                 _ => "Student"
             };
 
-            // 4. Gọi stored procedure
+            // 4. Gọi API đăng ký
             try
             {
-                using (SqlConnection conn = new SqlConnection(AppConfig.ConnectionString))
+                var registerBtn = sender as Button;
+                if (registerBtn != null)
                 {
-                    conn.Open();
-
-                    // Hash password with BCrypt before storing
-                    string hashedPassword = BCrypt.Net.BCrypt.HashPassword(password);
-
-                    using SqlCommand cmd = new SqlCommand("sp_Register", conn);
-                    cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.Add("@Username", SqlDbType.NVarChar, 50).Value = username;
-                    cmd.Parameters.Add("@Password", SqlDbType.NVarChar, 255).Value = hashedPassword;
-                    cmd.Parameters.Add("@Email", SqlDbType.NVarChar, 100).Value = email;
-                    cmd.Parameters.Add("@RoleName", SqlDbType.NVarChar, 50).Value = dbRoleName;
-
-                    using SqlDataReader reader = cmd.ExecuteReader();
-                    if (reader.Read())
-                    {
-                        string status = reader["Status"].ToString()!;
-                        string message = reader["Message"].ToString()!;
-
-                        if (status == "Thành công")
-                        {
-                            MessageBox.Show("Đăng ký thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                            OnRegistrationSuccess(username);
-                        }
-                        else
-                        {
-                            MessageBox.Show(message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        }
-                    }
+                    registerBtn.Enabled = false;
+                    registerBtn.Text = "Đang đăng ký...";
                 }
-            }
-            catch (SqlException ex)
-            {
-                // SP đưa ra lỗi cho tên đăng nhập trùng lặp, v.v.
-                MessageBox.Show($"Lỗi đăng ký: {ex.Message}", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+                var apiClient = new Services.ApiClient();
+                var result = await apiClient.RegisterAsync(username, password, username, email, null, dbRoleName);
+
+                if (!result.Success)
+                {
+                    MessageBox.Show(result.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                MessageBox.Show("Đăng ký thành công! Vui lòng đăng nhập.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                OnRegistrationSuccess(username);
             }
             catch (Exception ex)
             {
                 MessageBox.Show($"Lỗi đăng ký: {ex.Message}", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                var registerBtn = sender as Button;
+                if (registerBtn != null)
+                {
+                    registerBtn.Enabled = true;
+                    registerBtn.Text = "Đăng ký";
+                }
             }
         }
     }
