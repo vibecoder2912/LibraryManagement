@@ -558,6 +558,11 @@ namespace LibraryManagement.Main_Forms
                 changeForm.ShowDialog(this);
             }
         }
+
+        private void label2_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
 
