@@ -41,7 +41,7 @@ public class BooksController : ControllerBase
             return StatusCode(StatusCodes.Status500InternalServerError, new ApiResponse<List<BookDto>>
             {
                 Success = false,
-                Message = "Lỗi lấy danh sách sách"
+                Message = $"Lỗi lấy danh sách sách: {ex.Message} {ex.InnerException?.Message ?? string.Empty}"
             });
         }
     }

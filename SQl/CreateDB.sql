@@ -1,19 +1,19 @@
--- LibraryManagement Database Creation Script
+-- LibraryMngt Database Creation Script
 -- This script creates the complete database schema for the Library Management System
 
 -- Drop database if exists (for rebuild)
-IF EXISTS (SELECT * FROM sys.databases WHERE name = N'LibraryManagement')
+IF EXISTS (SELECT * FROM sys.databases WHERE name = N'LibraryMngt')
 BEGIN
-    ALTER DATABASE [LibraryManagement] SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
-    DROP DATABASE [LibraryManagement];
+    ALTER DATABASE [LibraryMngt] SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
+    DROP DATABASE [LibraryMngt];
 END
 GO
 
 -- Create database
-CREATE DATABASE [LibraryManagement]
+CREATE DATABASE [LibraryMngt]
 GO
 
-USE [LibraryManagement]
+USE [LibraryMngt]
 GO
 
 -- ===================================

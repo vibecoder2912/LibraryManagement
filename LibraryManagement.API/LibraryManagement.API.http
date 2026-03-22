@@ -1,6 +1,28 @@
-@LibraryManagement.API_HostAddress = http://localhost:5202
+@LibraryManagement.API_HostAddress = https://library-mgmt-egc9fjebaydtfkby.southeastasia-01.azurewebsites.net
+@LocalHost = https://localhost:5001
 
-GET {{LibraryManagement.API_HostAddress}}/weatherforecast/
-Accept: application/json
+### Login Endpoint
+POST {{LibraryManagement.API_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "student@example.com",
+  "password": "REMOVED"
+}
+
+###
+
+### Register Endpoint
+POST {{LibraryManagement.API_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "newuser@example.com",
+  "password": "REMOVED",
+  "fullName": "New User",
+  "phone": "0REMOVED789",
+  "address": "123 Main St",
+  "role": "Student"
+}
 
 ###

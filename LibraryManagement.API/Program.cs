@@ -12,6 +12,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<LibraryManagementDbContext>(options =>
 {
     var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+    
     options.UseSqlServer(connectionString, sqlOptions =>
     {
         sqlOptions.MigrationsAssembly("LibraryManagement.API");
@@ -23,6 +24,7 @@ builder.Services.AddScoped<AuthRepository>();
 builder.Services.AddScoped<BookRepository>();
 builder.Services.AddScoped<RequestRepository>();
 builder.Services.AddScoped<ApprovalRepository>();
+builder.Services.AddScoped<AdminRepository>();
 
 // Add JWT Authentication
 var jwtOptions = builder.Configuration.GetSection("Jwt");
@@ -54,8 +56,13 @@ builder.Services.AddAuthorization();
 // Add custom services
 builder.Services.AddScoped<JwtTokenProvider>();
 
-// Add controllers
-builder.Services.AddControllers();
+// Add controllers with JSON serialization
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase;
+        options.JsonSerializerOptions.WriteIndented = false;
+    });
 
 // Add Swagger/OpenAPI
 builder.Services.AddOpenApi();
@@ -88,4 +95,5 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+app.MapGet("/", () => "Library API is Online");
 app.Run();
