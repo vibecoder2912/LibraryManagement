@@ -33,22 +33,6 @@ namespace LibraryManagement
             tabControl1 = new TabControl();
             tabPage1 = new TabPage();
             splitContainer1 = new SplitContainer();
-            tableLayoutPanel2 = new TableLayoutPanel();
-            panel4 = new Panel();
-            button4 = new Button();
-            textBox17 = new TextBox();
-            label8 = new Label();
-            panel3 = new Panel();
-            cbloaisach1 = new ComboBox();
-            label10 = new Label();
-            panel1 = new Panel();
-            cbtacgia1 = new ComboBox();
-            label9 = new Label();
-            dgvAvailable = new DataGridView();
-            Column1 = new DataGridViewTextBoxColumn();
-            Column2 = new DataGridViewTextBoxColumn();
-            Column3 = new DataGridViewTextBoxColumn();
-            Column4 = new DataGridViewTextBoxColumn();
             tableLayoutPanel1 = new TableLayoutPanel();
             tableLayoutPanel5 = new TableLayoutPanel();
             btnBorrow = new Button();
@@ -70,10 +54,6 @@ namespace LibraryManagement
             splitContainer2 = new SplitContainer();
             tableLayoutPanel3 = new TableLayoutPanel();
             dgvborrowed = new DataGridView();
-            dataGridViewTextBoxColumn1 = new DataGridViewTextBoxColumn();
-            dataGridViewTextBoxColumn2 = new DataGridViewTextBoxColumn();
-            dataGridViewTextBoxColumn3 = new DataGridViewTextBoxColumn();
-            dataGridViewTextBoxColumn4 = new DataGridViewTextBoxColumn();
             panel5 = new Panel();
             cb = new ComboBox();
             label11 = new Label();
@@ -107,10 +87,6 @@ namespace LibraryManagement
             splitContainer3 = new SplitContainer();
             tableLayoutPanel7 = new TableLayoutPanel();
             dgvhistory = new DataGridView();
-            dataGridViewTextBoxColumn5 = new DataGridViewTextBoxColumn();
-            dataGridViewTextBoxColumn6 = new DataGridViewTextBoxColumn();
-            dataGridViewTextBoxColumn7 = new DataGridViewTextBoxColumn();
-            dataGridViewTextBoxColumn8 = new DataGridViewTextBoxColumn();
             panel8 = new Panel();
             comboBox1 = new ComboBox();
             label21 = new Label();
@@ -140,6 +116,33 @@ namespace LibraryManagement
             toolStripMenuItem1 = new ToolStripMenuItem();
             đôiMâtKhâuToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1 = new MenuStrip();
+            tableLayoutPanel2 = new TableLayoutPanel();
+            panel1 = new Panel();
+            btnsearch = new Button();
+            txtsearch = new TextBox();
+            label8 = new Label();
+            panel3 = new Panel();
+            cbcategory = new ComboBox();
+            label10 = new Label();
+            panel4 = new Panel();
+            cbauthor = new ComboBox();
+            label9 = new Label();
+            dgvAvailable = new DataGridView();
+            dataGridViewTextBoxColumn5 = new DataGridViewTextBoxColumn();
+            Column5 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn6 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn7 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn8 = new DataGridViewTextBoxColumn();
+            Column1 = new DataGridViewTextBoxColumn();
+            Column6 = new DataGridViewTextBoxColumn();
+            Column2 = new DataGridViewTextBoxColumn();
+            Column3 = new DataGridViewTextBoxColumn();
+            Column4 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn1 = new DataGridViewTextBoxColumn();
+            Column7 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn2 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn3 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn4 = new DataGridViewTextBoxColumn();
             panel2.SuspendLayout();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
@@ -147,11 +150,6 @@ namespace LibraryManagement
             splitContainer1.Panel1.SuspendLayout();
             splitContainer1.Panel2.SuspendLayout();
             splitContainer1.SuspendLayout();
-            tableLayoutPanel2.SuspendLayout();
-            panel4.SuspendLayout();
-            panel3.SuspendLayout();
-            panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvAvailable).BeginInit();
             tableLayoutPanel1.SuspendLayout();
             tableLayoutPanel5.SuspendLayout();
             tabPage2.SuspendLayout();
@@ -179,6 +177,11 @@ namespace LibraryManagement
             panel10.SuspendLayout();
             tableLayoutPanel8.SuspendLayout();
             menuStrip1.SuspendLayout();
+            tableLayoutPanel2.SuspendLayout();
+            panel1.SuspendLayout();
+            panel3.SuspendLayout();
+            panel4.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvAvailable).BeginInit();
             SuspendLayout();
             // 
             // panel2
@@ -229,162 +232,6 @@ namespace LibraryManagement
             splitContainer1.Size = new Size(932, 392);
             splitContainer1.SplitterDistance = 338;
             splitContainer1.TabIndex = 2;
-            // 
-            // tableLayoutPanel2
-            // 
-            tableLayoutPanel2.ColumnCount = 1;
-            tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            tableLayoutPanel2.Controls.Add(panel4, 0, 0);
-            tableLayoutPanel2.Controls.Add(panel3, 0, 2);
-            tableLayoutPanel2.Controls.Add(panel1, 0, 1);
-            tableLayoutPanel2.Controls.Add(dgvAvailable, 0, 3);
-            tableLayoutPanel2.Dock = DockStyle.Fill;
-            tableLayoutPanel2.Location = new Point(0, 0);
-            tableLayoutPanel2.Name = "tableLayoutPanel2";
-            tableLayoutPanel2.RowCount = 4;
-            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 7.142857F));
-            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 6.632653F));
-            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 7.908163F));
-            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 78.31633F));
-            tableLayoutPanel2.Size = new Size(338, 392);
-            tableLayoutPanel2.TabIndex = 3;
-            // 
-            // panel4
-            // 
-            panel4.Controls.Add(button4);
-            panel4.Controls.Add(textBox17);
-            panel4.Controls.Add(label8);
-            panel4.Dock = DockStyle.Fill;
-            panel4.Location = new Point(3, 3);
-            panel4.Name = "panel4";
-            panel4.Size = new Size(332, 22);
-            panel4.TabIndex = 6;
-            // 
-            // button4
-            // 
-            button4.Dock = DockStyle.Right;
-            button4.Location = new Point(257, 0);
-            button4.Name = "button4";
-            button4.Size = new Size(75, 22);
-            button4.TabIndex = 2;
-            button4.Text = "Tìm";
-            button4.UseVisualStyleBackColor = true;
-            // 
-            // textBox17
-            // 
-            textBox17.Dock = DockStyle.Left;
-            textBox17.Location = new Point(0, 0);
-            textBox17.Name = "textBox17";
-            textBox17.Size = new Size(260, 23);
-            textBox17.TabIndex = 1;
-            // 
-            // label8
-            // 
-            label8.AutoSize = true;
-            label8.Dock = DockStyle.Left;
-            label8.Location = new Point(0, 0);
-            label8.Name = "label8";
-            label8.Size = new Size(0, 15);
-            label8.TabIndex = 0;
-            // 
-            // panel3
-            // 
-            panel3.Controls.Add(cbloaisach1);
-            panel3.Controls.Add(label10);
-            panel3.Dock = DockStyle.Fill;
-            panel3.Location = new Point(3, 57);
-            panel3.Name = "panel3";
-            panel3.Size = new Size(332, 25);
-            panel3.TabIndex = 5;
-            // 
-            // cbloaisach1
-            // 
-            cbloaisach1.Dock = DockStyle.Right;
-            cbloaisach1.FormattingEnabled = true;
-            cbloaisach1.Location = new Point(55, 0);
-            cbloaisach1.Name = "cbloaisach1";
-            cbloaisach1.Size = new Size(277, 23);
-            cbloaisach1.TabIndex = 1;
-            // 
-            // label10
-            // 
-            label10.AutoSize = true;
-            label10.Dock = DockStyle.Left;
-            label10.Location = new Point(0, 0);
-            label10.Name = "label10";
-            label10.Size = new Size(56, 15);
-            label10.TabIndex = 0;
-            label10.Text = "Loại sách";
-            // 
-            // panel1
-            // 
-            panel1.Controls.Add(cbtacgia1);
-            panel1.Controls.Add(label9);
-            panel1.Dock = DockStyle.Fill;
-            panel1.Location = new Point(3, 31);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(332, 20);
-            panel1.TabIndex = 4;
-            // 
-            // cbtacgia1
-            // 
-            cbtacgia1.Dock = DockStyle.Right;
-            cbtacgia1.FormattingEnabled = true;
-            cbtacgia1.Location = new Point(55, 0);
-            cbtacgia1.Name = "cbtacgia1";
-            cbtacgia1.Size = new Size(277, 23);
-            cbtacgia1.TabIndex = 1;
-            // 
-            // label9
-            // 
-            label9.AutoSize = true;
-            label9.Dock = DockStyle.Left;
-            label9.Location = new Point(0, 0);
-            label9.Name = "label9";
-            label9.Size = new Size(43, 15);
-            label9.TabIndex = 0;
-            label9.Text = "Tác giả";
-            // 
-            // dgvAvailable
-            // 
-            dgvAvailable.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvAvailable.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvAvailable.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2, Column3, Column4 });
-            dgvAvailable.Dock = DockStyle.Fill;
-            dgvAvailable.Location = new Point(3, 88);
-            dgvAvailable.Name = "dgvAvailable";
-            dgvAvailable.ReadOnly = true;
-            dgvAvailable.RowHeadersWidth = 51;
-            dgvAvailable.Size = new Size(332, 301);
-            dgvAvailable.TabIndex = 3;
-            // 
-            // Column1
-            // 
-            Column1.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            Column1.HeaderText = "Mã sách";
-            Column1.Name = "Column1";
-            Column1.ReadOnly = true;
-            // 
-            // Column2
-            // 
-            Column2.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            Column2.HeaderText = "Tên sách";
-            Column2.Name = "Column2";
-            Column2.ReadOnly = true;
-            // 
-            // Column3
-            // 
-            Column3.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            Column3.HeaderText = "Tác giả";
-            Column3.Name = "Column3";
-            Column3.ReadOnly = true;
-            // 
-            // Column4
-            // 
-            Column4.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            Column4.HeaderText = "Số lượng";
-            Column4.Name = "Column4";
-            Column4.ReadOnly = true;
             // 
             // tableLayoutPanel1
             // 
@@ -632,7 +479,7 @@ namespace LibraryManagement
             // 
             dgvborrowed.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvborrowed.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvborrowed.Columns.AddRange(new DataGridViewColumn[] { dataGridViewTextBoxColumn1, dataGridViewTextBoxColumn2, dataGridViewTextBoxColumn3, dataGridViewTextBoxColumn4 });
+            dgvborrowed.Columns.AddRange(new DataGridViewColumn[] { dataGridViewTextBoxColumn1, Column7, dataGridViewTextBoxColumn2, dataGridViewTextBoxColumn3, dataGridViewTextBoxColumn4 });
             dgvborrowed.Dock = DockStyle.Fill;
             dgvborrowed.Location = new Point(3, 98);
             dgvborrowed.Name = "dgvborrowed";
@@ -640,34 +487,6 @@ namespace LibraryManagement
             dgvborrowed.RowHeadersWidth = 51;
             dgvborrowed.Size = new Size(329, 291);
             dgvborrowed.TabIndex = 6;
-            // 
-            // dataGridViewTextBoxColumn1
-            // 
-            dataGridViewTextBoxColumn1.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            dataGridViewTextBoxColumn1.HeaderText = "Mã sách";
-            dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
-            dataGridViewTextBoxColumn1.ReadOnly = true;
-            // 
-            // dataGridViewTextBoxColumn2
-            // 
-            dataGridViewTextBoxColumn2.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            dataGridViewTextBoxColumn2.HeaderText = "Tên sách";
-            dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
-            dataGridViewTextBoxColumn2.ReadOnly = true;
-            // 
-            // dataGridViewTextBoxColumn3
-            // 
-            dataGridViewTextBoxColumn3.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            dataGridViewTextBoxColumn3.HeaderText = "Tác giả";
-            dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
-            dataGridViewTextBoxColumn3.ReadOnly = true;
-            // 
-            // dataGridViewTextBoxColumn4
-            // 
-            dataGridViewTextBoxColumn4.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            dataGridViewTextBoxColumn4.HeaderText = "Số lượng";
-            dataGridViewTextBoxColumn4.Name = "dataGridViewTextBoxColumn4";
-            dataGridViewTextBoxColumn4.ReadOnly = true;
             // 
             // panel5
             // 
@@ -1030,7 +849,7 @@ namespace LibraryManagement
             // 
             dgvhistory.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvhistory.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvhistory.Columns.AddRange(new DataGridViewColumn[] { dataGridViewTextBoxColumn5, dataGridViewTextBoxColumn6, dataGridViewTextBoxColumn7, dataGridViewTextBoxColumn8 });
+            dgvhistory.Columns.AddRange(new DataGridViewColumn[] { dataGridViewTextBoxColumn5, Column5, dataGridViewTextBoxColumn6, dataGridViewTextBoxColumn7, dataGridViewTextBoxColumn8 });
             dgvhistory.Dock = DockStyle.Fill;
             dgvhistory.Location = new Point(3, 94);
             dgvhistory.Name = "dgvhistory";
@@ -1038,34 +857,6 @@ namespace LibraryManagement
             dgvhistory.RowHeadersWidth = 51;
             dgvhistory.Size = new Size(332, 295);
             dgvhistory.TabIndex = 6;
-            // 
-            // dataGridViewTextBoxColumn5
-            // 
-            dataGridViewTextBoxColumn5.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            dataGridViewTextBoxColumn5.HeaderText = "Mã sách";
-            dataGridViewTextBoxColumn5.Name = "dataGridViewTextBoxColumn5";
-            dataGridViewTextBoxColumn5.ReadOnly = true;
-            // 
-            // dataGridViewTextBoxColumn6
-            // 
-            dataGridViewTextBoxColumn6.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            dataGridViewTextBoxColumn6.HeaderText = "Tên sách";
-            dataGridViewTextBoxColumn6.Name = "dataGridViewTextBoxColumn6";
-            dataGridViewTextBoxColumn6.ReadOnly = true;
-            // 
-            // dataGridViewTextBoxColumn7
-            // 
-            dataGridViewTextBoxColumn7.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            dataGridViewTextBoxColumn7.HeaderText = "Tác giả";
-            dataGridViewTextBoxColumn7.Name = "dataGridViewTextBoxColumn7";
-            dataGridViewTextBoxColumn7.ReadOnly = true;
-            // 
-            // dataGridViewTextBoxColumn8
-            // 
-            dataGridViewTextBoxColumn8.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            dataGridViewTextBoxColumn8.HeaderText = "Số lượng";
-            dataGridViewTextBoxColumn8.Name = "dataGridViewTextBoxColumn8";
-            dataGridViewTextBoxColumn8.ReadOnly = true;
             // 
             // panel8
             // 
@@ -1360,6 +1151,239 @@ namespace LibraryManagement
             menuStrip1.TabIndex = 3;
             menuStrip1.Text = "menuStrip1";
             // 
+            // tableLayoutPanel2
+            // 
+            tableLayoutPanel2.ColumnCount = 1;
+            tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tableLayoutPanel2.Controls.Add(panel1, 0, 0);
+            tableLayoutPanel2.Controls.Add(panel3, 0, 2);
+            tableLayoutPanel2.Controls.Add(panel4, 0, 1);
+            tableLayoutPanel2.Controls.Add(dgvAvailable, 0, 3);
+            tableLayoutPanel2.Dock = DockStyle.Fill;
+            tableLayoutPanel2.Location = new Point(0, 0);
+            tableLayoutPanel2.Name = "tableLayoutPanel2";
+            tableLayoutPanel2.RowCount = 4;
+            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 7.142857F));
+            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 6.632653F));
+            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 7.908163F));
+            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 78.31633F));
+            tableLayoutPanel2.Size = new Size(338, 392);
+            tableLayoutPanel2.TabIndex = 5;
+            // 
+            // panel1
+            // 
+            panel1.Controls.Add(btnsearch);
+            panel1.Controls.Add(txtsearch);
+            panel1.Controls.Add(label8);
+            panel1.Dock = DockStyle.Fill;
+            panel1.Location = new Point(3, 3);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(332, 22);
+            panel1.TabIndex = 6;
+            // 
+            // btnsearch
+            // 
+            btnsearch.Dock = DockStyle.Right;
+            btnsearch.Location = new Point(257, 0);
+            btnsearch.Name = "btnsearch";
+            btnsearch.Size = new Size(75, 22);
+            btnsearch.TabIndex = 2;
+            btnsearch.Text = "Tìm";
+            btnsearch.UseVisualStyleBackColor = true;
+            // 
+            // txtsearch
+            // 
+            txtsearch.Dock = DockStyle.Left;
+            txtsearch.Location = new Point(0, 0);
+            txtsearch.Name = "txtsearch";
+            txtsearch.Size = new Size(260, 23);
+            txtsearch.TabIndex = 1;
+            // 
+            // label8
+            // 
+            label8.AutoSize = true;
+            label8.Dock = DockStyle.Left;
+            label8.Location = new Point(0, 0);
+            label8.Name = "label8";
+            label8.Size = new Size(0, 15);
+            label8.TabIndex = 0;
+            // 
+            // panel3
+            // 
+            panel3.Controls.Add(cbcategory);
+            panel3.Controls.Add(label10);
+            panel3.Dock = DockStyle.Fill;
+            panel3.Location = new Point(3, 57);
+            panel3.Name = "panel3";
+            panel3.Size = new Size(332, 25);
+            panel3.TabIndex = 5;
+            // 
+            // cbcategory
+            // 
+            cbcategory.Dock = DockStyle.Right;
+            cbcategory.FormattingEnabled = true;
+            cbcategory.Location = new Point(55, 0);
+            cbcategory.Name = "cbcategory";
+            cbcategory.Size = new Size(277, 23);
+            cbcategory.TabIndex = 1;
+            // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.Dock = DockStyle.Left;
+            label10.Location = new Point(0, 0);
+            label10.Name = "label10";
+            label10.Size = new Size(56, 15);
+            label10.TabIndex = 0;
+            label10.Text = "Loại sách";
+            // 
+            // panel4
+            // 
+            panel4.Controls.Add(cbauthor);
+            panel4.Controls.Add(label9);
+            panel4.Dock = DockStyle.Fill;
+            panel4.Location = new Point(3, 31);
+            panel4.Name = "panel4";
+            panel4.Size = new Size(332, 20);
+            panel4.TabIndex = 4;
+            // 
+            // cbauthor
+            // 
+            cbauthor.Dock = DockStyle.Right;
+            cbauthor.FormattingEnabled = true;
+            cbauthor.Location = new Point(55, 0);
+            cbauthor.Name = "cbauthor";
+            cbauthor.Size = new Size(277, 23);
+            cbauthor.TabIndex = 1;
+            // 
+            // label9
+            // 
+            label9.AutoSize = true;
+            label9.Dock = DockStyle.Left;
+            label9.Location = new Point(0, 0);
+            label9.Name = "label9";
+            label9.Size = new Size(43, 15);
+            label9.TabIndex = 0;
+            label9.Text = "Tác giả";
+            // 
+            // dgvAvailable
+            // 
+            dgvAvailable.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvAvailable.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvAvailable.Columns.AddRange(new DataGridViewColumn[] { Column1, Column6, Column2, Column3, Column4 });
+            dgvAvailable.Dock = DockStyle.Fill;
+            dgvAvailable.Location = new Point(3, 88);
+            dgvAvailable.Name = "dgvAvailable";
+            dgvAvailable.ReadOnly = true;
+            dgvAvailable.RowHeadersWidth = 51;
+            dgvAvailable.Size = new Size(332, 301);
+            dgvAvailable.TabIndex = 3;
+            // 
+            // dataGridViewTextBoxColumn5
+            // 
+            dataGridViewTextBoxColumn5.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            dataGridViewTextBoxColumn5.HeaderText = "Mã sách";
+            dataGridViewTextBoxColumn5.Name = "dataGridViewTextBoxColumn5";
+            dataGridViewTextBoxColumn5.ReadOnly = true;
+            // 
+            // Column5
+            // 
+            Column5.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            Column5.HeaderText = "Loại sách";
+            Column5.Name = "Column5";
+            Column5.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn6
+            // 
+            dataGridViewTextBoxColumn6.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            dataGridViewTextBoxColumn6.HeaderText = "Tên sách";
+            dataGridViewTextBoxColumn6.Name = "dataGridViewTextBoxColumn6";
+            dataGridViewTextBoxColumn6.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn7
+            // 
+            dataGridViewTextBoxColumn7.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            dataGridViewTextBoxColumn7.HeaderText = "Tác giả";
+            dataGridViewTextBoxColumn7.Name = "dataGridViewTextBoxColumn7";
+            dataGridViewTextBoxColumn7.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn8
+            // 
+            dataGridViewTextBoxColumn8.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            dataGridViewTextBoxColumn8.HeaderText = "Số lượng";
+            dataGridViewTextBoxColumn8.Name = "dataGridViewTextBoxColumn8";
+            dataGridViewTextBoxColumn8.ReadOnly = true;
+            // 
+            // Column1
+            // 
+            Column1.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            Column1.HeaderText = "Mã sách";
+            Column1.Name = "Column1";
+            Column1.ReadOnly = true;
+            // 
+            // Column6
+            // 
+            Column6.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            Column6.HeaderText = "Loại sách";
+            Column6.Name = "Column6";
+            Column6.ReadOnly = true;
+            // 
+            // Column2
+            // 
+            Column2.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            Column2.HeaderText = "Tên sách";
+            Column2.Name = "Column2";
+            Column2.ReadOnly = true;
+            // 
+            // Column3
+            // 
+            Column3.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            Column3.HeaderText = "Tác giả";
+            Column3.Name = "Column3";
+            Column3.ReadOnly = true;
+            // 
+            // Column4
+            // 
+            Column4.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            Column4.HeaderText = "Số lượng";
+            Column4.Name = "Column4";
+            Column4.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn1
+            // 
+            dataGridViewTextBoxColumn1.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            dataGridViewTextBoxColumn1.HeaderText = "Mã sách";
+            dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
+            dataGridViewTextBoxColumn1.ReadOnly = true;
+            // 
+            // Column7
+            // 
+            Column7.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            Column7.HeaderText = "Loại sách";
+            Column7.Name = "Column7";
+            Column7.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn2
+            // 
+            dataGridViewTextBoxColumn2.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            dataGridViewTextBoxColumn2.HeaderText = "Tên sách";
+            dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
+            dataGridViewTextBoxColumn2.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn3
+            // 
+            dataGridViewTextBoxColumn3.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            dataGridViewTextBoxColumn3.HeaderText = "Tác giả";
+            dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
+            dataGridViewTextBoxColumn3.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn4
+            // 
+            dataGridViewTextBoxColumn4.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            dataGridViewTextBoxColumn4.HeaderText = "Số lượng";
+            dataGridViewTextBoxColumn4.Name = "dataGridViewTextBoxColumn4";
+            dataGridViewTextBoxColumn4.ReadOnly = true;
+            // 
             // Student
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -1382,14 +1406,6 @@ namespace LibraryManagement
             splitContainer1.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)splitContainer1).EndInit();
             splitContainer1.ResumeLayout(false);
-            tableLayoutPanel2.ResumeLayout(false);
-            panel4.ResumeLayout(false);
-            panel4.PerformLayout();
-            panel3.ResumeLayout(false);
-            panel3.PerformLayout();
-            panel1.ResumeLayout(false);
-            panel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvAvailable).EndInit();
             tableLayoutPanel1.ResumeLayout(false);
             tableLayoutPanel1.PerformLayout();
             tableLayoutPanel5.ResumeLayout(false);
@@ -1427,6 +1443,14 @@ namespace LibraryManagement
             tableLayoutPanel8.PerformLayout();
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
+            tableLayoutPanel2.ResumeLayout(false);
+            panel1.ResumeLayout(false);
+            panel1.PerformLayout();
+            panel3.ResumeLayout(false);
+            panel3.PerformLayout();
+            panel4.ResumeLayout(false);
+            panel4.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvAvailable).EndInit();
             ResumeLayout(false);
             PerformLayout();
 
@@ -1441,14 +1465,6 @@ namespace LibraryManagement
         private TabControl tabControl1;
         private TabPage tabPage1;
         private SplitContainer splitContainer1;
-        private TableLayoutPanel tableLayoutPanel2;
-        private Panel panel3;
-        private ComboBox cbloaisach1;
-        private Label label10;
-        private Panel panel1;
-        private ComboBox cbtacgia1;
-        private Label label9;
-        private DataGridView dgvAvailable;
         private TableLayoutPanel tableLayoutPanel1;
         private TableLayoutPanel tableLayoutPanel5;
         private Button btnBorrow;
@@ -1522,25 +1538,36 @@ namespace LibraryManagement
         private TextBox textBox14;
         private Button button1;
         private TextBox textBox15;
-        private Panel panel4;
-        private Button button4;
-        private TextBox textBox17;
-        private Label label8;
         private Panel panel11;
         private Button button2;
         private TextBox textBox16;
         private Label label13;
+        private DataGridView dgvborrowed;
+        private DataGridView dgvhistory;
+        private TableLayoutPanel tableLayoutPanel2;
+        private Panel panel1;
+        private Button btnsearch;
+        private TextBox txtsearch;
+        private Label label8;
+        private Panel panel3;
+        private ComboBox cbcategory;
+        private Label label10;
+        private Panel panel4;
+        private ComboBox cbauthor;
+        private Label label9;
+        private DataGridView dgvAvailable;
         private DataGridViewTextBoxColumn Column1;
+        private DataGridViewTextBoxColumn Column6;
         private DataGridViewTextBoxColumn Column2;
         private DataGridViewTextBoxColumn Column3;
         private DataGridViewTextBoxColumn Column4;
-        private DataGridView dgvborrowed;
         private DataGridViewTextBoxColumn dataGridViewTextBoxColumn1;
+        private DataGridViewTextBoxColumn Column7;
         private DataGridViewTextBoxColumn dataGridViewTextBoxColumn2;
         private DataGridViewTextBoxColumn dataGridViewTextBoxColumn3;
         private DataGridViewTextBoxColumn dataGridViewTextBoxColumn4;
-        private DataGridView dgvhistory;
         private DataGridViewTextBoxColumn dataGridViewTextBoxColumn5;
+        private DataGridViewTextBoxColumn Column5;
         private DataGridViewTextBoxColumn dataGridViewTextBoxColumn6;
         private DataGridViewTextBoxColumn dataGridViewTextBoxColumn7;
         private DataGridViewTextBoxColumn dataGridViewTextBoxColumn8;

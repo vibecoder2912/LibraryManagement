@@ -30,7 +30,6 @@
         {
             tabControl2 = new TabControl();
             tabPage3 = new TabPage();
-            tabPage4 = new TabPage();
             splitContainer1 = new SplitContainer();
             tableLayoutPanel2 = new TableLayoutPanel();
             panel4 = new Panel();
@@ -41,22 +40,23 @@
             cbvaitro = new ComboBox();
             label9 = new Label();
             dgvAvailable = new DataGridView();
+            Column1 = new DataGridViewTextBoxColumn();
+            Column2 = new DataGridViewTextBoxColumn();
+            Column3 = new DataGridViewTextBoxColumn();
+            Column4 = new DataGridViewTextBoxColumn();
             tableLayoutPanel1 = new TableLayoutPanel();
+            cbrole = new ComboBox();
+            label4 = new Label();
             label3 = new Label();
             txtusername = new TextBox();
             label2 = new Label();
             label1 = new Label();
             txtuserId = new TextBox();
-            Column1 = new DataGridViewTextBoxColumn();
-            Column2 = new DataGridViewTextBoxColumn();
-            Column3 = new DataGridViewTextBoxColumn();
-            Column4 = new DataGridViewTextBoxColumn();
-            label4 = new Label();
             tableLayoutPanel3 = new TableLayoutPanel();
-            cbtype = new ComboBox();
-            cbrole = new ComboBox();
-            btnchange = new Button();
             btndelete = new Button();
+            btnchange = new Button();
+            cbtype = new ComboBox();
+            tabPage4 = new TabPage();
             splitContainer2 = new SplitContainer();
             tableLayoutPanel4 = new TableLayoutPanel();
             panel2 = new Panel();
@@ -72,6 +72,8 @@
             dataGridViewTextBoxColumn3 = new DataGridViewTextBoxColumn();
             dataGridViewTextBoxColumn4 = new DataGridViewTextBoxColumn();
             tableLayoutPanel8 = new TableLayoutPanel();
+            textBox4 = new TextBox();
+            textBox3 = new TextBox();
             btnsend = new Button();
             label31 = new Label();
             textBox2 = new TextBox();
@@ -83,11 +85,8 @@
             label35 = new Label();
             txt = new TextBox();
             label36 = new Label();
-            textBox3 = new TextBox();
-            textBox4 = new TextBox();
             tabControl2.SuspendLayout();
             tabPage3.SuspendLayout();
-            tabPage4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
             splitContainer1.Panel1.SuspendLayout();
             splitContainer1.Panel2.SuspendLayout();
@@ -98,6 +97,7 @@
             ((System.ComponentModel.ISupportInitialize)dgvAvailable).BeginInit();
             tableLayoutPanel1.SuspendLayout();
             tableLayoutPanel3.SuspendLayout();
+            tabPage4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)splitContainer2).BeginInit();
             splitContainer2.Panel1.SuspendLayout();
             splitContainer2.Panel2.SuspendLayout();
@@ -130,17 +130,6 @@
             tabPage3.TabIndex = 0;
             tabPage3.Text = "Quản lý người dùng";
             tabPage3.UseVisualStyleBackColor = true;
-            // 
-            // tabPage4
-            // 
-            tabPage4.Controls.Add(splitContainer2);
-            tabPage4.Location = new Point(4, 24);
-            tabPage4.Name = "tabPage4";
-            tabPage4.Padding = new Padding(3);
-            tabPage4.Size = new Size(745, 461);
-            tabPage4.TabIndex = 1;
-            tabPage4.Text = "Thông báo";
-            tabPage4.UseVisualStyleBackColor = true;
             // 
             // splitContainer1
             // 
@@ -258,6 +247,34 @@
             dgvAvailable.Size = new Size(322, 377);
             dgvAvailable.TabIndex = 3;
             // 
+            // Column1
+            // 
+            Column1.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            Column1.HeaderText = "ID";
+            Column1.Name = "Column1";
+            Column1.ReadOnly = true;
+            // 
+            // Column2
+            // 
+            Column2.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            Column2.HeaderText = "Tên người dùng";
+            Column2.Name = "Column2";
+            Column2.ReadOnly = true;
+            // 
+            // Column3
+            // 
+            Column3.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            Column3.HeaderText = "Vai trò";
+            Column3.Name = "Column3";
+            Column3.ReadOnly = true;
+            // 
+            // Column4
+            // 
+            Column4.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            Column4.HeaderText = "Trạng thái";
+            Column4.Name = "Column4";
+            Column4.ReadOnly = true;
+            // 
             // tableLayoutPanel1
             // 
             tableLayoutPanel1.ColumnCount = 2;
@@ -286,6 +303,26 @@
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
             tableLayoutPanel1.Size = new Size(407, 455);
             tableLayoutPanel1.TabIndex = 2;
+            // 
+            // cbrole
+            // 
+            cbrole.Dock = DockStyle.Fill;
+            cbrole.FormattingEnabled = true;
+            cbrole.Items.AddRange(new object[] { "Sinh viên", "Giảng viên", "Thủ thư" });
+            cbrole.Location = new Point(115, 217);
+            cbrole.Name = "cbrole";
+            cbrole.Size = new Size(289, 23);
+            cbrole.TabIndex = 10;
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Dock = DockStyle.Fill;
+            label4.Location = new Point(3, 313);
+            label4.Name = "label4";
+            label4.Size = new Size(106, 90);
+            label4.TabIndex = 6;
+            label4.Text = "Trạng thái";
             // 
             // label3
             // 
@@ -333,44 +370,6 @@
             txtuserId.Size = new Size(289, 23);
             txtuserId.TabIndex = 1;
             // 
-            // Column1
-            // 
-            Column1.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            Column1.HeaderText = "ID";
-            Column1.Name = "Column1";
-            Column1.ReadOnly = true;
-            // 
-            // Column2
-            // 
-            Column2.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            Column2.HeaderText = "Tên người dùng";
-            Column2.Name = "Column2";
-            Column2.ReadOnly = true;
-            // 
-            // Column3
-            // 
-            Column3.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            Column3.HeaderText = "Vai trò";
-            Column3.Name = "Column3";
-            Column3.ReadOnly = true;
-            // 
-            // Column4
-            // 
-            Column4.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            Column4.HeaderText = "Trạng thái";
-            Column4.Name = "Column4";
-            Column4.ReadOnly = true;
-            // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Dock = DockStyle.Fill;
-            label4.Location = new Point(3, 313);
-            label4.Name = "label4";
-            label4.Size = new Size(106, 90);
-            label4.TabIndex = 6;
-            label4.Text = "Trạng thái";
-            // 
             // tableLayoutPanel3
             // 
             tableLayoutPanel3.ColumnCount = 2;
@@ -387,25 +386,15 @@
             tableLayoutPanel3.Size = new Size(200, 46);
             tableLayoutPanel3.TabIndex = 8;
             // 
-            // cbtype
+            // btndelete
             // 
-            cbtype.Dock = DockStyle.Fill;
-            cbtype.FormattingEnabled = true;
-            cbtype.Items.AddRange(new object[] { "Hoạt động", "Dừng hoạt động" });
-            cbtype.Location = new Point(115, 316);
-            cbtype.Name = "cbtype";
-            cbtype.Size = new Size(289, 23);
-            cbtype.TabIndex = 9;
-            // 
-            // cbrole
-            // 
-            cbrole.Dock = DockStyle.Fill;
-            cbrole.FormattingEnabled = true;
-            cbrole.Items.AddRange(new object[] { "Sinh viên", "Giảng viên", "Thủ thư" });
-            cbrole.Location = new Point(115, 217);
-            cbrole.Name = "cbrole";
-            cbrole.Size = new Size(289, 23);
-            cbrole.TabIndex = 10;
+            btndelete.Dock = DockStyle.Fill;
+            btndelete.Location = new Point(102, 3);
+            btndelete.Name = "btndelete";
+            btndelete.Size = new Size(95, 40);
+            btndelete.TabIndex = 2;
+            btndelete.Text = "Xoá";
+            btndelete.UseVisualStyleBackColor = true;
             // 
             // btnchange
             // 
@@ -417,15 +406,26 @@
             btnchange.Text = "Sửa";
             btnchange.UseVisualStyleBackColor = true;
             // 
-            // btndelete
+            // cbtype
             // 
-            btndelete.Dock = DockStyle.Fill;
-            btndelete.Location = new Point(102, 3);
-            btndelete.Name = "btndelete";
-            btndelete.Size = new Size(95, 40);
-            btndelete.TabIndex = 2;
-            btndelete.Text = "Xoá";
-            btndelete.UseVisualStyleBackColor = true;
+            cbtype.Dock = DockStyle.Fill;
+            cbtype.FormattingEnabled = true;
+            cbtype.Items.AddRange(new object[] { "Hoạt động", "Dừng hoạt động" });
+            cbtype.Location = new Point(115, 316);
+            cbtype.Name = "cbtype";
+            cbtype.Size = new Size(289, 23);
+            cbtype.TabIndex = 9;
+            // 
+            // tabPage4
+            // 
+            tabPage4.Controls.Add(splitContainer2);
+            tabPage4.Location = new Point(4, 24);
+            tabPage4.Name = "tabPage4";
+            tabPage4.Padding = new Padding(3);
+            tabPage4.Size = new Size(745, 461);
+            tabPage4.TabIndex = 1;
+            tabPage4.Text = "Thông báo";
+            tabPage4.UseVisualStyleBackColor = true;
             // 
             // splitContainer2
             // 
@@ -602,6 +602,23 @@
             tableLayoutPanel8.Size = new Size(407, 455);
             tableLayoutPanel8.TabIndex = 8;
             // 
+            // textBox4
+            // 
+            textBox4.Dock = DockStyle.Fill;
+            textBox4.Location = new Point(62, 198);
+            textBox4.Name = "textBox4";
+            textBox4.ReadOnly = true;
+            textBox4.Size = new Size(342, 23);
+            textBox4.TabIndex = 24;
+            // 
+            // textBox3
+            // 
+            textBox3.Dock = DockStyle.Fill;
+            textBox3.Location = new Point(62, 328);
+            textBox3.Name = "textBox3";
+            textBox3.Size = new Size(342, 23);
+            textBox3.TabIndex = 23;
+            // 
             // btnsend
             // 
             btnsend.Dock = DockStyle.Right;
@@ -707,23 +724,6 @@
             label36.TabIndex = 2;
             label36.Text = "Mã người dùng";
             // 
-            // textBox3
-            // 
-            textBox3.Dock = DockStyle.Fill;
-            textBox3.Location = new Point(62, 328);
-            textBox3.Name = "textBox3";
-            textBox3.Size = new Size(342, 23);
-            textBox3.TabIndex = 23;
-            // 
-            // textBox4
-            // 
-            textBox4.Dock = DockStyle.Fill;
-            textBox4.Location = new Point(62, 198);
-            textBox4.Name = "textBox4";
-            textBox4.ReadOnly = true;
-            textBox4.Size = new Size(342, 23);
-            textBox4.TabIndex = 24;
-            // 
             // Admin
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -734,7 +734,6 @@
             Text = "Admin";
             tabControl2.ResumeLayout(false);
             tabPage3.ResumeLayout(false);
-            tabPage4.ResumeLayout(false);
             splitContainer1.Panel1.ResumeLayout(false);
             splitContainer1.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)splitContainer1).EndInit();
@@ -748,6 +747,7 @@
             tableLayoutPanel1.ResumeLayout(false);
             tableLayoutPanel1.PerformLayout();
             tableLayoutPanel3.ResumeLayout(false);
+            tabPage4.ResumeLayout(false);
             splitContainer2.Panel1.ResumeLayout(false);
             splitContainer2.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)splitContainer2).EndInit();

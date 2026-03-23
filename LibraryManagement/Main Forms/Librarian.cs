@@ -33,13 +33,13 @@ namespace LibraryManagement.Main_Forms
             dgvHistory.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
 
             dgvyccd.SelectionChanged += (s, e) =>
-                RoleFormHelper.PopulateDetailFromGrid(dgvyccd, txtBookId, txtTitle, txtAuthor, txtCategory, txtBorrowDate, txtReturnDate, txtStatus);
+                RoleFormHelper.PopulateDetailFromGrid(dgvyccd, txtrole, txtbookid, txtbookname, txtAuthor, txtCategory, txtRequestDate, txtSoluong);
             dgvBooks.SelectionChanged += (s, e) =>
-                RoleFormHelper.PopulateDetailFromGrid(dgvBooks, txtBookId, txtTitle, txtAuthor, txtCategory, txtBorrowDate, txtReturnDate, txtStatus);
+                RoleFormHelper.PopulateDetailFromGrid(dgvBooks, txtrole, txtbookid, txtbookname, txtAuthor, txtCategory, txtRequestDate, txtSoluong);
             dgvBorrowing.SelectionChanged += (s, e) =>
-                RoleFormHelper.PopulateDetailFromGrid(dgvBorrowing, txtBookId, txtTitle, txtAuthor, txtCategory, txtBorrowDate, txtReturnDate, txtStatus);
+                RoleFormHelper.PopulateDetailFromGrid(dgvBorrowing, txtrole, txtbookid, txtbookname, txtAuthor, txtCategory, txtRequestDate, txtSoluong);
             dgvHistory.SelectionChanged += (s, e) =>
-                RoleFormHelper.PopulateDetailFromGrid(dgvHistory, txtBookId, txtTitle, txtAuthor, txtCategory, txtBorrowDate, txtReturnDate, txtStatus);
+                RoleFormHelper.PopulateDetailFromGrid(dgvHistory, txtrole, txtbookid, txtbookname, txtAuthor, txtCategory, txtRequestDate, txtSoluong);
 
             RoleFormHelper.AddSearchBar(tabPage1, dgvyccd);
             RoleFormHelper.AddSearchBar(tabPage2, dgvBooks);
@@ -560,6 +560,11 @@ namespace LibraryManagement.Main_Forms
         }
 
         private void label2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button11_Click(object sender, EventArgs e)
         {
 
         }

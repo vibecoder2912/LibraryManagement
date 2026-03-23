@@ -38,19 +38,6 @@ namespace LibraryManagement
             tabControl1 = new TabControl();
             tabPage1 = new TabPage();
             splitContainer1 = new SplitContainer();
-            tableLayoutPanel2 = new TableLayoutPanel();
-            panel1 = new Panel();
-            comboBox10 = new ComboBox();
-            label8 = new Label();
-            dataGridView1 = new DataGridView();
-            panel2 = new Panel();
-            comboBox11 = new ComboBox();
-            label9 = new Label();
-            panel3 = new Panel();
-            panel16 = new Panel();
-            button2 = new Button();
-            textBox16 = new TextBox();
-            label10 = new Label();
             tableLayoutPanel1 = new TableLayoutPanel();
             tableLayoutPanel5 = new TableLayoutPanel();
             btnBorrow = new Button();
@@ -70,23 +57,10 @@ namespace LibraryManagement
             txtBookId = new TextBox();
             tabPage2 = new TabPage();
             splitContainer2 = new SplitContainer();
-            tableLayoutPanel3 = new TableLayoutPanel();
-            panel5 = new Panel();
-            cb = new ComboBox();
-            label11 = new Label();
-            dgvBorrowed = new DataGridView();
-            panel6 = new Panel();
-            cbtacgia2 = new ComboBox();
-            label12 = new Label();
-            panel4 = new Panel();
-            panel17 = new Panel();
-            button1 = new Button();
-            textBox23 = new TextBox();
-            label13 = new Label();
             tableLayoutPanel4 = new TableLayoutPanel();
             tableLayoutPanel6 = new TableLayoutPanel();
-            button3 = new Button();
-            button4 = new Button();
+            btngiahan = new Button();
+            btnReturn = new Button();
             textBox1 = new TextBox();
             label14 = new Label();
             textBox2 = new TextBox();
@@ -103,19 +77,6 @@ namespace LibraryManagement
             textBox7 = new TextBox();
             tabPage3 = new TabPage();
             splitContainer3 = new SplitContainer();
-            tableLayoutPanel9 = new TableLayoutPanel();
-            panel7 = new Panel();
-            comboBox1 = new ComboBox();
-            label28 = new Label();
-            dataGridView2 = new DataGridView();
-            panel8 = new Panel();
-            comboBox2 = new ComboBox();
-            label29 = new Label();
-            panel9 = new Panel();
-            panel18 = new Panel();
-            button5 = new Button();
-            textBox29 = new TextBox();
-            label30 = new Label();
             tableLayoutPanel7 = new TableLayoutPanel();
             textBox8 = new TextBox();
             label21 = new Label();
@@ -134,7 +95,7 @@ namespace LibraryManagement
             tabPage4 = new TabPage();
             tableLayoutPanel8 = new TableLayoutPanel();
             numericUpDown1 = new NumericUpDown();
-            button7 = new Button();
+            btnrequest = new Button();
             label31 = new Label();
             textBox17 = new TextBox();
             label32 = new Label();
@@ -146,6 +107,57 @@ namespace LibraryManagement
             textBox21 = new TextBox();
             label36 = new Label();
             comboBox3 = new ComboBox();
+            tableLayoutPanel2 = new TableLayoutPanel();
+            panel1 = new Panel();
+            btnsearch = new Button();
+            txtsearch = new TextBox();
+            label8 = new Label();
+            panel3 = new Panel();
+            cbcategory = new ComboBox();
+            label10 = new Label();
+            panel2 = new Panel();
+            cbauthor = new ComboBox();
+            label9 = new Label();
+            tableLayoutPanel3 = new TableLayoutPanel();
+            panel4 = new Panel();
+            button1 = new Button();
+            textBox15 = new TextBox();
+            label11 = new Label();
+            panel5 = new Panel();
+            comboBox2 = new ComboBox();
+            label12 = new Label();
+            panel6 = new Panel();
+            comboBox4 = new ComboBox();
+            label13 = new Label();
+            tableLayoutPanel9 = new TableLayoutPanel();
+            panel7 = new Panel();
+            button2 = new Button();
+            textBox16 = new TextBox();
+            label28 = new Label();
+            panel8 = new Panel();
+            comboBox1 = new ComboBox();
+            label29 = new Label();
+            panel9 = new Panel();
+            cbrequest = new ComboBox();
+            label30 = new Label();
+            dgvAvailable = new DataGridView();
+            Column1 = new DataGridViewTextBoxColumn();
+            Column6 = new DataGridViewTextBoxColumn();
+            Column2 = new DataGridViewTextBoxColumn();
+            Column3 = new DataGridViewTextBoxColumn();
+            Column4 = new DataGridViewTextBoxColumn();
+            dgvborrowed = new DataGridView();
+            dataGridViewTextBoxColumn1 = new DataGridViewTextBoxColumn();
+            Column7 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn2 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn3 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn4 = new DataGridViewTextBoxColumn();
+            dgvhistory = new DataGridView();
+            dataGridViewTextBoxColumn5 = new DataGridViewTextBoxColumn();
+            Column5 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn6 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn7 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn8 = new DataGridViewTextBoxColumn();
             menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)bindingSource1).BeginInit();
             tabControl1.SuspendLayout();
@@ -154,12 +166,6 @@ namespace LibraryManagement
             splitContainer1.Panel1.SuspendLayout();
             splitContainer1.Panel2.SuspendLayout();
             splitContainer1.SuspendLayout();
-            tableLayoutPanel2.SuspendLayout();
-            panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
-            panel2.SuspendLayout();
-            panel3.SuspendLayout();
-            panel16.SuspendLayout();
             tableLayoutPanel1.SuspendLayout();
             tableLayoutPanel5.SuspendLayout();
             tabPage2.SuspendLayout();
@@ -167,12 +173,6 @@ namespace LibraryManagement
             splitContainer2.Panel1.SuspendLayout();
             splitContainer2.Panel2.SuspendLayout();
             splitContainer2.SuspendLayout();
-            tableLayoutPanel3.SuspendLayout();
-            panel5.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvBorrowed).BeginInit();
-            panel6.SuspendLayout();
-            panel4.SuspendLayout();
-            panel17.SuspendLayout();
             tableLayoutPanel4.SuspendLayout();
             tableLayoutPanel6.SuspendLayout();
             tabPage3.SuspendLayout();
@@ -180,16 +180,25 @@ namespace LibraryManagement
             splitContainer3.Panel1.SuspendLayout();
             splitContainer3.Panel2.SuspendLayout();
             splitContainer3.SuspendLayout();
-            tableLayoutPanel9.SuspendLayout();
-            panel7.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView2).BeginInit();
-            panel8.SuspendLayout();
-            panel9.SuspendLayout();
-            panel18.SuspendLayout();
             tableLayoutPanel7.SuspendLayout();
             tabPage4.SuspendLayout();
             tableLayoutPanel8.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numericUpDown1).BeginInit();
+            tableLayoutPanel2.SuspendLayout();
+            panel1.SuspendLayout();
+            panel3.SuspendLayout();
+            panel2.SuspendLayout();
+            tableLayoutPanel3.SuspendLayout();
+            panel4.SuspendLayout();
+            panel5.SuspendLayout();
+            panel6.SuspendLayout();
+            tableLayoutPanel9.SuspendLayout();
+            panel7.SuspendLayout();
+            panel8.SuspendLayout();
+            panel9.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvAvailable).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvborrowed).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvhistory).BeginInit();
             SuspendLayout();
             // 
             // logouttsmi
@@ -263,141 +272,6 @@ namespace LibraryManagement
             splitContainer1.SplitterDistance = 337;
             splitContainer1.TabIndex = 2;
             // 
-            // tableLayoutPanel2
-            // 
-            tableLayoutPanel2.ColumnCount = 1;
-            tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            tableLayoutPanel2.Controls.Add(panel1, 0, 2);
-            tableLayoutPanel2.Controls.Add(dataGridView1, 0, 3);
-            tableLayoutPanel2.Controls.Add(panel2, 0, 1);
-            tableLayoutPanel2.Controls.Add(panel3, 0, 0);
-            tableLayoutPanel2.Dock = DockStyle.Fill;
-            tableLayoutPanel2.Location = new Point(0, 0);
-            tableLayoutPanel2.Name = "tableLayoutPanel2";
-            tableLayoutPanel2.RowCount = 4;
-            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 7.908163F));
-            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 8.163265F));
-            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 8.163265F));
-            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 75.5102F));
-            tableLayoutPanel2.Size = new Size(337, 419);
-            tableLayoutPanel2.TabIndex = 5;
-            // 
-            // panel1
-            // 
-            panel1.Controls.Add(comboBox10);
-            panel1.Controls.Add(label8);
-            panel1.Dock = DockStyle.Fill;
-            panel1.Location = new Point(3, 70);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(331, 28);
-            panel1.TabIndex = 5;
-            // 
-            // comboBox10
-            // 
-            comboBox10.Dock = DockStyle.Right;
-            comboBox10.FormattingEnabled = true;
-            comboBox10.Location = new Point(54, 0);
-            comboBox10.Name = "comboBox10";
-            comboBox10.Size = new Size(277, 23);
-            comboBox10.TabIndex = 1;
-            // 
-            // label8
-            // 
-            label8.AutoSize = true;
-            label8.Dock = DockStyle.Left;
-            label8.Location = new Point(0, 0);
-            label8.Name = "label8";
-            label8.Size = new Size(56, 15);
-            label8.TabIndex = 0;
-            label8.Text = "Loại sách";
-            // 
-            // dataGridView1
-            // 
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Dock = DockStyle.Fill;
-            dataGridView1.Location = new Point(3, 104);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.ReadOnly = true;
-            dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(331, 312);
-            dataGridView1.TabIndex = 2;
-            // 
-            // panel2
-            // 
-            panel2.Controls.Add(comboBox11);
-            panel2.Controls.Add(label9);
-            panel2.Dock = DockStyle.Fill;
-            panel2.Location = new Point(3, 36);
-            panel2.Name = "panel2";
-            panel2.Size = new Size(331, 28);
-            panel2.TabIndex = 4;
-            // 
-            // comboBox11
-            // 
-            comboBox11.Dock = DockStyle.Right;
-            comboBox11.FormattingEnabled = true;
-            comboBox11.Location = new Point(54, 0);
-            comboBox11.Name = "comboBox11";
-            comboBox11.Size = new Size(277, 23);
-            comboBox11.TabIndex = 1;
-            // 
-            // label9
-            // 
-            label9.AutoSize = true;
-            label9.Dock = DockStyle.Left;
-            label9.Location = new Point(0, 0);
-            label9.Name = "label9";
-            label9.Size = new Size(43, 15);
-            label9.TabIndex = 0;
-            label9.Text = "Tác giả";
-            // 
-            // panel3
-            // 
-            panel3.Controls.Add(panel16);
-            panel3.Dock = DockStyle.Fill;
-            panel3.Location = new Point(3, 3);
-            panel3.Name = "panel3";
-            panel3.Size = new Size(331, 27);
-            panel3.TabIndex = 0;
-            // 
-            // panel16
-            // 
-            panel16.Controls.Add(button2);
-            panel16.Controls.Add(textBox16);
-            panel16.Controls.Add(label10);
-            panel16.Dock = DockStyle.Fill;
-            panel16.Location = new Point(0, 0);
-            panel16.Name = "panel16";
-            panel16.Size = new Size(331, 27);
-            panel16.TabIndex = 1;
-            // 
-            // button2
-            // 
-            button2.Dock = DockStyle.Right;
-            button2.Location = new Point(256, 0);
-            button2.Name = "button2";
-            button2.Size = new Size(75, 27);
-            button2.TabIndex = 2;
-            button2.Text = "Tìm";
-            button2.UseVisualStyleBackColor = true;
-            // 
-            // textBox16
-            // 
-            textBox16.Dock = DockStyle.Left;
-            textBox16.Location = new Point(0, 0);
-            textBox16.Name = "textBox16";
-            textBox16.Size = new Size(260, 23);
-            textBox16.TabIndex = 1;
-            // 
-            // label10
-            // 
-            label10.AutoSize = true;
-            label10.Dock = DockStyle.Left;
-            label10.Location = new Point(0, 0);
-            label10.Name = "label10";
-            label10.Size = new Size(0, 15);
-            label10.TabIndex = 0;
-            // 
             // tableLayoutPanel1
             // 
             tableLayoutPanel1.ColumnCount = 2;
@@ -465,6 +339,7 @@ namespace LibraryManagement
             txtStatus.Dock = DockStyle.Fill;
             txtStatus.Location = new Point(91, 315);
             txtStatus.Name = "txtStatus";
+            txtStatus.ReadOnly = true;
             txtStatus.Size = new Size(506, 23);
             txtStatus.TabIndex = 19;
             // 
@@ -501,6 +376,7 @@ namespace LibraryManagement
             txtBorrowDate.Dock = DockStyle.Fill;
             txtBorrowDate.Location = new Point(91, 211);
             txtBorrowDate.Name = "txtBorrowDate";
+            txtBorrowDate.ReadOnly = true;
             txtBorrowDate.Size = new Size(506, 23);
             txtBorrowDate.TabIndex = 9;
             // 
@@ -519,6 +395,7 @@ namespace LibraryManagement
             txtCategory.Dock = DockStyle.Fill;
             txtCategory.Location = new Point(91, 159);
             txtCategory.Name = "txtCategory";
+            txtCategory.ReadOnly = true;
             txtCategory.Size = new Size(506, 23);
             txtCategory.TabIndex = 7;
             // 
@@ -537,6 +414,7 @@ namespace LibraryManagement
             txtAuthor.Dock = DockStyle.Fill;
             txtAuthor.Location = new Point(91, 107);
             txtAuthor.Name = "txtAuthor";
+            txtAuthor.ReadOnly = true;
             txtAuthor.Size = new Size(506, 23);
             txtAuthor.TabIndex = 5;
             // 
@@ -555,6 +433,7 @@ namespace LibraryManagement
             txtTitle.Dock = DockStyle.Fill;
             txtTitle.Location = new Point(91, 55);
             txtTitle.Name = "txtTitle";
+            txtTitle.ReadOnly = true;
             txtTitle.Size = new Size(506, 23);
             txtTitle.TabIndex = 3;
             // 
@@ -583,6 +462,7 @@ namespace LibraryManagement
             txtBookId.Dock = DockStyle.Fill;
             txtBookId.Location = new Point(91, 3);
             txtBookId.Name = "txtBookId";
+            txtBookId.ReadOnly = true;
             txtBookId.Size = new Size(506, 23);
             txtBookId.TabIndex = 1;
             // 
@@ -613,141 +493,6 @@ namespace LibraryManagement
             splitContainer2.Size = new Size(941, 419);
             splitContainer2.SplitterDistance = 312;
             splitContainer2.TabIndex = 5;
-            // 
-            // tableLayoutPanel3
-            // 
-            tableLayoutPanel3.ColumnCount = 1;
-            tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            tableLayoutPanel3.Controls.Add(panel5, 0, 2);
-            tableLayoutPanel3.Controls.Add(dgvBorrowed, 0, 3);
-            tableLayoutPanel3.Controls.Add(panel6, 0, 1);
-            tableLayoutPanel3.Controls.Add(panel4, 0, 0);
-            tableLayoutPanel3.Dock = DockStyle.Fill;
-            tableLayoutPanel3.Location = new Point(0, 0);
-            tableLayoutPanel3.Name = "tableLayoutPanel3";
-            tableLayoutPanel3.RowCount = 4;
-            tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 7.908163F));
-            tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 8.163265F));
-            tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 8.163265F));
-            tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 75.5102F));
-            tableLayoutPanel3.Size = new Size(312, 419);
-            tableLayoutPanel3.TabIndex = 5;
-            // 
-            // panel5
-            // 
-            panel5.Controls.Add(cb);
-            panel5.Controls.Add(label11);
-            panel5.Dock = DockStyle.Fill;
-            panel5.Location = new Point(3, 70);
-            panel5.Name = "panel5";
-            panel5.Size = new Size(306, 28);
-            panel5.TabIndex = 5;
-            // 
-            // cb
-            // 
-            cb.Dock = DockStyle.Right;
-            cb.FormattingEnabled = true;
-            cb.Location = new Point(62, 0);
-            cb.Name = "cb";
-            cb.Size = new Size(244, 23);
-            cb.TabIndex = 1;
-            // 
-            // label11
-            // 
-            label11.AutoSize = true;
-            label11.Dock = DockStyle.Left;
-            label11.Location = new Point(0, 0);
-            label11.Name = "label11";
-            label11.Size = new Size(56, 15);
-            label11.TabIndex = 0;
-            label11.Text = "Loại sách";
-            // 
-            // dgvBorrowed
-            // 
-            dgvBorrowed.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvBorrowed.Dock = DockStyle.Fill;
-            dgvBorrowed.Location = new Point(3, 104);
-            dgvBorrowed.Name = "dgvBorrowed";
-            dgvBorrowed.ReadOnly = true;
-            dgvBorrowed.RowHeadersWidth = 51;
-            dgvBorrowed.Size = new Size(306, 312);
-            dgvBorrowed.TabIndex = 2;
-            // 
-            // panel6
-            // 
-            panel6.Controls.Add(cbtacgia2);
-            panel6.Controls.Add(label12);
-            panel6.Dock = DockStyle.Fill;
-            panel6.Location = new Point(3, 36);
-            panel6.Name = "panel6";
-            panel6.Size = new Size(306, 28);
-            panel6.TabIndex = 4;
-            // 
-            // cbtacgia2
-            // 
-            cbtacgia2.Dock = DockStyle.Right;
-            cbtacgia2.FormattingEnabled = true;
-            cbtacgia2.Location = new Point(62, 0);
-            cbtacgia2.Name = "cbtacgia2";
-            cbtacgia2.Size = new Size(244, 23);
-            cbtacgia2.TabIndex = 1;
-            // 
-            // label12
-            // 
-            label12.AutoSize = true;
-            label12.Dock = DockStyle.Left;
-            label12.Location = new Point(0, 0);
-            label12.Name = "label12";
-            label12.Size = new Size(43, 15);
-            label12.TabIndex = 0;
-            label12.Text = "Tác giả";
-            // 
-            // panel4
-            // 
-            panel4.Controls.Add(panel17);
-            panel4.Dock = DockStyle.Fill;
-            panel4.Location = new Point(3, 3);
-            panel4.Name = "panel4";
-            panel4.Size = new Size(306, 27);
-            panel4.TabIndex = 0;
-            // 
-            // panel17
-            // 
-            panel17.Controls.Add(button1);
-            panel17.Controls.Add(textBox23);
-            panel17.Controls.Add(label13);
-            panel17.Dock = DockStyle.Fill;
-            panel17.Location = new Point(0, 0);
-            panel17.Name = "panel17";
-            panel17.Size = new Size(306, 27);
-            panel17.TabIndex = 1;
-            // 
-            // button1
-            // 
-            button1.Dock = DockStyle.Right;
-            button1.Location = new Point(231, 0);
-            button1.Name = "button1";
-            button1.Size = new Size(75, 27);
-            button1.TabIndex = 2;
-            button1.Text = "Tìm";
-            button1.UseVisualStyleBackColor = true;
-            // 
-            // textBox23
-            // 
-            textBox23.Dock = DockStyle.Left;
-            textBox23.Location = new Point(0, 0);
-            textBox23.Name = "textBox23";
-            textBox23.Size = new Size(260, 23);
-            textBox23.TabIndex = 1;
-            // 
-            // label13
-            // 
-            label13.AutoSize = true;
-            label13.Dock = DockStyle.Left;
-            label13.Location = new Point(0, 0);
-            label13.Name = "label13";
-            label13.Size = new Size(0, 15);
-            label13.TabIndex = 0;
             // 
             // tableLayoutPanel4
             // 
@@ -792,8 +537,8 @@ namespace LibraryManagement
             tableLayoutPanel6.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 20F));
             tableLayoutPanel6.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 20F));
             tableLayoutPanel6.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 20F));
-            tableLayoutPanel6.Controls.Add(button3, 1, 0);
-            tableLayoutPanel6.Controls.Add(button4, 0, 0);
+            tableLayoutPanel6.Controls.Add(btngiahan, 1, 0);
+            tableLayoutPanel6.Controls.Add(btnReturn, 0, 0);
             tableLayoutPanel6.Dock = DockStyle.Right;
             tableLayoutPanel6.Location = new Point(453, 381);
             tableLayoutPanel6.Name = "tableLayoutPanel6";
@@ -802,31 +547,32 @@ namespace LibraryManagement
             tableLayoutPanel6.Size = new Size(169, 35);
             tableLayoutPanel6.TabIndex = 21;
             // 
-            // button3
+            // btngiahan
             // 
-            button3.Dock = DockStyle.Fill;
-            button3.Location = new Point(87, 3);
-            button3.Name = "button3";
-            button3.Size = new Size(79, 29);
-            button3.TabIndex = 2;
-            button3.Text = "Gia Hạn";
-            button3.UseVisualStyleBackColor = true;
+            btngiahan.Dock = DockStyle.Fill;
+            btngiahan.Location = new Point(87, 3);
+            btngiahan.Name = "btngiahan";
+            btngiahan.Size = new Size(79, 29);
+            btngiahan.TabIndex = 2;
+            btngiahan.Text = "Gia Hạn";
+            btngiahan.UseVisualStyleBackColor = true;
             // 
-            // button4
+            // btnReturn
             // 
-            button4.Dock = DockStyle.Fill;
-            button4.Location = new Point(3, 3);
-            button4.Name = "button4";
-            button4.Size = new Size(78, 29);
-            button4.TabIndex = 1;
-            button4.Text = "Trả";
-            button4.UseVisualStyleBackColor = true;
+            btnReturn.Dock = DockStyle.Fill;
+            btnReturn.Location = new Point(3, 3);
+            btnReturn.Name = "btnReturn";
+            btnReturn.Size = new Size(78, 29);
+            btnReturn.TabIndex = 1;
+            btnReturn.Text = "Trả";
+            btnReturn.UseVisualStyleBackColor = true;
             // 
             // textBox1
             // 
             textBox1.Dock = DockStyle.Fill;
             textBox1.Location = new Point(94, 315);
             textBox1.Name = "textBox1";
+            textBox1.ReadOnly = true;
             textBox1.Size = new Size(528, 23);
             textBox1.TabIndex = 19;
             // 
@@ -845,6 +591,7 @@ namespace LibraryManagement
             textBox2.Dock = DockStyle.Fill;
             textBox2.Location = new Point(94, 263);
             textBox2.Name = "textBox2";
+            textBox2.ReadOnly = true;
             textBox2.Size = new Size(528, 23);
             textBox2.TabIndex = 11;
             // 
@@ -863,6 +610,7 @@ namespace LibraryManagement
             textBox3.Dock = DockStyle.Fill;
             textBox3.Location = new Point(94, 211);
             textBox3.Name = "textBox3";
+            textBox3.ReadOnly = true;
             textBox3.Size = new Size(528, 23);
             textBox3.TabIndex = 9;
             // 
@@ -881,6 +629,7 @@ namespace LibraryManagement
             textBox4.Dock = DockStyle.Fill;
             textBox4.Location = new Point(94, 159);
             textBox4.Name = "textBox4";
+            textBox4.ReadOnly = true;
             textBox4.Size = new Size(528, 23);
             textBox4.TabIndex = 7;
             // 
@@ -899,6 +648,7 @@ namespace LibraryManagement
             textBox5.Dock = DockStyle.Fill;
             textBox5.Location = new Point(94, 107);
             textBox5.Name = "textBox5";
+            textBox5.ReadOnly = true;
             textBox5.Size = new Size(528, 23);
             textBox5.TabIndex = 5;
             // 
@@ -917,6 +667,7 @@ namespace LibraryManagement
             textBox6.Dock = DockStyle.Fill;
             textBox6.Location = new Point(94, 55);
             textBox6.Name = "textBox6";
+            textBox6.ReadOnly = true;
             textBox6.Size = new Size(528, 23);
             textBox6.TabIndex = 3;
             // 
@@ -945,6 +696,7 @@ namespace LibraryManagement
             textBox7.Dock = DockStyle.Fill;
             textBox7.Location = new Point(94, 3);
             textBox7.Name = "textBox7";
+            textBox7.ReadOnly = true;
             textBox7.Size = new Size(528, 23);
             textBox7.TabIndex = 1;
             // 
@@ -975,141 +727,6 @@ namespace LibraryManagement
             splitContainer3.Size = new Size(941, 419);
             splitContainer3.SplitterDistance = 312;
             splitContainer3.TabIndex = 6;
-            // 
-            // tableLayoutPanel9
-            // 
-            tableLayoutPanel9.ColumnCount = 1;
-            tableLayoutPanel9.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            tableLayoutPanel9.Controls.Add(panel7, 0, 2);
-            tableLayoutPanel9.Controls.Add(dataGridView2, 0, 3);
-            tableLayoutPanel9.Controls.Add(panel8, 0, 1);
-            tableLayoutPanel9.Controls.Add(panel9, 0, 0);
-            tableLayoutPanel9.Dock = DockStyle.Fill;
-            tableLayoutPanel9.Location = new Point(0, 0);
-            tableLayoutPanel9.Name = "tableLayoutPanel9";
-            tableLayoutPanel9.RowCount = 4;
-            tableLayoutPanel9.RowStyles.Add(new RowStyle(SizeType.Percent, 7.908163F));
-            tableLayoutPanel9.RowStyles.Add(new RowStyle(SizeType.Percent, 8.163265F));
-            tableLayoutPanel9.RowStyles.Add(new RowStyle(SizeType.Percent, 8.163265F));
-            tableLayoutPanel9.RowStyles.Add(new RowStyle(SizeType.Percent, 75.5102F));
-            tableLayoutPanel9.Size = new Size(312, 419);
-            tableLayoutPanel9.TabIndex = 5;
-            // 
-            // panel7
-            // 
-            panel7.Controls.Add(comboBox1);
-            panel7.Controls.Add(label28);
-            panel7.Dock = DockStyle.Fill;
-            panel7.Location = new Point(3, 70);
-            panel7.Name = "panel7";
-            panel7.Size = new Size(306, 28);
-            panel7.TabIndex = 5;
-            // 
-            // comboBox1
-            // 
-            comboBox1.Dock = DockStyle.Right;
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(79, 0);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(227, 23);
-            comboBox1.TabIndex = 1;
-            // 
-            // label28
-            // 
-            label28.AutoSize = true;
-            label28.Dock = DockStyle.Left;
-            label28.Location = new Point(0, 0);
-            label28.Name = "label28";
-            label28.Size = new Size(56, 15);
-            label28.TabIndex = 0;
-            label28.Text = "Loại sách";
-            // 
-            // dataGridView2
-            // 
-            dataGridView2.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView2.Dock = DockStyle.Fill;
-            dataGridView2.Location = new Point(3, 104);
-            dataGridView2.Name = "dataGridView2";
-            dataGridView2.ReadOnly = true;
-            dataGridView2.RowHeadersWidth = 51;
-            dataGridView2.Size = new Size(306, 312);
-            dataGridView2.TabIndex = 2;
-            // 
-            // panel8
-            // 
-            panel8.Controls.Add(comboBox2);
-            panel8.Controls.Add(label29);
-            panel8.Dock = DockStyle.Fill;
-            panel8.Location = new Point(3, 36);
-            panel8.Name = "panel8";
-            panel8.Size = new Size(306, 28);
-            panel8.TabIndex = 4;
-            // 
-            // comboBox2
-            // 
-            comboBox2.Dock = DockStyle.Right;
-            comboBox2.FormattingEnabled = true;
-            comboBox2.Location = new Point(79, 0);
-            comboBox2.Name = "comboBox2";
-            comboBox2.Size = new Size(227, 23);
-            comboBox2.TabIndex = 1;
-            // 
-            // label29
-            // 
-            label29.AutoSize = true;
-            label29.Dock = DockStyle.Left;
-            label29.Location = new Point(0, 0);
-            label29.Name = "label29";
-            label29.Size = new Size(73, 15);
-            label29.TabIndex = 0;
-            label29.Text = "Loại yêu cầu";
-            // 
-            // panel9
-            // 
-            panel9.Controls.Add(panel18);
-            panel9.Dock = DockStyle.Fill;
-            panel9.Location = new Point(3, 3);
-            panel9.Name = "panel9";
-            panel9.Size = new Size(306, 27);
-            panel9.TabIndex = 0;
-            // 
-            // panel18
-            // 
-            panel18.Controls.Add(button5);
-            panel18.Controls.Add(textBox29);
-            panel18.Controls.Add(label30);
-            panel18.Dock = DockStyle.Fill;
-            panel18.Location = new Point(0, 0);
-            panel18.Name = "panel18";
-            panel18.Size = new Size(306, 27);
-            panel18.TabIndex = 1;
-            // 
-            // button5
-            // 
-            button5.Dock = DockStyle.Right;
-            button5.Location = new Point(231, 0);
-            button5.Name = "button5";
-            button5.Size = new Size(75, 27);
-            button5.TabIndex = 2;
-            button5.Text = "Tìm";
-            button5.UseVisualStyleBackColor = true;
-            // 
-            // textBox29
-            // 
-            textBox29.Dock = DockStyle.Left;
-            textBox29.Location = new Point(0, 0);
-            textBox29.Name = "textBox29";
-            textBox29.Size = new Size(260, 23);
-            textBox29.TabIndex = 1;
-            // 
-            // label30
-            // 
-            label30.AutoSize = true;
-            label30.Dock = DockStyle.Left;
-            label30.Location = new Point(0, 0);
-            label30.Name = "label30";
-            label30.Size = new Size(0, 15);
-            label30.TabIndex = 0;
             // 
             // tableLayoutPanel7
             // 
@@ -1150,6 +767,7 @@ namespace LibraryManagement
             textBox8.Dock = DockStyle.Fill;
             textBox8.Location = new Point(94, 357);
             textBox8.Name = "textBox8";
+            textBox8.ReadOnly = true;
             textBox8.Size = new Size(528, 23);
             textBox8.TabIndex = 19;
             // 
@@ -1168,6 +786,7 @@ namespace LibraryManagement
             textBox9.Dock = DockStyle.Fill;
             textBox9.Location = new Point(94, 298);
             textBox9.Name = "textBox9";
+            textBox9.ReadOnly = true;
             textBox9.Size = new Size(528, 23);
             textBox9.TabIndex = 11;
             // 
@@ -1186,6 +805,7 @@ namespace LibraryManagement
             textBox10.Dock = DockStyle.Fill;
             textBox10.Location = new Point(94, 239);
             textBox10.Name = "textBox10";
+            textBox10.ReadOnly = true;
             textBox10.Size = new Size(528, 23);
             textBox10.TabIndex = 9;
             // 
@@ -1204,6 +824,7 @@ namespace LibraryManagement
             textBox11.Dock = DockStyle.Fill;
             textBox11.Location = new Point(94, 180);
             textBox11.Name = "textBox11";
+            textBox11.ReadOnly = true;
             textBox11.Size = new Size(528, 23);
             textBox11.TabIndex = 7;
             // 
@@ -1222,6 +843,7 @@ namespace LibraryManagement
             textBox12.Dock = DockStyle.Fill;
             textBox12.Location = new Point(94, 121);
             textBox12.Name = "textBox12";
+            textBox12.ReadOnly = true;
             textBox12.Size = new Size(528, 23);
             textBox12.TabIndex = 5;
             // 
@@ -1240,6 +862,7 @@ namespace LibraryManagement
             textBox13.Dock = DockStyle.Fill;
             textBox13.Location = new Point(94, 62);
             textBox13.Name = "textBox13";
+            textBox13.ReadOnly = true;
             textBox13.Size = new Size(528, 23);
             textBox13.TabIndex = 3;
             // 
@@ -1268,6 +891,7 @@ namespace LibraryManagement
             textBox14.Dock = DockStyle.Fill;
             textBox14.Location = new Point(94, 3);
             textBox14.Name = "textBox14";
+            textBox14.ReadOnly = true;
             textBox14.Size = new Size(528, 23);
             textBox14.TabIndex = 1;
             // 
@@ -1289,7 +913,7 @@ namespace LibraryManagement
             tableLayoutPanel8.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 14.6666689F));
             tableLayoutPanel8.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 85.3333359F));
             tableLayoutPanel8.Controls.Add(numericUpDown1, 1, 5);
-            tableLayoutPanel8.Controls.Add(button7, 1, 6);
+            tableLayoutPanel8.Controls.Add(btnrequest, 1, 6);
             tableLayoutPanel8.Controls.Add(label31, 0, 5);
             tableLayoutPanel8.Controls.Add(textBox17, 1, 4);
             tableLayoutPanel8.Controls.Add(label32, 0, 4);
@@ -1323,15 +947,15 @@ namespace LibraryManagement
             numericUpDown1.Size = new Size(797, 23);
             numericUpDown1.TabIndex = 30;
             // 
-            // button7
+            // btnrequest
             // 
-            button7.Dock = DockStyle.Right;
-            button7.Location = new Point(845, 363);
-            button7.Name = "button7";
-            button7.Size = new Size(93, 55);
-            button7.TabIndex = 21;
-            button7.Text = "Yêu cầu";
-            button7.UseVisualStyleBackColor = true;
+            btnrequest.Dock = DockStyle.Right;
+            btnrequest.Location = new Point(845, 363);
+            btnrequest.Name = "btnrequest";
+            btnrequest.Size = new Size(93, 55);
+            btnrequest.TabIndex = 21;
+            btnrequest.Text = "Yêu cầu";
+            btnrequest.UseVisualStyleBackColor = true;
             // 
             // label31
             // 
@@ -1435,6 +1059,495 @@ namespace LibraryManagement
             comboBox3.Size = new Size(797, 23);
             comboBox3.TabIndex = 22;
             // 
+            // tableLayoutPanel2
+            // 
+            tableLayoutPanel2.ColumnCount = 1;
+            tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tableLayoutPanel2.Controls.Add(dgvAvailable, 0, 3);
+            tableLayoutPanel2.Controls.Add(panel1, 0, 0);
+            tableLayoutPanel2.Controls.Add(panel3, 0, 2);
+            tableLayoutPanel2.Controls.Add(panel2, 0, 1);
+            tableLayoutPanel2.Dock = DockStyle.Fill;
+            tableLayoutPanel2.Location = new Point(0, 0);
+            tableLayoutPanel2.Name = "tableLayoutPanel2";
+            tableLayoutPanel2.RowCount = 4;
+            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 7.142857F));
+            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 6.632653F));
+            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 7.908163F));
+            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 78.31633F));
+            tableLayoutPanel2.Size = new Size(337, 419);
+            tableLayoutPanel2.TabIndex = 4;
+            // 
+            // panel1
+            // 
+            panel1.Controls.Add(btnsearch);
+            panel1.Controls.Add(txtsearch);
+            panel1.Controls.Add(label8);
+            panel1.Dock = DockStyle.Fill;
+            panel1.Location = new Point(3, 3);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(331, 23);
+            panel1.TabIndex = 6;
+            // 
+            // btnsearch
+            // 
+            btnsearch.Dock = DockStyle.Right;
+            btnsearch.Location = new Point(256, 0);
+            btnsearch.Name = "btnsearch";
+            btnsearch.Size = new Size(75, 23);
+            btnsearch.TabIndex = 2;
+            btnsearch.Text = "Tìm";
+            btnsearch.UseVisualStyleBackColor = true;
+            // 
+            // txtsearch
+            // 
+            txtsearch.Dock = DockStyle.Left;
+            txtsearch.Location = new Point(0, 0);
+            txtsearch.Name = "txtsearch";
+            txtsearch.Size = new Size(260, 23);
+            txtsearch.TabIndex = 1;
+            // 
+            // label8
+            // 
+            label8.AutoSize = true;
+            label8.Dock = DockStyle.Left;
+            label8.Location = new Point(0, 0);
+            label8.Name = "label8";
+            label8.Size = new Size(0, 15);
+            label8.TabIndex = 0;
+            // 
+            // panel3
+            // 
+            panel3.Controls.Add(cbcategory);
+            panel3.Controls.Add(label10);
+            panel3.Dock = DockStyle.Fill;
+            panel3.Location = new Point(3, 59);
+            panel3.Name = "panel3";
+            panel3.Size = new Size(331, 27);
+            panel3.TabIndex = 5;
+            // 
+            // cbcategory
+            // 
+            cbcategory.Dock = DockStyle.Right;
+            cbcategory.FormattingEnabled = true;
+            cbcategory.Location = new Point(54, 0);
+            cbcategory.Name = "cbcategory";
+            cbcategory.Size = new Size(277, 23);
+            cbcategory.TabIndex = 1;
+            // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.Dock = DockStyle.Left;
+            label10.Location = new Point(0, 0);
+            label10.Name = "label10";
+            label10.Size = new Size(56, 15);
+            label10.TabIndex = 0;
+            label10.Text = "Loại sách";
+            // 
+            // panel2
+            // 
+            panel2.Controls.Add(cbauthor);
+            panel2.Controls.Add(label9);
+            panel2.Dock = DockStyle.Fill;
+            panel2.Location = new Point(3, 32);
+            panel2.Name = "panel2";
+            panel2.Size = new Size(331, 21);
+            panel2.TabIndex = 4;
+            // 
+            // cbauthor
+            // 
+            cbauthor.Dock = DockStyle.Right;
+            cbauthor.FormattingEnabled = true;
+            cbauthor.Location = new Point(54, 0);
+            cbauthor.Name = "cbauthor";
+            cbauthor.Size = new Size(277, 23);
+            cbauthor.TabIndex = 1;
+            // 
+            // label9
+            // 
+            label9.AutoSize = true;
+            label9.Dock = DockStyle.Left;
+            label9.Location = new Point(0, 0);
+            label9.Name = "label9";
+            label9.Size = new Size(43, 15);
+            label9.TabIndex = 0;
+            label9.Text = "Tác giả";
+            // 
+            // tableLayoutPanel3
+            // 
+            tableLayoutPanel3.ColumnCount = 1;
+            tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tableLayoutPanel3.Controls.Add(dgvborrowed, 0, 3);
+            tableLayoutPanel3.Controls.Add(panel4, 0, 0);
+            tableLayoutPanel3.Controls.Add(panel5, 0, 2);
+            tableLayoutPanel3.Controls.Add(panel6, 0, 1);
+            tableLayoutPanel3.Dock = DockStyle.Fill;
+            tableLayoutPanel3.Location = new Point(0, 0);
+            tableLayoutPanel3.Name = "tableLayoutPanel3";
+            tableLayoutPanel3.RowCount = 4;
+            tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 7.142857F));
+            tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 6.632653F));
+            tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 7.908163F));
+            tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 78.31633F));
+            tableLayoutPanel3.Size = new Size(312, 419);
+            tableLayoutPanel3.TabIndex = 5;
+            // 
+            // panel4
+            // 
+            panel4.Controls.Add(button1);
+            panel4.Controls.Add(textBox15);
+            panel4.Controls.Add(label11);
+            panel4.Dock = DockStyle.Fill;
+            panel4.Location = new Point(3, 3);
+            panel4.Name = "panel4";
+            panel4.Size = new Size(306, 23);
+            panel4.TabIndex = 6;
+            // 
+            // button1
+            // 
+            button1.Dock = DockStyle.Right;
+            button1.Location = new Point(231, 0);
+            button1.Name = "button1";
+            button1.Size = new Size(75, 23);
+            button1.TabIndex = 2;
+            button1.Text = "Tìm";
+            button1.UseVisualStyleBackColor = true;
+            // 
+            // textBox15
+            // 
+            textBox15.Dock = DockStyle.Left;
+            textBox15.Location = new Point(0, 0);
+            textBox15.Name = "textBox15";
+            textBox15.Size = new Size(260, 23);
+            textBox15.TabIndex = 1;
+            // 
+            // label11
+            // 
+            label11.AutoSize = true;
+            label11.Dock = DockStyle.Left;
+            label11.Location = new Point(0, 0);
+            label11.Name = "label11";
+            label11.Size = new Size(0, 15);
+            label11.TabIndex = 0;
+            // 
+            // panel5
+            // 
+            panel5.Controls.Add(comboBox2);
+            panel5.Controls.Add(label12);
+            panel5.Dock = DockStyle.Fill;
+            panel5.Location = new Point(3, 59);
+            panel5.Name = "panel5";
+            panel5.Size = new Size(306, 27);
+            panel5.TabIndex = 5;
+            // 
+            // comboBox2
+            // 
+            comboBox2.Dock = DockStyle.Right;
+            comboBox2.FormattingEnabled = true;
+            comboBox2.Location = new Point(62, 0);
+            comboBox2.Name = "comboBox2";
+            comboBox2.Size = new Size(244, 23);
+            comboBox2.TabIndex = 1;
+            // 
+            // label12
+            // 
+            label12.AutoSize = true;
+            label12.Dock = DockStyle.Left;
+            label12.Location = new Point(0, 0);
+            label12.Name = "label12";
+            label12.Size = new Size(56, 15);
+            label12.TabIndex = 0;
+            label12.Text = "Loại sách";
+            // 
+            // panel6
+            // 
+            panel6.Controls.Add(comboBox4);
+            panel6.Controls.Add(label13);
+            panel6.Dock = DockStyle.Fill;
+            panel6.Location = new Point(3, 32);
+            panel6.Name = "panel6";
+            panel6.Size = new Size(306, 21);
+            panel6.TabIndex = 4;
+            // 
+            // comboBox4
+            // 
+            comboBox4.Dock = DockStyle.Right;
+            comboBox4.FormattingEnabled = true;
+            comboBox4.Location = new Point(62, 0);
+            comboBox4.Name = "comboBox4";
+            comboBox4.Size = new Size(244, 23);
+            comboBox4.TabIndex = 1;
+            // 
+            // label13
+            // 
+            label13.AutoSize = true;
+            label13.Dock = DockStyle.Left;
+            label13.Location = new Point(0, 0);
+            label13.Name = "label13";
+            label13.Size = new Size(43, 15);
+            label13.TabIndex = 0;
+            label13.Text = "Tác giả";
+            // 
+            // tableLayoutPanel9
+            // 
+            tableLayoutPanel9.ColumnCount = 1;
+            tableLayoutPanel9.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tableLayoutPanel9.Controls.Add(dgvhistory, 0, 3);
+            tableLayoutPanel9.Controls.Add(panel7, 0, 0);
+            tableLayoutPanel9.Controls.Add(panel8, 0, 2);
+            tableLayoutPanel9.Controls.Add(panel9, 0, 1);
+            tableLayoutPanel9.Dock = DockStyle.Fill;
+            tableLayoutPanel9.Location = new Point(0, 0);
+            tableLayoutPanel9.Name = "tableLayoutPanel9";
+            tableLayoutPanel9.RowCount = 4;
+            tableLayoutPanel9.RowStyles.Add(new RowStyle(SizeType.Percent, 7.142857F));
+            tableLayoutPanel9.RowStyles.Add(new RowStyle(SizeType.Percent, 6.632653F));
+            tableLayoutPanel9.RowStyles.Add(new RowStyle(SizeType.Percent, 7.908163F));
+            tableLayoutPanel9.RowStyles.Add(new RowStyle(SizeType.Percent, 78.31633F));
+            tableLayoutPanel9.Size = new Size(312, 419);
+            tableLayoutPanel9.TabIndex = 5;
+            // 
+            // panel7
+            // 
+            panel7.Controls.Add(button2);
+            panel7.Controls.Add(textBox16);
+            panel7.Controls.Add(label28);
+            panel7.Dock = DockStyle.Fill;
+            panel7.Location = new Point(3, 3);
+            panel7.Name = "panel7";
+            panel7.Size = new Size(306, 23);
+            panel7.TabIndex = 6;
+            // 
+            // button2
+            // 
+            button2.Dock = DockStyle.Right;
+            button2.Location = new Point(231, 0);
+            button2.Name = "button2";
+            button2.Size = new Size(75, 23);
+            button2.TabIndex = 2;
+            button2.Text = "Tìm";
+            button2.UseVisualStyleBackColor = true;
+            // 
+            // textBox16
+            // 
+            textBox16.Dock = DockStyle.Left;
+            textBox16.Location = new Point(0, 0);
+            textBox16.Name = "textBox16";
+            textBox16.Size = new Size(260, 23);
+            textBox16.TabIndex = 1;
+            // 
+            // label28
+            // 
+            label28.AutoSize = true;
+            label28.Dock = DockStyle.Left;
+            label28.Location = new Point(0, 0);
+            label28.Name = "label28";
+            label28.Size = new Size(0, 15);
+            label28.TabIndex = 0;
+            // 
+            // panel8
+            // 
+            panel8.Controls.Add(comboBox1);
+            panel8.Controls.Add(label29);
+            panel8.Dock = DockStyle.Fill;
+            panel8.Location = new Point(3, 59);
+            panel8.Name = "panel8";
+            panel8.Size = new Size(306, 27);
+            panel8.TabIndex = 5;
+            // 
+            // comboBox1
+            // 
+            comboBox1.Dock = DockStyle.Right;
+            comboBox1.FormattingEnabled = true;
+            comboBox1.Location = new Point(74, 0);
+            comboBox1.Name = "comboBox1";
+            comboBox1.Size = new Size(232, 23);
+            comboBox1.TabIndex = 1;
+            // 
+            // label29
+            // 
+            label29.AutoSize = true;
+            label29.Dock = DockStyle.Left;
+            label29.Location = new Point(0, 0);
+            label29.Name = "label29";
+            label29.Size = new Size(56, 15);
+            label29.TabIndex = 0;
+            label29.Text = "Loại sách";
+            // 
+            // panel9
+            // 
+            panel9.Controls.Add(cbrequest);
+            panel9.Controls.Add(label30);
+            panel9.Dock = DockStyle.Fill;
+            panel9.Location = new Point(3, 32);
+            panel9.Name = "panel9";
+            panel9.Size = new Size(306, 21);
+            panel9.TabIndex = 4;
+            // 
+            // cbrequest
+            // 
+            cbrequest.Dock = DockStyle.Right;
+            cbrequest.FormattingEnabled = true;
+            cbrequest.Location = new Point(74, 0);
+            cbrequest.Name = "cbrequest";
+            cbrequest.Size = new Size(232, 23);
+            cbrequest.TabIndex = 1;
+            // 
+            // label30
+            // 
+            label30.AutoSize = true;
+            label30.Dock = DockStyle.Left;
+            label30.Location = new Point(0, 0);
+            label30.Name = "label30";
+            label30.Size = new Size(73, 15);
+            label30.TabIndex = 0;
+            label30.Text = "Loại yêu cầu";
+            // 
+            // dgvAvailable
+            // 
+            dgvAvailable.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvAvailable.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvAvailable.Columns.AddRange(new DataGridViewColumn[] { Column1, Column6, Column2, Column3, Column4 });
+            dgvAvailable.Dock = DockStyle.Fill;
+            dgvAvailable.Location = new Point(3, 92);
+            dgvAvailable.Name = "dgvAvailable";
+            dgvAvailable.ReadOnly = true;
+            dgvAvailable.RowHeadersWidth = 51;
+            dgvAvailable.Size = new Size(331, 324);
+            dgvAvailable.TabIndex = 7;
+            // 
+            // Column1
+            // 
+            Column1.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            Column1.HeaderText = "Mã sách";
+            Column1.Name = "Column1";
+            Column1.ReadOnly = true;
+            // 
+            // Column6
+            // 
+            Column6.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            Column6.HeaderText = "Loại sách";
+            Column6.Name = "Column6";
+            Column6.ReadOnly = true;
+            // 
+            // Column2
+            // 
+            Column2.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            Column2.HeaderText = "Tên sách";
+            Column2.Name = "Column2";
+            Column2.ReadOnly = true;
+            // 
+            // Column3
+            // 
+            Column3.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            Column3.HeaderText = "Tác giả";
+            Column3.Name = "Column3";
+            Column3.ReadOnly = true;
+            // 
+            // Column4
+            // 
+            Column4.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            Column4.HeaderText = "Số lượng";
+            Column4.Name = "Column4";
+            Column4.ReadOnly = true;
+            // 
+            // dgvborrowed
+            // 
+            dgvborrowed.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvborrowed.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvborrowed.Columns.AddRange(new DataGridViewColumn[] { dataGridViewTextBoxColumn1, Column7, dataGridViewTextBoxColumn2, dataGridViewTextBoxColumn3, dataGridViewTextBoxColumn4 });
+            dgvborrowed.Dock = DockStyle.Fill;
+            dgvborrowed.Location = new Point(3, 92);
+            dgvborrowed.Name = "dgvborrowed";
+            dgvborrowed.ReadOnly = true;
+            dgvborrowed.RowHeadersWidth = 51;
+            dgvborrowed.Size = new Size(306, 324);
+            dgvborrowed.TabIndex = 7;
+            // 
+            // dataGridViewTextBoxColumn1
+            // 
+            dataGridViewTextBoxColumn1.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            dataGridViewTextBoxColumn1.HeaderText = "Mã sách";
+            dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
+            dataGridViewTextBoxColumn1.ReadOnly = true;
+            // 
+            // Column7
+            // 
+            Column7.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            Column7.HeaderText = "Loại sách";
+            Column7.Name = "Column7";
+            Column7.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn2
+            // 
+            dataGridViewTextBoxColumn2.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            dataGridViewTextBoxColumn2.HeaderText = "Tên sách";
+            dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
+            dataGridViewTextBoxColumn2.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn3
+            // 
+            dataGridViewTextBoxColumn3.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            dataGridViewTextBoxColumn3.HeaderText = "Tác giả";
+            dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
+            dataGridViewTextBoxColumn3.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn4
+            // 
+            dataGridViewTextBoxColumn4.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            dataGridViewTextBoxColumn4.HeaderText = "Số lượng";
+            dataGridViewTextBoxColumn4.Name = "dataGridViewTextBoxColumn4";
+            dataGridViewTextBoxColumn4.ReadOnly = true;
+            // 
+            // dgvhistory
+            // 
+            dgvhistory.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvhistory.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvhistory.Columns.AddRange(new DataGridViewColumn[] { dataGridViewTextBoxColumn5, Column5, dataGridViewTextBoxColumn6, dataGridViewTextBoxColumn7, dataGridViewTextBoxColumn8 });
+            dgvhistory.Dock = DockStyle.Fill;
+            dgvhistory.Location = new Point(3, 92);
+            dgvhistory.Name = "dgvhistory";
+            dgvhistory.ReadOnly = true;
+            dgvhistory.RowHeadersWidth = 51;
+            dgvhistory.Size = new Size(306, 324);
+            dgvhistory.TabIndex = 7;
+            // 
+            // dataGridViewTextBoxColumn5
+            // 
+            dataGridViewTextBoxColumn5.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            dataGridViewTextBoxColumn5.HeaderText = "Mã sách";
+            dataGridViewTextBoxColumn5.Name = "dataGridViewTextBoxColumn5";
+            dataGridViewTextBoxColumn5.ReadOnly = true;
+            // 
+            // Column5
+            // 
+            Column5.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            Column5.HeaderText = "Loại sách";
+            Column5.Name = "Column5";
+            Column5.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn6
+            // 
+            dataGridViewTextBoxColumn6.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            dataGridViewTextBoxColumn6.HeaderText = "Tên sách";
+            dataGridViewTextBoxColumn6.Name = "dataGridViewTextBoxColumn6";
+            dataGridViewTextBoxColumn6.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn7
+            // 
+            dataGridViewTextBoxColumn7.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            dataGridViewTextBoxColumn7.HeaderText = "Tác giả";
+            dataGridViewTextBoxColumn7.Name = "dataGridViewTextBoxColumn7";
+            dataGridViewTextBoxColumn7.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn8
+            // 
+            dataGridViewTextBoxColumn8.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            dataGridViewTextBoxColumn8.HeaderText = "Số lượng";
+            dataGridViewTextBoxColumn8.Name = "dataGridViewTextBoxColumn8";
+            dataGridViewTextBoxColumn8.ReadOnly = true;
+            // 
             // Lecturer
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -1455,15 +1568,6 @@ namespace LibraryManagement
             splitContainer1.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)splitContainer1).EndInit();
             splitContainer1.ResumeLayout(false);
-            tableLayoutPanel2.ResumeLayout(false);
-            panel1.ResumeLayout(false);
-            panel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
-            panel2.ResumeLayout(false);
-            panel2.PerformLayout();
-            panel3.ResumeLayout(false);
-            panel16.ResumeLayout(false);
-            panel16.PerformLayout();
             tableLayoutPanel1.ResumeLayout(false);
             tableLayoutPanel1.PerformLayout();
             tableLayoutPanel5.ResumeLayout(false);
@@ -1472,15 +1576,6 @@ namespace LibraryManagement
             splitContainer2.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)splitContainer2).EndInit();
             splitContainer2.ResumeLayout(false);
-            tableLayoutPanel3.ResumeLayout(false);
-            panel5.ResumeLayout(false);
-            panel5.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvBorrowed).EndInit();
-            panel6.ResumeLayout(false);
-            panel6.PerformLayout();
-            panel4.ResumeLayout(false);
-            panel17.ResumeLayout(false);
-            panel17.PerformLayout();
             tableLayoutPanel4.ResumeLayout(false);
             tableLayoutPanel4.PerformLayout();
             tableLayoutPanel6.ResumeLayout(false);
@@ -1489,21 +1584,36 @@ namespace LibraryManagement
             splitContainer3.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)splitContainer3).EndInit();
             splitContainer3.ResumeLayout(false);
-            tableLayoutPanel9.ResumeLayout(false);
-            panel7.ResumeLayout(false);
-            panel7.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView2).EndInit();
-            panel8.ResumeLayout(false);
-            panel8.PerformLayout();
-            panel9.ResumeLayout(false);
-            panel18.ResumeLayout(false);
-            panel18.PerformLayout();
             tableLayoutPanel7.ResumeLayout(false);
             tableLayoutPanel7.PerformLayout();
             tabPage4.ResumeLayout(false);
             tableLayoutPanel8.ResumeLayout(false);
             tableLayoutPanel8.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)numericUpDown1).EndInit();
+            tableLayoutPanel2.ResumeLayout(false);
+            panel1.ResumeLayout(false);
+            panel1.PerformLayout();
+            panel3.ResumeLayout(false);
+            panel3.PerformLayout();
+            panel2.ResumeLayout(false);
+            panel2.PerformLayout();
+            tableLayoutPanel3.ResumeLayout(false);
+            panel4.ResumeLayout(false);
+            panel4.PerformLayout();
+            panel5.ResumeLayout(false);
+            panel5.PerformLayout();
+            panel6.ResumeLayout(false);
+            panel6.PerformLayout();
+            tableLayoutPanel9.ResumeLayout(false);
+            panel7.ResumeLayout(false);
+            panel7.PerformLayout();
+            panel8.ResumeLayout(false);
+            panel8.PerformLayout();
+            panel9.ResumeLayout(false);
+            panel9.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvAvailable).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvborrowed).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvhistory).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -1540,8 +1650,8 @@ namespace LibraryManagement
         private SplitContainer splitContainer2;
         private TableLayoutPanel tableLayoutPanel4;
         private TableLayoutPanel tableLayoutPanel6;
-        private Button button3;
-        private Button button4;
+        private Button btngiahan;
+        private Button btnReturn;
         private TextBox textBox1;
         private Label label14;
         private TextBox textBox2;
@@ -1572,47 +1682,8 @@ namespace LibraryManagement
         private Label label26;
         private Label label27;
         private TextBox textBox14;
-        private TableLayoutPanel tableLayoutPanel2;
-        private Panel panel1;
-        private ComboBox comboBox10;
-        private Label label8;
-        private DataGridView dataGridView1;
-        private Panel panel2;
-        private ComboBox comboBox11;
-        private Label label9;
-        private Panel panel3;
-        private Panel panel16;
-        private Button button2;
-        private TextBox textBox16;
-        private Label label10;
-        private TableLayoutPanel tableLayoutPanel3;
-        private Panel panel5;
-        private ComboBox cb;
-        private Label label11;
-        private DataGridView dgvBorrowed;
-        private Panel panel6;
-        private ComboBox cbtacgia2;
-        private Label label12;
-        private Panel panel4;
-        private Panel panel17;
-        private Button button1;
-        private TextBox textBox23;
-        private Label label13;
-        private TableLayoutPanel tableLayoutPanel9;
-        private Panel panel7;
-        private ComboBox comboBox1;
-        private Label label28;
-        private DataGridView dataGridView2;
-        private Panel panel8;
-        private ComboBox comboBox2;
-        private Label label29;
-        private Panel panel9;
-        private Panel panel18;
-        private Button button5;
-        private TextBox textBox29;
-        private Label label30;
         private TableLayoutPanel tableLayoutPanel8;
-        private Button button7;
+        private Button btnrequest;
         private Label label31;
         private TextBox textBox17;
         private Label label32;
@@ -1625,5 +1696,56 @@ namespace LibraryManagement
         private Label label36;
         private ComboBox comboBox3;
         private NumericUpDown numericUpDown1;
+        private TableLayoutPanel tableLayoutPanel2;
+        private Panel panel1;
+        private Button btnsearch;
+        private TextBox txtsearch;
+        private Label label8;
+        private Panel panel3;
+        private ComboBox cbcategory;
+        private Label label10;
+        private Panel panel2;
+        private ComboBox cbauthor;
+        private Label label9;
+        private TableLayoutPanel tableLayoutPanel3;
+        private Panel panel4;
+        private Button button1;
+        private TextBox textBox15;
+        private Label label11;
+        private Panel panel5;
+        private ComboBox comboBox2;
+        private Label label12;
+        private Panel panel6;
+        private ComboBox comboBox4;
+        private Label label13;
+        private TableLayoutPanel tableLayoutPanel9;
+        private Panel panel7;
+        private Button button2;
+        private TextBox textBox16;
+        private Label label28;
+        private Panel panel8;
+        private ComboBox comboBox1;
+        private Label label29;
+        private Panel panel9;
+        private ComboBox cbrequest;
+        private Label label30;
+        private DataGridView dgvAvailable;
+        private DataGridViewTextBoxColumn Column1;
+        private DataGridViewTextBoxColumn Column6;
+        private DataGridViewTextBoxColumn Column2;
+        private DataGridViewTextBoxColumn Column3;
+        private DataGridViewTextBoxColumn Column4;
+        private DataGridView dgvborrowed;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn1;
+        private DataGridViewTextBoxColumn Column7;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn2;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn3;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn4;
+        private DataGridView dgvhistory;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn5;
+        private DataGridViewTextBoxColumn Column5;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn6;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn7;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn8;
     }
 }
