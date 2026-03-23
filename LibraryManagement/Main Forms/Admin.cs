@@ -5,7 +5,7 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
-using Microsoft.Data.SqlClient;
+using LibraryManagement.Services;
 
 namespace LibraryManagement.Main_Forms
 {
@@ -78,7 +78,7 @@ namespace LibraryManagement.Main_Forms
             dashPanel.Controls.Add(lblPendingRequests, 3, 1);
 
             var btnRefreshDash = new Button { Text = "Làm mới", Dock = DockStyle.Bottom, Height = 30 };
-            btnRefreshDash.Click += (s, e) => LoadDashboard();
+            btnRefreshDash.Click += async (s, e) => await LoadDashboardAsync();
 
             tabDashboard.Controls.Add(dashPanel);
             tabDashboard.Controls.Add(btnRefreshDash);
@@ -104,7 +104,7 @@ namespace LibraryManagement.Main_Forms
             btnEditUser.Click += BtnEditUser_Click;
             btnDeleteUser.Click += BtnDeleteUser_Click;
             btnResetPw.Click += BtnResetPassword_Click;
-            btnRefreshUsers.Click += (s, e) => LoadUsers();
+            btnRefreshUsers.Click += async (s, e) => await LoadUsersAsync();
 
             userBtnPanel.Controls.AddRange(new Control[] { btnAddUser, btnEditUser, btnDeleteUser, btnResetPw, btnRefreshUsers });
 
@@ -135,83 +135,104 @@ namespace LibraryManagement.Main_Forms
             ForeColor = Color.DarkBlue
         };
 
-        private void Admin_Load(object? sender, EventArgs e)
+        private async void Admin_Load(object? sender, EventArgs e)
         {
-            LoadDashboard();
-            LoadUsers();
+            await LoadDashboardAsync();
+            await LoadUsersAsync();
         }
 
-        private void LoadDashboard()
+        private async Task LoadDashboardAsync()
         {
             try
             {
-                using var conn = new SqlConnection(AppConfig.ConnectionString);
-                conn.Open();
+                var apiClient = new ApiClient();
+                var result = await apiClient.GetDashboardStatisticsAsync();
 
-                lblTotalBooks.Text = ExecuteScalarStr(conn,
-                    "SELECT ISNULL(SUM(TotalQuantity), 0) FROM Books");
-                lblTotalUsers.Text = ExecuteScalarStr(conn,
-                    "SELECT COUNT(*) FROM Users");
-                lblBorrowedBooks.Text = ExecuteScalarStr(conn,
-                    "SELECT COUNT(*) FROM Requests WHERE RequestType = 'Muon' AND Status = 1");
-                lblPendingRequests.Text = ExecuteScalarStr(conn,
-                    "SELECT COUNT(*) FROM Requests WHERE Status = 0");
+                if (!result.Success)
+                {
+                    MessageBox.Show($"Lỗi tải tổng quan:\n{result.Message}", "Lỗi",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                if (result.Data != null)
+                {
+                    lblTotalBooks.Text = result.Data.TotalBooks.ToString();
+                    lblTotalUsers.Text = result.Data.TotalUsers.ToString();
+                    lblBorrowedBooks.Text = result.Data.BorrowedBooks.ToString();
+                    lblPendingRequests.Text = result.Data.PendingRequests.ToString();
+                }
             }
-            catch (SqlException ex)
+            catch (Exception ex)
             {
                 MessageBox.Show($"Lỗi tải tổng quan:\n{ex.Message}", "Lỗi",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private static string ExecuteScalarStr(SqlConnection conn, string sql)
-        {
-            using var cmd = new SqlCommand(sql, conn);
-            return cmd.ExecuteScalar()?.ToString() ?? "0";
-        }
-
-        private void LoadUsers()
+        private async Task LoadUsersAsync()
         {
             try
             {
-                using var conn = new SqlConnection(AppConfig.ConnectionString);
-                conn.Open();
+                var apiClient = new ApiClient();
+                var result = await apiClient.GetAllUsersAsync();
 
-                using var cmd = new SqlCommand(
-                    "SELECT u.UserID, a.Username, u.FullName, u.UserType, u.Email " +
-                    "FROM Users u JOIN Accounts a ON u.Username = a.Username " +
-                    "ORDER BY u.UserType, u.FullName", conn);
+                if (!result.Success)
+                {
+                    MessageBox.Show($"Lỗi tải danh sách người dùng:\n{result.Message}", "Lỗi",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
 
-                using var adapter = new SqlDataAdapter(cmd);
-                var dt = new DataTable();
-                adapter.Fill(dt);
+                if (result.Data != null)
+                {
+                    var dt = new DataTable();
+                    dt.Columns.Add("UserID", typeof(int));
+                    dt.Columns.Add("Username", typeof(string));
+                    dt.Columns.Add("FullName", typeof(string));
+                    dt.Columns.Add("UserType", typeof(string));
+                    dt.Columns.Add("Email", typeof(string));
 
-                dgvUsers.DataSource = dt;
+                    foreach (var user in result.Data)
+                    {
+                        dt.Rows.Add(user.UserID, user.Username, user.FullName, user.UserType, user.Email);
+                    }
 
-                if (dgvUsers.Columns.Contains("UserID"))
-                    dgvUsers.Columns["UserID"]!.HeaderText = "Mã";
-                if (dgvUsers.Columns.Contains("Username"))
-                    dgvUsers.Columns["Username"]!.HeaderText = "Tên đăng nhập";
-                if (dgvUsers.Columns.Contains("FullName"))
-                    dgvUsers.Columns["FullName"]!.HeaderText = "Họ và tên";
-                if (dgvUsers.Columns.Contains("UserType"))
-                    dgvUsers.Columns["UserType"]!.HeaderText = "Vai trò";
-                if (dgvUsers.Columns.Contains("Email"))
-                    dgvUsers.Columns["Email"]!.HeaderText = "Email";
+                    dgvUsers.DataSource = dt;
+
+                    if (dgvUsers.Columns.Contains("UserID"))
+                        dgvUsers.Columns["UserID"]!.HeaderText = "Mã";
+                    if (dgvUsers.Columns.Contains("Username"))
+                        dgvUsers.Columns["Username"]!.HeaderText = "Tên đăng nhập";
+                    if (dgvUsers.Columns.Contains("FullName"))
+                        dgvUsers.Columns["FullName"]!.HeaderText = "Họ và tên";
+                    if (dgvUsers.Columns.Contains("UserType"))
+                        dgvUsers.Columns["UserType"]!.HeaderText = "Vai trò";
+                    if (dgvUsers.Columns.Contains("Email"))
+                        dgvUsers.Columns["Email"]!.HeaderText = "Email";
+                }
             }
-            catch (SqlException ex)
+            catch (Exception ex)
             {
                 MessageBox.Show($"Lỗi tải danh sách người dùng:\n{ex.Message}", "Lỗi",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private void BtnDeleteUser_Click(object? sender, EventArgs e)
+        private async void BtnDeleteUser_Click(object? sender, EventArgs e)
         {
             if (dgvUsers.SelectedRows.Count == 0) return;
 
             var row = dgvUsers.SelectedRows[0];
             string username = row.Cells["Username"].Value?.ToString() ?? "";
+            int userId = int.TryParse(row.Cells["UserID"].Value?.ToString(), out int id) ? id : 0;
+
+            if (userId == 0)
+            {
+                MessageBox.Show("Không thể xác định ID của người dùng.", "Lỗi",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
             if (username.Equals(_username, StringComparison.OrdinalIgnoreCase))
             {
@@ -226,33 +247,42 @@ namespace LibraryManagement.Main_Forms
 
             try
             {
-                using var conn = new SqlConnection(AppConfig.ConnectionString);
-                conn.Open();
+                var apiClient = new ApiClient();
+                var result = await apiClient.DeleteUserAsync(userId);
 
-                using var cmd = new SqlCommand(
-                    "DELETE FROM Users WHERE Username = @Username; " +
-                    "DELETE FROM Accounts WHERE Username = @Username", conn);
-                cmd.Parameters.Add("@Username", SqlDbType.NVarChar, 50).Value = username;
-                cmd.ExecuteNonQuery();
+                if (!result.Success)
+                {
+                    MessageBox.Show($"Lỗi xóa người dùng:\n{result.Message}", "Lỗi",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
 
                 MessageBox.Show("Đã xóa người dùng.", "Thành công",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
-                LoadUsers();
-                LoadDashboard();
+                await LoadUsersAsync();
+                await LoadDashboardAsync();
             }
-            catch (SqlException ex)
+            catch (Exception ex)
             {
                 MessageBox.Show($"Lỗi xóa người dùng:\n{ex.Message}", "Lỗi",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private void BtnResetPassword_Click(object? sender, EventArgs e)
+        private async void BtnResetPassword_Click(object? sender, EventArgs e)
         {
             if (dgvUsers.SelectedRows.Count == 0) return;
 
             var row = dgvUsers.SelectedRows[0];
             string username = row.Cells["Username"].Value?.ToString() ?? "";
+            int userId = int.TryParse(row.Cells["UserID"].Value?.ToString(), out int id) ? id : 0;
+
+            if (userId == 0)
+            {
+                MessageBox.Show("Không thể xác định ID của người dùng.", "Lỗi",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
             var confirm = MessageBox.Show($"Đặt lại mật khẩu cho '{username}' thành 'REMOVED'?", "Xác nhận",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question);
@@ -260,21 +290,20 @@ namespace LibraryManagement.Main_Forms
 
             try
             {
-                string hashed = BCrypt.Net.BCrypt.HashPassword("REMOVED");
+                var apiClient = new ApiClient();
+                var result = await apiClient.ResetUserPasswordAsync(userId, "REMOVED");
 
-                using var conn = new SqlConnection(AppConfig.ConnectionString);
-                conn.Open();
-
-                using var cmd = new SqlCommand(
-                    "UPDATE Accounts SET Password = @Password WHERE Username = @Username", conn);
-                cmd.Parameters.Add("@Password", SqlDbType.NVarChar, 255).Value = hashed;
-                cmd.Parameters.Add("@Username", SqlDbType.NVarChar, 50).Value = username;
-                cmd.ExecuteNonQuery();
+                if (!result.Success)
+                {
+                    MessageBox.Show($"Lỗi đặt lại mật khẩu:\n{result.Message}", "Lỗi",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
 
                 MessageBox.Show($"Đã đặt lại mật khẩu cho '{username}' thành 'REMOVED'.", "Thành công",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
-            catch (SqlException ex)
+            catch (Exception ex)
             {
                 MessageBox.Show($"Lỗi đặt lại mật khẩu:\n{ex.Message}", "Lỗi",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -284,7 +313,7 @@ namespace LibraryManagement.Main_Forms
         // ════════════════════════════════════════════════════════════
         //  CREATE USER
         // ════════════════════════════════════════════════════════════
-        private void BtnAddUser_Click(object? sender, EventArgs e)
+        private async void BtnAddUser_Click(object? sender, EventArgs e)
         {
             using var dlg = BuildUserDialog("Thêm người dùng mới", null, null, null, null, showPassword: true);
             if (dlg.ShowDialog() != DialogResult.OK) return;
@@ -300,36 +329,22 @@ namespace LibraryManagement.Main_Forms
 
             try
             {
-                string hashed = BCrypt.Net.BCrypt.HashPassword(password);
+                var apiClient = new ApiClient();
+                var result = await apiClient.RegisterAsync(username, password, fullName, email, null, role);
 
-                using var conn = new SqlConnection(AppConfig.ConnectionString);
-                conn.Open();
-
-                using var cmd = new SqlCommand("sp_Register", conn);
-                cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.Add("@Username", SqlDbType.NVarChar, 50).Value = username;
-                cmd.Parameters.Add("@Password", SqlDbType.NVarChar, 255).Value = hashed;
-                cmd.Parameters.Add("@Email", SqlDbType.NVarChar, 100).Value =
-                    string.IsNullOrWhiteSpace(email) ? (object)DBNull.Value : email;
-                cmd.Parameters.Add("@RoleName", SqlDbType.NVarChar, 50).Value = role;
-                cmd.ExecuteNonQuery();
-
-                // Update FullName if provided (sp_Register sets FullName = Username by default)
-                if (!string.IsNullOrWhiteSpace(fullName) && fullName != username)
+                if (!result.Success)
                 {
-                    using var cmdUpdate = new SqlCommand(
-                        "UPDATE Users SET FullName = @FullName WHERE Username = @Username", conn);
-                    cmdUpdate.Parameters.Add("@FullName", SqlDbType.NVarChar, 100).Value = fullName;
-                    cmdUpdate.Parameters.Add("@Username", SqlDbType.NVarChar, 50).Value = username;
-                    cmdUpdate.ExecuteNonQuery();
+                    MessageBox.Show($"Lỗi thêm người dùng:\n{result.Message}", "Lỗi",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
                 }
 
                 MessageBox.Show("Đã thêm người dùng thành công.", "Thành công",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
-                LoadUsers();
-                LoadDashboard();
+                await LoadUsersAsync();
+                await LoadDashboardAsync();
             }
-            catch (SqlException ex)
+            catch (Exception ex)
             {
                 MessageBox.Show($"Lỗi thêm người dùng:\n{ex.Message}", "Lỗi",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -339,7 +354,7 @@ namespace LibraryManagement.Main_Forms
         // ════════════════════════════════════════════════════════════
         //  UPDATE USER
         // ════════════════════════════════════════════════════════════
-        private void BtnEditUser_Click(object? sender, EventArgs e)
+        private async void BtnEditUser_Click(object? sender, EventArgs e)
         {
             if (dgvUsers.SelectedRows.Count == 0)
             {
@@ -353,6 +368,14 @@ namespace LibraryManagement.Main_Forms
             string currentFullName = row.Cells["FullName"].Value?.ToString() ?? "";
             string currentEmail = row.Cells["Email"].Value?.ToString() ?? "";
             string currentRole = row.Cells["UserType"].Value?.ToString() ?? "";
+            int userId = int.TryParse(row.Cells["UserID"].Value?.ToString(), out int id) ? id : 0;
+
+            if (userId == 0)
+            {
+                MessageBox.Show("Không thể xác định ID của người dùng.", "Lỗi",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
             using var dlg = BuildUserDialog("Sửa người dùng", currentUsername, currentFullName,
                 currentEmail, currentRole, showPassword: false);
@@ -367,34 +390,28 @@ namespace LibraryManagement.Main_Forms
 
             try
             {
-                using var conn = new SqlConnection(AppConfig.ConnectionString);
-                conn.Open();
+                var updateDto = new UpdateUserDto
+                {
+                    FullName = string.IsNullOrWhiteSpace(fullName) ? currentUsername : fullName,
+                    Email = email,
+                    Phone = null
+                };
 
-                // Update Users table
-                using var cmdUser = new SqlCommand(
-                    "UPDATE Users SET FullName = @FullName, Email = @Email, UserType = @UserType " +
-                    "WHERE Username = @Username", conn);
-                cmdUser.Parameters.Add("@FullName", SqlDbType.NVarChar, 100).Value =
-                    string.IsNullOrWhiteSpace(fullName) ? currentUsername : fullName;
-                cmdUser.Parameters.Add("@Email", SqlDbType.NVarChar, 100).Value =
-                    string.IsNullOrWhiteSpace(email) ? (object)DBNull.Value : email;
-                cmdUser.Parameters.Add("@UserType", SqlDbType.NVarChar, 20).Value = role;
-                cmdUser.Parameters.Add("@Username", SqlDbType.NVarChar, 50).Value = currentUsername;
-                cmdUser.ExecuteNonQuery();
+                var apiClient = new ApiClient();
+                var result = await apiClient.UpdateUserAsync(userId, updateDto);
 
-                // Update Accounts.RoleID to match the new role
-                using var cmdRole = new SqlCommand(
-                    "UPDATE Accounts SET RoleID = (SELECT RoleID FROM Roles WHERE RoleName = @RoleName) " +
-                    "WHERE Username = @Username", conn);
-                cmdRole.Parameters.Add("@RoleName", SqlDbType.NVarChar, 50).Value = role;
-                cmdRole.Parameters.Add("@Username", SqlDbType.NVarChar, 50).Value = currentUsername;
-                cmdRole.ExecuteNonQuery();
+                if (!result.Success)
+                {
+                    MessageBox.Show($"Lỗi cập nhật người dùng:\n{result.Message}", "Lỗi",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
 
                 MessageBox.Show("Đã cập nhật thông tin người dùng.", "Thành công",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
-                LoadUsers();
+                await LoadUsersAsync();
             }
-            catch (SqlException ex)
+            catch (Exception ex)
             {
                 MessageBox.Show($"Lỗi cập nhật người dùng:\n{ex.Message}", "Lỗi",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);

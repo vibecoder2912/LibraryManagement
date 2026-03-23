@@ -1,57 +1,91 @@
 using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
+using System.Windows.Forms;
 
 namespace LibraryManagement.Services;
 
 /// <summary>
-/// HTTP client service for communicating with the LibraryManagement API.
-/// Handles JWT authentication, error handling, and request/response serialization.
+/// HTTP client service for communicating with the Azure LibraryManagement API.
+/// API URL: https://library-mgmt-egc9fjebaydtfkby.southeastasia-01.azurewebsites.net
 /// </summary>
 public class ApiClient
 {
-    private readonly HttpClient _httpClient;
+    private static readonly HttpClient _httpClient = CreateHttpClient();
     private readonly ILogger _logger;
+    private readonly DiagnosticLogger _diagnosticLogger;
+
+    private static HttpClient CreateHttpClient()
+    {
+        var handler = new HttpClientHandler();
+        if (AppConfig.ApiBaseUrl.Contains("localhost"))
+        {
+            handler.ServerCertificateCustomValidationCallback = (_, _, _, _) => true;
+        }
+
+        var client = new HttpClient(handler);
+
+        // Normalize Base URL to avoid accidental double slashes when combining
+        // with request paths (e.g. "/api/..."), and ensure a single trailing slash.
+        var rawBase = AppConfig.ApiBaseUrl ?? string.Empty;
+        var normalized = rawBase.Trim();
+        if (!normalized.EndsWith("/")) normalized += "/";
+        client.BaseAddress = new Uri(normalized);
+        client.Timeout = TimeSpan.FromSeconds(AppConfig.ApiTimeout);
+
+        // Diagnostic: log the effective base address to help diagnose double-slash issues
+        try { Console.WriteLine($"[API CLIENT] BaseAddress set to: {client.BaseAddress}"); } catch { }
+
+        client.DefaultRequestHeaders.Add("User-Agent", "LibraryManagement-WinForms/1.0");
+        return client;
+    }
 
     public ApiClient(ILogger? logger = null)
     {
-        var handler = new HttpClientHandler();
-        
-        // For development: accept self-signed certificates
-        if (AppConfig.ApiBaseUrl.Contains("localhost"))
-        {
-            handler.ServerCertificateCustomValidationCallback = (message, cert, chain, errors) => true;
-        }
-
-        _httpClient = new HttpClient(handler)
-        {
-            BaseAddress = new Uri(AppConfig.ApiBaseUrl),
-            Timeout = TimeSpan.FromSeconds(AppConfig.ApiTimeout)
-        };
-
         _logger = logger ?? new ConsoleLogger();
+        _diagnosticLogger = new DiagnosticLogger("LibraryManagement.log");
+        ValidateApiConfiguration();
     }
 
-    /// <summary>
-    /// Set JWT authentication token for subsequent requests
-    /// </summary>
+    private void ValidateApiConfiguration()
+    {
+        try
+        {
+            var baseUrl = AppConfig.ApiBaseUrl;
+            if (string.IsNullOrWhiteSpace(baseUrl))
+            {
+                throw new InvalidOperationException("API Base URL is not configured");
+            }
+
+            if (!baseUrl.StartsWith("https://") && !baseUrl.StartsWith("http://localhost"))
+            {
+                throw new InvalidOperationException($"API URL must use HTTPS. Current: {baseUrl}");
+            }
+
+            _diagnosticLogger.Log($"\n{'='*70}");
+            _diagnosticLogger.Log($"✓ API CONFIGURATION VALID");
+            _diagnosticLogger.Log($"  - URL: {baseUrl}");
+            _diagnosticLogger.Log($"  - Timeout: {AppConfig.ApiTimeout}s");
+            _diagnosticLogger.Log($"{'='*70}\n");
+        }
+        catch (Exception ex)
+        {
+            _diagnosticLogger.LogError($"❌ API Configuration ERROR: {ex.Message}", ex);
+            _logger.LogError($"API Config Error: {ex.Message}", ex);
+            throw;
+        }
+    }
+
     public void SetAuthorizationToken(string token)
     {
-        _httpClient.DefaultRequestHeaders.Authorization = 
-            new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
+        _httpClient.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
     }
 
-    /// <summary>
-    /// Clear authentication token
-    /// </summary>
     public void ClearAuthorizationToken()
     {
         _httpClient.DefaultRequestHeaders.Authorization = null;
     }
 
-    /// <summary>
-    /// POST login request
-    /// </summary>
     public async Task<ApiResponse<LoginResponse>> LoginAsync(string username, string password)
     {
         try
@@ -63,41 +97,32 @@ public class ApiClient
         catch (Exception ex)
         {
             _logger.LogError("Login failed", ex);
-            return new ApiResponse<LoginResponse>
-            {
-                Success = false,
-                Message = $"Lỗi đăng nhập: {ex.Message}"
-            };
+            return new ApiResponse<LoginResponse> { Success = false, Message = $"Login error: {ex.Message}" };
         }
     }
 
-    /// <summary>
-    /// POST register request
-    /// </summary>
     public async Task<ApiResponse<object>> RegisterAsync(
-        string username, string password, string fullName, 
-        string? email, string? phone, string roleName)
+        string username, string password, string fullName, string? email, string? phone, string roleName)
     {
         try
         {
+            _diagnosticLogger.Log($"[REGISTER_API_CLIENT] Preparing registration request for: {username}");
+            _diagnosticLogger.Log($"[REGISTER_API_CLIENT] Role: {roleName}, Email: {email}");
+
             var request = new { username, password, fullName, email, phone, roleName };
             var response = await _httpClient.PostAsJsonAsync("/api/auth/register", request);
+
+            _diagnosticLogger.Log($"[REGISTER_API_CLIENT] Response status: {response.StatusCode}");
             return await HandleResponse<object>(response);
         }
         catch (Exception ex)
         {
             _logger.LogError("Registration failed", ex);
-            return new ApiResponse<object>
-            {
-                Success = false,
-                Message = $"Lỗi đăng ký: {ex.Message}"
-            };
+            _diagnosticLogger.LogError($"[REGISTER_API_CLIENT] Registration error", ex);
+            return new ApiResponse<object> { Success = false, Message = $"Registration error: {ex.Message}" };
         }
     }
 
-    /// <summary>
-    /// GET all books
-    /// </summary>
     public async Task<ApiResponse<List<BookDto>>> GetBooksAsync(bool onlyAvailable = false)
     {
         try
@@ -108,83 +133,10 @@ public class ApiClient
         catch (Exception ex)
         {
             _logger.LogError("GetBooks failed", ex);
-            return new ApiResponse<List<BookDto>>
-            {
-                Success = false,
-                Message = $"Lỗi tải danh sách sách: {ex.Message}"
-            };
+            return new ApiResponse<List<BookDto>> { Success = false, Message = $"Error: {ex.Message}" };
         }
     }
 
-    /// <summary>
-    /// GET single book by ID
-    /// </summary>
-    public async Task<ApiResponse<BookDto>> GetBookByIdAsync(int bookId)
-    {
-        try
-        {
-            var response = await _httpClient.GetAsync($"/api/books/{bookId}");
-            return await HandleResponse<BookDto>(response);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError($"GetBookById {bookId} failed", ex);
-            return new ApiResponse<BookDto>
-            {
-                Success = false,
-                Message = $"Lỗi tải sách: {ex.Message}"
-            };
-        }
-    }
-
-    /// <summary>
-    /// POST new book (Librarian only)
-    /// </summary>
-    public async Task<ApiResponse<BookDto>> AddBookAsync(
-        string title, string author, string? category, int quantity)
-    {
-        try
-        {
-            var request = new { title, author, category, quantity };
-            var response = await _httpClient.PostAsJsonAsync("/api/books", request);
-            return await HandleResponse<BookDto>(response);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError("AddBook failed", ex);
-            return new ApiResponse<BookDto>
-            {
-                Success = false,
-                Message = $"Lỗi thêm sách: {ex.Message}"
-            };
-        }
-    }
-
-    /// <summary>
-    /// PUT update book stock
-    /// </summary>
-    public async Task<ApiResponse<object>> UpdateBookStockAsync(int bookId, int quantityChange)
-    {
-        try
-        {
-            var request = new { bookId, quantityChange };
-            var response = await _httpClient.PutAsJsonAsync($"/api/books/{bookId}/stock", request);
-            return await HandleResponse<object>(response);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError($"UpdateBookStock {bookId} failed", ex);
-            return new ApiResponse<object>
-            {
-                Success = false,
-                Message = $"Lỗi cập nhật kho: {ex.Message}"
-            };
-        }
-    }
-
-    /// <summary>
-    /// GET book statistics (Librarian/Admin only)
-    /// </summary>
     public async Task<ApiResponse<List<BookStatisticsDto>>> GetBookStatisticsAsync()
     {
         try
@@ -195,51 +147,26 @@ public class ApiClient
         catch (Exception ex)
         {
             _logger.LogError("GetBookStatistics failed", ex);
-            return new ApiResponse<List<BookStatisticsDto>>
-            {
-                Success = false,
-                Message = $"Lỗi tải thống kê: {ex.Message}"
-            };
+            return new ApiResponse<List<BookStatisticsDto>> { Success = false, Message = $"Error: {ex.Message}" };
         }
     }
 
-    /// <summary>
-    /// POST submit request
-    /// </summary>
-    public async Task<ApiResponse<int>> SubmitRequestAsync(
-        int? bookId, string requestType, string? description,
-        string? requestedTitle, string? requestedAuthor, string? requestedCategory,
-        int? requestedQuantity)
+    public async Task<ApiResponse<int>> SubmitRequestAsync(int? bookId, string requestType, string? description,
+        string? requestedTitle, string? requestedAuthor, string? requestedCategory, int? requestedQuantity)
     {
         try
         {
-            var request = new
-            {
-                bookId,
-                requestType,
-                description,
-                requestedTitle,
-                requestedAuthor,
-                requestedCategory,
-                requestedQuantity
-            };
+            var request = new { bookId, requestType, description, requestedTitle, requestedAuthor, requestedCategory, requestedQuantity };
             var response = await _httpClient.PostAsJsonAsync("/api/requests", request);
             return await HandleResponse<int>(response);
         }
         catch (Exception ex)
         {
             _logger.LogError("SubmitRequest failed", ex);
-            return new ApiResponse<int>
-            {
-                Success = false,
-                Message = $"Lỗi gửi yêu cầu: {ex.Message}"
-            };
+            return new ApiResponse<int> { Success = false, Message = $"Error: {ex.Message}" };
         }
     }
 
-    /// <summary>
-    /// GET user's requests
-    /// </summary>
     public async Task<ApiResponse<List<RequestDto>>> GetMyRequestsAsync(int? status = null)
     {
         try
@@ -251,62 +178,25 @@ public class ApiClient
         catch (Exception ex)
         {
             _logger.LogError("GetMyRequests failed", ex);
-            return new ApiResponse<List<RequestDto>>
-            {
-                Success = false,
-                Message = $"Lỗi tải yêu cầu: {ex.Message}"
-            };
+            return new ApiResponse<List<RequestDto>> { Success = false, Message = $"Error: {ex.Message}" };
         }
     }
 
-    /// <summary>
-    /// GET pending requests (Librarian/Admin only)
-    /// </summary>
     public async Task<ApiResponse<List<RequestDto>>> GetPendingRequestsAsync(string? requestType = null)
     {
         try
         {
-            var url = !string.IsNullOrEmpty(requestType) 
-                ? $"/api/requests/pending?requestType={requestType}" 
-                : "/api/requests/pending";
+            var url = !string.IsNullOrEmpty(requestType) ? $"/api/requests/pending?requestType={requestType}" : "/api/requests/pending";
             var response = await _httpClient.GetAsync(url);
             return await HandleResponse<List<RequestDto>>(response);
         }
         catch (Exception ex)
         {
             _logger.LogError("GetPendingRequests failed", ex);
-            return new ApiResponse<List<RequestDto>>
-            {
-                Success = false,
-                Message = $"Lỗi tải yêu cầu: {ex.Message}"
-            };
+            return new ApiResponse<List<RequestDto>> { Success = false, Message = $"Error: {ex.Message}" };
         }
     }
 
-    /// <summary>
-    /// GET single request by ID
-    /// </summary>
-    public async Task<ApiResponse<RequestDto>> GetRequestByIdAsync(int requestId)
-    {
-        try
-        {
-            var response = await _httpClient.GetAsync($"/api/requests/{requestId}");
-            return await HandleResponse<RequestDto>(response);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError($"GetRequestById {requestId} failed", ex);
-            return new ApiResponse<RequestDto>
-            {
-                Success = false,
-                Message = $"Lỗi tải yêu cầu: {ex.Message}"
-            };
-        }
-    }
-
-    /// <summary>
-    /// PUT approve request
-    /// </summary>
     public async Task<ApiResponse<object>> ApproveRequestAsync(int requestId)
     {
         try
@@ -317,18 +207,11 @@ public class ApiClient
         }
         catch (Exception ex)
         {
-            _logger.LogError($"ApproveRequest {requestId} failed", ex);
-            return new ApiResponse<object>
-            {
-                Success = false,
-                Message = $"Lỗi duyệt yêu cầu: {ex.Message}"
-            };
+            _logger.LogError($"ApproveRequest failed", ex);
+            return new ApiResponse<object> { Success = false, Message = $"Error: {ex.Message}" };
         }
     }
 
-    /// <summary>
-    /// PUT reject request
-    /// </summary>
     public async Task<ApiResponse<object>> RejectRequestAsync(int requestId, string? rejectReason = null)
     {
         try
@@ -339,32 +222,125 @@ public class ApiClient
         }
         catch (Exception ex)
         {
-            _logger.LogError($"RejectRequest {requestId} failed", ex);
-            return new ApiResponse<object>
-            {
-                Success = false,
-                Message = $"Lỗi từ chối yêu cầu: {ex.Message}"
-            };
+            _logger.LogError($"RejectRequest failed", ex);
+            return new ApiResponse<object> { Success = false, Message = $"Error: {ex.Message}" };
         }
     }
 
-    /// <summary>
-    /// Handle HTTP response and deserialize JSON
-    /// </summary>
+    // ADMIN ENDPOINTS
+    public async Task<ApiResponse<DashboardStatisticsDto>> GetDashboardStatisticsAsync()
+    {
+        try
+        {
+            var response = await _httpClient.GetAsync("/api/admin/statistics");
+            return await HandleResponse<DashboardStatisticsDto>(response);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError("GetDashboardStatistics failed", ex);
+            return new ApiResponse<DashboardStatisticsDto> { Success = false, Message = $"Error: {ex.Message}" };
+        }
+    }
+
+    public async Task<ApiResponse<List<AdminUserDto>>> GetAllUsersAsync()
+    {
+        try
+        {
+            var response = await _httpClient.GetAsync("/api/admin/users");
+            return await HandleResponse<List<AdminUserDto>>(response);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError("GetAllUsers failed", ex);
+            return new ApiResponse<List<AdminUserDto>> { Success = false, Message = $"Error: {ex.Message}" };
+        }
+    }
+
+    public async Task<ApiResponse<List<AdminUserDto>>> GetUsersByTypeAsync(string userType)
+    {
+        try
+        {
+            var response = await _httpClient.GetAsync($"/api/admin/users/by-type/{userType}");
+            return await HandleResponse<List<AdminUserDto>>(response);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError($"GetUsersByType failed", ex);
+            return new ApiResponse<List<AdminUserDto>> { Success = false, Message = $"Error: {ex.Message}" };
+        }
+    }
+
+    public async Task<ApiResponse<AdminUserDto>> GetUserByIdAsync(int userId)
+    {
+        try
+        {
+            var response = await _httpClient.GetAsync($"/api/admin/users/{userId}");
+            return await HandleResponse<AdminUserDto>(response);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError($"GetUserById failed", ex);
+            return new ApiResponse<AdminUserDto> { Success = false, Message = $"Error: {ex.Message}" };
+        }
+    }
+
+    public async Task<ApiResponse<object>> DeleteUserAsync(int userId)
+    {
+        try
+        {
+            var response = await _httpClient.DeleteAsync($"/api/admin/users/{userId}");
+            return await HandleResponse<object>(response);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError($"DeleteUser failed", ex);
+            return new ApiResponse<object> { Success = false, Message = $"Error: {ex.Message}" };
+        }
+    }
+
+    public async Task<ApiResponse<object>> ResetUserPasswordAsync(int userId, string newPassword)
+    {
+        try
+        {
+            var request = new { userID = userId, newPassword };
+            var response = await _httpClient.PutAsJsonAsync($"/api/admin/users/{userId}/password", request);
+            return await HandleResponse<object>(response);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError($"ResetUserPassword failed", ex);
+            return new ApiResponse<object> { Success = false, Message = $"Error: {ex.Message}" };
+        }
+    }
+
+    public async Task<ApiResponse<object>> UpdateUserAsync(int userId, UpdateUserDto updateDto)
+    {
+        try
+        {
+            var response = await _httpClient.PutAsJsonAsync($"/api/admin/users/{userId}", updateDto);
+            return await HandleResponse<object>(response);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError($"UpdateUser failed", ex);
+            return new ApiResponse<object> { Success = false, Message = $"Error: {ex.Message}" };
+        }
+    }
+
     private async Task<ApiResponse<T>> HandleResponse<T>(HttpResponseMessage response)
     {
         try
         {
             var content = await response.Content.ReadAsStringAsync();
 
+            _diagnosticLogger.Log($"[RESPONSE_HANDLER] Status: {response.StatusCode}");
+            _diagnosticLogger.Log($"[RESPONSE_HANDLER] Content-Type: {response.Content.Headers.ContentType}");
+            _diagnosticLogger.Log($"[RESPONSE_HANDLER] Content: {(content.Length > 200 ? content.Substring(0, 200) + "..." : content)}");
+
             if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
             {
                 AppConfig.ClearAuthentication();
-                return new ApiResponse<T>
-                {
-                    Success = false,
-                    Message = "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại."
-                };
+                return new ApiResponse<T> { Success = false, Message = "Session expired. Please login again." };
             }
 
             if (!response.IsSuccessStatusCode)
@@ -373,36 +349,98 @@ public class ApiClient
                 {
                     var errorResponse = JsonSerializer.Deserialize<ApiResponse<T>>(content);
                     if (errorResponse != null)
+                    {
+                        _diagnosticLogger.Log($"[RESPONSE_HANDLER] Error response parsed: {errorResponse.Message}");
                         return errorResponse;
+                    }
                 }
-                catch { }
-
-                return new ApiResponse<T>
+                catch (Exception parseEx)
                 {
-                    Success = false,
-                    Message = $"Lỗi server ({(int)response.StatusCode}): {content}"
-                };
+                    _diagnosticLogger.LogError($"[RESPONSE_HANDLER] Failed to parse error response", parseEx);
+                }
+                return new ApiResponse<T> { Success = false, Message = $"Server error ({(int)response.StatusCode}): {content}" };
             }
 
             var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
             var result = JsonSerializer.Deserialize<ApiResponse<T>>(content, options);
-            return result ?? new ApiResponse<T> { Success = false, Message = "Không thể xử lý phản hồi" };
+            if (result == null)
+            {
+                _diagnosticLogger.Log($"[RESPONSE_HANDLER] Deserialization returned null");
+                return new ApiResponse<T> { Success = false, Message = "Failed to parse response" };
+            }
+
+            _diagnosticLogger.Log($"[RESPONSE_HANDLER] Success - Message: {result.Message}");
+            return result;
         }
         catch (Exception ex)
         {
             _logger.LogError("HandleResponse error", ex);
+            _diagnosticLogger.LogError($"[RESPONSE_HANDLER] Exception", ex);
             throw;
         }
     }
 
-    public void Dispose()
+    public void Dispose() => _diagnosticLogger?.Dispose();
+}
+
+// ==================== DIAGNOSTIC LOGGER ====================
+public class DiagnosticLogger : IDisposable
+{
+    private readonly string _logFilePath;
+    private readonly object _lockObject = new object();
+
+    public string LogFilePath => _logFilePath;
+
+    public DiagnosticLogger(string filename)
     {
-        _httpClient?.Dispose();
+        try
+        {
+            var appDataPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "LibraryManagement");
+            if (!Directory.Exists(appDataPath)) Directory.CreateDirectory(appDataPath);
+            _logFilePath = Path.Combine(appDataPath, filename);
+        }
+        catch
+        {
+            _logFilePath = filename;
+        }
     }
+
+    public void Log(string message)
+    {
+        lock (_lockObject)
+        {
+            try
+            {
+                var timestamp = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff");
+                File.AppendAllText(_logFilePath, $"[{timestamp}] {message}\n");
+                Console.WriteLine($"[{timestamp}] {message}");
+            }
+            catch { }
+        }
+    }
+
+    public void LogError(string message, Exception? ex)
+    {
+        lock (_lockObject)
+        {
+            try
+            {
+                var timestamp = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff");
+                var logMsg = $"[{timestamp}] ERROR: {message}";
+                if (ex != null) logMsg += $"\n{ex}";
+                File.AppendAllText(_logFilePath, logMsg + "\n" + new string('=', 80) + "\n");
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.WriteLine(logMsg);
+                Console.ResetColor();
+            }
+            catch { }
+        }
+    }
+
+    public void Dispose() { }
 }
 
 // ==================== DTOs ====================
-
 public class ApiResponse<T>
 {
     public bool Success { get; set; }
@@ -474,12 +512,39 @@ public class RequestDto
     public int? OverdueDays { get; set; }
 }
 
-// ==================== Simple Logger ====================
+public class AdminUserDto
+{
+    public int UserID { get; set; }
+    public string Username { get; set; } = string.Empty;
+    public string FullName { get; set; } = string.Empty;
+    public string? Email { get; set; }
+    public string? Phone { get; set; }
+    public string? UserType { get; set; }
+    public string? RoleName { get; set; }
+}
 
+public class DashboardStatisticsDto
+{
+    public int TotalBooks { get; set; }
+    public int TotalUsers { get; set; }
+    public int BorrowedBooks { get; set; }
+    public int PendingRequests { get; set; }
+}
+
+public class UpdateUserDto
+{
+    public int UserID { get; set; }
+    public string? FullName { get; set; }
+    public string? Email { get; set; }
+    public string? Phone { get; set; }
+}
+
+// ==================== Logger ====================
 public interface ILogger
 {
     void LogError(string message, Exception? ex = null);
-    void LogInfo(string message);
+    void LogInformation(string message);
+    void LogWarning(string message);
 }
 
 public class ConsoleLogger : ILogger
@@ -488,15 +553,20 @@ public class ConsoleLogger : ILogger
     {
         Console.ForegroundColor = ConsoleColor.Red;
         Console.WriteLine($"[ERROR] {message}");
-        if (ex != null)
-            Console.WriteLine($"Details: {ex}");
         Console.ResetColor();
     }
 
-    public void LogInfo(string message)
+    public void LogInformation(string message)
     {
-        Console.ForegroundColor = ConsoleColor.Green;
+        Console.ForegroundColor = ConsoleColor.Cyan;
         Console.WriteLine($"[INFO] {message}");
+        Console.ResetColor();
+    }
+
+    public void LogWarning(string message)
+    {
+        Console.ForegroundColor = ConsoleColor.Yellow;
+        Console.WriteLine($"[WARNING] {message}");
         Console.ResetColor();
     }
 }

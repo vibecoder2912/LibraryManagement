@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using LibraryManagement.API.Data.Repositories;
 using LibraryManagement.API.DTOs;
 using LibraryManagement.API.Services;
@@ -23,11 +24,13 @@ public class AuthController : ControllerBase
         _logger = logger;
     }
 
+    [AllowAnonymous]
     [HttpPost("login")]
     public async Task<ActionResult<LoginResponse>> Login([FromBody] LoginRequest request)
     {
         if (string.IsNullOrWhiteSpace(request.Username) || string.IsNullOrWhiteSpace(request.Password))
         {
+            _logger.LogWarning("[AUTH_CONTROLLER] Login attempt with missing credentials");
             return BadRequest(new LoginResponse
             {
                 Success = false,
@@ -35,32 +38,40 @@ public class AuthController : ControllerBase
             });
         }
 
+        _logger.LogInformation("[AUTH_CONTROLLER] Login request received for user: {Username}", request.Username);
+
         var (success, user, errorMessage) = await _authRepository.LoginAsync(request.Username, request.Password);
 
         if (!success || user == null)
         {
+            _logger.LogWarning("[AUTH_CONTROLLER] Login failed for {Username}: {Message}", request.Username, errorMessage);
             return Unauthorized(new LoginResponse
             {
                 Success = false,
-                Message = errorMessage
+                Message = errorMessage ?? "Lỗi đăng nhập không xác định"
             });
         }
 
-        // Get user's role
-        var account = await _authRepository.GetUserByUsernameAsync(request.Username);
-        if (account?.Account?.Role == null)
+        // Get account with role information
+        _logger.LogDebug("[AUTH_CONTROLLER] Fetching account role for {Username}", request.Username);
+        var account = await _authRepository.GetAccountByUsernameAsync(request.Username);
+        if (account?.Role == null)
         {
+            _logger.LogError("[AUTH_CONTROLLER] Critical error: Role information missing for {Username}", request.Username);
             return StatusCode(StatusCodes.Status500InternalServerError, new LoginResponse
             {
                 Success = false,
-                Message = "Lỗi lấy thông tin vai trò"
+                Message = "Lỗi lấy thông tin vai trò. Vui lòng liên hệ quản trị viên."
             });
         }
 
         // Generate token
-        var token = _jwtTokenProvider.GenerateToken(user.UserID, user.Username, account.Account.Role.RoleName);
+        _logger.LogDebug("[AUTH_CONTROLLER] Generating JWT token for {Username} with role {Role}", 
+            request.Username, account.Role.RoleName);
+        var token = _jwtTokenProvider.GenerateToken(user.UserID, user.Username, account.Role.RoleName);
 
-        _logger.LogInformation("User {Username} logged in successfully", request.Username);
+        _logger.LogInformation("[AUTH_CONTROLLER] Login successful for {Username}. User ID: {UserId}, Role: {Role}", 
+            request.Username, user.UserID, account.Role.RoleName);
 
         return Ok(new LoginResponse
         {
@@ -75,34 +86,74 @@ public class AuthController : ControllerBase
                 Email = user.Email,
                 Phone = user.Phone,
                 UserType = user.UserType,
-                RoleName = account.Account.Role.RoleName
+                RoleName = account.Role.RoleName
             }
         });
     }
 
+    [AllowAnonymous]
     [HttpPost("register")]
-    public async Task<ActionResult<RegisterResponse>> Register([FromBody] RegisterRequest request)
+    public async Task<ActionResult<ApiResponse<RegisterResponse>>> Register([FromBody] RegisterRequest request)
     {
-        if (string.IsNullOrWhiteSpace(request.Username) || 
+        // Log incoming request for debugging
+        _logger.LogInformation("[REGISTER_CONTROLLER] Registration request received");
+        _logger.LogDebug("[REGISTER_CONTROLLER] Username: {Username}, FullName: {FullName}, Email: {Email}, Role: {Role}",
+            request?.Username, request?.FullName, request?.Email, request?.RoleName);
+
+        // Validate model state
+        if (!ModelState.IsValid)
+        {
+            var errors = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage).ToList();
+            var validationErrors = string.Join("; ", errors);
+            _logger.LogWarning("[REGISTER_CONTROLLER] Model validation failed: {Errors}", validationErrors);
+
+            return BadRequest(new ApiResponse<RegisterResponse>
+            {
+                Success = false,
+                Message = $"Validation error: {validationErrors}"
+            });
+        }
+
+        // Null check and additional validation
+        if (request == null || string.IsNullOrWhiteSpace(request.Username) || 
             string.IsNullOrWhiteSpace(request.Password) || 
             string.IsNullOrWhiteSpace(request.FullName) ||
             string.IsNullOrWhiteSpace(request.RoleName))
         {
-            return BadRequest(new RegisterResponse
+            _logger.LogWarning("[REGISTER_CONTROLLER] Missing required fields in registration request");
+            return BadRequest(new ApiResponse<RegisterResponse>
             {
                 Success = false,
-                Message = "Vui lòng điền đầy đủ thông tin bắt buộc"
+                Message = "Missing required fields: Username, Password, FullName, and RoleName are mandatory"
             });
         }
 
         if (request.Password.Length < 6)
         {
-            return BadRequest(new RegisterResponse
+            _logger.LogWarning("[REGISTER_CONTROLLER] Password too short for user {Username}", request.Username);
+            return BadRequest(new ApiResponse<RegisterResponse>
             {
                 Success = false,
-                Message = "Mật khẩu phải có ít nhất 6 ký tự"
+                Message = "Password must be at least 6 characters"
             });
         }
+
+        // Validate email format if provided
+        if (!string.IsNullOrWhiteSpace(request.Email))
+        {
+            var emailAttr = new System.ComponentModel.DataAnnotations.EmailAddressAttribute();
+            if (!emailAttr.IsValid(request.Email))
+            {
+                _logger.LogWarning("[REGISTER_CONTROLLER] Invalid email format: {Email}", request.Email);
+                return BadRequest(new ApiResponse<RegisterResponse>
+                {
+                    Success = false,
+                    Message = "Invalid email address format"
+                });
+            }
+        }
+
+        _logger.LogInformation("[REGISTER_CONTROLLER] Validation passed. Calling RegisterAsync for {Username}", request.Username);
 
         var (success, errorMessage) = await _authRepository.RegisterAsync(
             request.Username, request.Password, request.FullName,
@@ -110,22 +161,25 @@ public class AuthController : ControllerBase
 
         if (!success)
         {
-            return BadRequest(new RegisterResponse
+            _logger.LogWarning("[REGISTER_CONTROLLER] Registration failed for {Username}: {Error}", request.Username, errorMessage);
+            return BadRequest(new ApiResponse<RegisterResponse>
             {
                 Success = false,
-                Message = errorMessage
+                Message = errorMessage ?? "Registration failed. Please try again or contact administrator."
             });
         }
 
-        _logger.LogInformation("New user {Username} registered successfully", request.Username);
+        _logger.LogInformation("[REGISTER_CONTROLLER] Registration successful for {Username}", request.Username);
 
-        return Ok(new RegisterResponse
+        return Ok(new ApiResponse<RegisterResponse>
         {
             Success = true,
-            Message = "Đăng ký tài khoản thành công"
+            Message = "Account registered successfully. Please log in with your credentials.",
+            Data = new RegisterResponse { Success = true, Message = "Registered" }
         });
     }
 
+    [AllowAnonymous]
     [HttpGet("validate-token")]
     public ActionResult<ApiResponse<bool>> ValidateToken()
     {

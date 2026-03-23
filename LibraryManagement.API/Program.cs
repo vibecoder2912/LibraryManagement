@@ -5,18 +5,53 @@ using System.Text;
 using LibraryManagement.API.Data;
 using LibraryManagement.API.Data.Repositories;
 using LibraryManagement.API.Services;
+using Azure.Identity;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container
-builder.Services.AddDbContext<LibraryManagementDbContext>(options =>
+// 🔧 Resolve Connection String (Local vs Azure)
+string connectionString;
+if (builder.Environment.IsProduction())
 {
-    var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
-    
+    // Azure: Read from App Service Configuration / Environment Variables
+    connectionString = Environment.GetEnvironmentVariable("SQLAZURE_CONNECTIONSTRING") 
+        ?? builder.Configuration.GetConnectionString("DefaultConnection")
+        ?? throw new InvalidOperationException("Connection string not configured for production");
+    Console.WriteLine("[INIT] Using Azure connection string from environment variable");
+}
+else if (builder.Environment.IsDevelopment())
+{
+    // Local development
+    connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+        ?? throw new InvalidOperationException("Connection string not configured for development");
+    Console.WriteLine("[INIT] Using local development connection string");
+}
+else
+{
+    throw new InvalidOperationException("Unknown environment");
+}
+
+// Add services to the container
+// Register a TokenCredential for Azure AD authentication (DefaultAzureCredential will use
+// Visual Studio credentials when running locally and Managed Identity when running in Azure)
+builder.Services.AddSingleton<Azure.Core.TokenCredential>(_ => new DefaultAzureCredential());
+
+// Register a connection interceptor that will set the AccessToken on SqlConnection instances
+builder.Services.AddSingleton<LibraryManagement.API.Data.AzureSqlConnectionInterceptor>();
+
+builder.Services.AddDbContext<LibraryManagementDbContext>((serviceProvider, options) =>
+{
+    // Use a SqlConnection via connection string; AccessToken will be applied by the interceptor
     options.UseSqlServer(connectionString, sqlOptions =>
     {
         sqlOptions.MigrationsAssembly("LibraryManagement.API");
+        sqlOptions.CommandTimeout(30);
+        sqlOptions.EnableRetryOnFailure(maxRetryCount: 3, maxRetryDelay: TimeSpan.FromSeconds(5), errorNumbersToAdd: null);
     });
+
+    // Add the interceptor which injects Azure AD tokens into the SqlConnection before opening
+    var interceptor = serviceProvider.GetRequiredService<LibraryManagement.API.Data.AzureSqlConnectionInterceptor>();
+    options.AddInterceptors(interceptor);
 });
 
 // Register repositories
@@ -29,7 +64,12 @@ builder.Services.AddScoped<AdminRepository>();
 // Add JWT Authentication
 var jwtOptions = builder.Configuration.GetSection("Jwt");
 var secretKey = jwtOptions["SecretKey"];
-var key = Encoding.ASCII.GetBytes(secretKey ?? throw new InvalidOperationException("JWT secret key not configured"));
+if (string.IsNullOrEmpty(secretKey))
+{
+    throw new InvalidOperationException("JWT secret key not configured. Check appsettings.json Jwt:SecretKey");
+}
+
+var key = Encoding.ASCII.GetBytes(secretKey);
 
 builder.Services.AddAuthentication(options =>
 {
@@ -56,19 +96,36 @@ builder.Services.AddAuthorization();
 // Add custom services
 builder.Services.AddScoped<JwtTokenProvider>();
 
-// Add controllers with JSON serialization
+// Add logging
+builder.Services.AddLogging(config =>
+{
+    config.ClearProviders();
+    config.AddConsole();
+    if (builder.Environment.IsDevelopment())
+    {
+        config.AddDebug();
+        config.SetMinimumLevel(LogLevel.Debug);
+    }
+    else
+    {
+        config.SetMinimumLevel(LogLevel.Information);
+    }
+});
+
+// Add controllers with JSON serialization and UTF-8 support
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
     {
         options.JsonSerializerOptions.PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase;
         options.JsonSerializerOptions.WriteIndented = false;
+        options.JsonSerializerOptions.Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping; // Support Unicode
     });
 
 // Add Swagger/OpenAPI
 builder.Services.AddOpenApi();
 builder.Services.AddSwaggerGen();
 
-// Add CORS if needed
+// Add CORS
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAll", builder =>

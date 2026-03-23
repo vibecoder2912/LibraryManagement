@@ -25,14 +25,14 @@ namespace LibraryManagement
             logouttsmi.Click += (s, e) => RoleFormHelper.Logout(this);
 
             dgvAvailable.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvBorrowed.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvborrowed.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
 
             dgvAvailable.SelectionChanged += (s, e) =>
                 RoleFormHelper.PopulateDetailFromGrid(dgvAvailable, txtBookId, txtTitle, txtAuthor, txtCategory, txtBorrowDate, txtReturnDate, txtStatus);
-            dgvBorrowed.SelectionChanged += (s, e) =>
-                RoleFormHelper.PopulateDetailFromGrid(dgvBorrowed, txtBookId, txtTitle, txtAuthor, txtCategory, txtBorrowDate, txtReturnDate, txtStatus);
+            dgvborrowed.SelectionChanged += (s, e) =>
+                RoleFormHelper.PopulateDetailFromGrid(dgvborrowed, txtBookId, txtTitle, txtAuthor, txtCategory, txtBorrowDate, txtReturnDate, txtStatus);
 
-            dgvBorrowed.CellFormatting += (s, e) => RoleFormHelper.FormatBorrowedRow(dgvBorrowed, e);
+            dgvborrowed.CellFormatting += (s, e) => RoleFormHelper.FormatBorrowedRow(dgvborrowed, e);
 
             // Add Hi
         }
@@ -55,8 +55,8 @@ namespace LibraryManagement
                 this.Text = $"Sinh viên - {_username}";
 
                 RoleFormHelper.LoadAvailableBooks(dgvAvailable);
-                RoleFormHelper.LoadBorrowedBooks(dgvBorrowed, _userId);
-               
+                RoleFormHelper.LoadBorrowedBooks(dgvborrowed, _userId);
+
             }
             catch (Exception ex)
             {
@@ -105,8 +105,8 @@ namespace LibraryManagement
                 }
 
                 RoleFormHelper.LoadAvailableBooks(dgvAvailable);
-                RoleFormHelper.LoadBorrowedBooks(dgvBorrowed, _userId);
-              
+                RoleFormHelper.LoadBorrowedBooks(dgvborrowed, _userId);
+
             }
             catch (SqlException ex)
             {
@@ -117,82 +117,75 @@ namespace LibraryManagement
 
         private void BtnTra_Click(object? sender, EventArgs e)
         {
-            if (dgvBorrowed.SelectedRows.Count == 0)
+            if (dgvborrowed.SelectedRows.Count == 0)
             {
                 MessageBox.Show("Vui lòng chọn sách cần trả từ tab 'Sách đã mượn'.", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            var row = dgvBorrowed.SelectedRows[0];
-
-            int bookId = 0;
-            int quantity = 1;
+            var row = dgvborrowed.SelectedRows[0];
             int requestId = 0;
+            string bookTitle = "";
 
-            if (dgvBorrowed.Columns.Contains("BookID"))
-                bookId = Convert.ToInt32(row.Cells["BookID"].Value);
-            if (dgvBorrowed.Columns.Contains("RequestID"))
+            // Extract RequestID and BookTitle from grid
+            if (dgvborrowed.Columns.Contains("RequestID"))
                 requestId = Convert.ToInt32(row.Cells["RequestID"].Value);
-            if (dgvBorrowed.Columns.Contains("Số lượng YC"))
-                quantity = Convert.ToInt32(row.Cells["Số lượng YC"].Value);
-            else if (dgvBorrowed.Columns.Contains("Quantity"))
-                quantity = Convert.ToInt32(row.Cells["Quantity"].Value);
+            if (dgvborrowed.Columns.Contains("Title"))
+                bookTitle = row.Cells["Title"]?.Value?.ToString() ?? "Unknown";
 
-            if (bookId == 0 && requestId > 0)
+            if (requestId == 0)
             {
-                try
-                {
-                    using var connFetch = new SqlConnection(AppConfig.ConnectionString);
-                    connFetch.Open();
-                    using var cmdGetBook = new SqlCommand("SELECT BookID FROM Requests WHERE RequestID = @RequestID", connFetch);
-                    cmdGetBook.Parameters.AddWithValue("@RequestID", requestId);
-                    var res = cmdGetBook.ExecuteScalar();
-                    if (res != null && res != DBNull.Value)
-                        bookId = Convert.ToInt32(res);
-                }
-                catch { }
-            }
-
-            if (bookId == 0)
-            {
-                MessageBox.Show("Không tìm thấy thông tin sách cho mục này.", "Lỗi",
+                MessageBox.Show("Không tìm thấy mã yêu cầu cho mục này.", "Lỗi",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
+
+            // Confirm return
+            var result = MessageBox.Show(
+                $"Xác nhận trả sách: {bookTitle}?",
+                "Xác nhận",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (result != DialogResult.Yes)
+                return;
 
             try
             {
                 using var conn = new SqlConnection(AppConfig.ConnectionString);
                 conn.Open();
 
-                using var cmd = new SqlCommand("sp_SubmitRequest", conn);
+                using var cmd = new SqlCommand("sp_ReturnBook", conn);
                 cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.Add("@SenderID", SqlDbType.Int).Value = _userId;
-                cmd.Parameters.Add("@BookID", SqlDbType.Int).Value = bookId;
-                cmd.Parameters.Add("@RequestType", SqlDbType.NVarChar, 20).Value = "Tra";
-                cmd.Parameters.Add("@RequestedQuantity", SqlDbType.Int).Value = quantity;
+                cmd.Parameters.Add("@RequestID", SqlDbType.Int).Value = requestId;
 
                 using var reader = cmd.ExecuteReader();
                 if (reader.Read())
                 {
-                    string msg = reader["Message"]?.ToString() ?? "Thành công";
+                    string msg = reader["Message"]?.ToString() ?? "Sách đã được trả thành công!";
                     MessageBox.Show(msg, "Thành công",
                         MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
 
+                // Refresh both grids
                 RoleFormHelper.LoadAvailableBooks(dgvAvailable);
-                RoleFormHelper.LoadBorrowedBooks(dgvBorrowed, _userId);
-               
+                RoleFormHelper.LoadBorrowedBooks(dgvborrowed, _userId);
+
             }
             catch (SqlException ex)
             {
-                MessageBox.Show($"Lỗi gửi yêu cầu trả:\n{ex.Message}", "Lỗi",
+                MessageBox.Show($"Lỗi trả sách:\n{ex.Message}", "Lỗi",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Đã xảy ra lỗi:\n{ex.Message}", "Lỗi",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        
+
 
         private void đôiMâtKhâuToolStripMenuItem_Click(object sender, EventArgs e)
         {
@@ -218,6 +211,16 @@ namespace LibraryManagement
         }
 
         private void splitContainer2_SplitterMoved(object sender, SplitterEventArgs e)
+        {
+
+        }
+
+        private void button4_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnBorrow_Click_1(object sender, EventArgs e)
         {
 
         }

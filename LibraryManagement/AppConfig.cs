@@ -9,6 +9,7 @@ public static class AppConfig
     private static int _currentUserId;
     private static string? _currentUsername;
     private static string? _currentRoleName;
+    private static string? _cachedApiBaseUrl; // Cache to track what URL is being used
 
     static AppConfig()
     {
@@ -16,6 +17,59 @@ public static class AppConfig
             .SetBasePath(AppContext.BaseDirectory)
             .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
             .Build();
+
+        // Initialize and validate configuration on startup
+        InitializeAndValidateConfiguration();
+    }
+
+    /// <summary>
+    /// Initialize and validate all critical configuration on startup
+    /// </summary>
+    private static void InitializeAndValidateConfiguration()
+    {
+        try
+        {
+            var apiBaseUrl = _configuration["ApiSettings:BaseUrl"];
+            Console.WriteLine($"\n{'='*70}");
+            Console.WriteLine($"[CONFIG INIT] Configuration Loading:");
+            Console.WriteLine($"  - appsettings.json BaseUrl: {apiBaseUrl ?? "(null)"}");
+            Console.WriteLine($"  - AppContext.BaseDirectory: {AppContext.BaseDirectory}");
+            
+            if (string.IsNullOrWhiteSpace(apiBaseUrl))
+            {
+                Console.WriteLine($"  ⚠️  BaseUrl not found in config, using Azure production default");
+                apiBaseUrl = "https://library-mgmt-egc9fjebaydtfkby.southeastasia-01.azurewebsites.net";
+            }
+
+            // Validate URL format
+            if (!apiBaseUrl.StartsWith("https://") && !apiBaseUrl.StartsWith("http://localhost"))
+            {
+                Console.WriteLine($"  ❌ ERROR: Invalid URL format: {apiBaseUrl}");
+                Console.WriteLine($"  ✓  Must start with: https:// (for Azure) or http://localhost (for dev)");
+                throw new InvalidOperationException($"Invalid API URL: {apiBaseUrl}");
+            }
+
+            // Validate no port 80 in HTTPS URL
+            if (apiBaseUrl.Contains(":80") && apiBaseUrl.StartsWith("https://"))
+            {
+                Console.WriteLine($"  ❌ ERROR: HTTPS URL cannot use port 80: {apiBaseUrl}");
+                throw new InvalidOperationException($"HTTPS URL cannot use port 80");
+            }
+
+            // Normalize stored base URL: trim whitespace and remove any trailing slash
+            _cachedApiBaseUrl = apiBaseUrl.Trim().TrimEnd('/');
+            
+            Console.WriteLine($"  ✓  Final ApiBaseUrl: {_cachedApiBaseUrl}");
+            Console.WriteLine($"  ✓  ApiTimeout: {ApiTimeout}s");
+            Console.WriteLine($"  ✓  Configuration: VALID");
+            Console.WriteLine($"{'='*70}\n");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"  ❌ Configuration Error: {ex.Message}");
+            Console.WriteLine($"{'='*70}\n");
+            throw;
+        }
     }
 
     // Database Configuration (Legacy - kept for backward compatibility)
@@ -23,10 +77,34 @@ public static class AppConfig
         _configuration.GetConnectionString("DefaultConnection")
         ?? throw new InvalidOperationException("ConnectionString 'DefaultConnection' not found in appsettings.json");
 
-    // API Configuration
-    public static string ApiBaseUrl 
+    /// <summary>
+    /// API Base URL - with validation and debugging
+    /// </summary>
+    public static string ApiBaseUrl
     {
-        get => _configuration["ApiSettings:BaseUrl"] ?? "https://localhost:5001";
+        get
+        {
+            if (!string.IsNullOrWhiteSpace(_cachedApiBaseUrl))
+                return _cachedApiBaseUrl;
+
+            var baseUrl = _configuration["ApiSettings:BaseUrl"];
+            
+            if (string.IsNullOrWhiteSpace(baseUrl))
+            {
+                // Production default (Azure)
+                baseUrl = "https://library-mgmt-egc9fjebaydtfkby.southeastasia-01.azurewebsites.net";
+                Console.WriteLine($"[CONFIG] ApiBaseUrl not configured in appsettings.json, using Azure default: {baseUrl}");
+            }
+
+            // Final validation and normalization before returning
+            baseUrl = baseUrl.Trim();
+            if (!baseUrl.StartsWith("https://") && !baseUrl.StartsWith("http://localhost"))
+            {
+                throw new InvalidOperationException($"❌ CRITICAL: Invalid API URL: {baseUrl}\nMust be HTTPS (Azure) or HTTP://localhost (dev)");
+            }
+            _cachedApiBaseUrl = baseUrl.TrimEnd('/');
+            return baseUrl;
+        }
         set { }
     }
 

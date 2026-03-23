@@ -1,5 +1,7 @@
 using System.Data;
 using Microsoft.Data.SqlClient;
+using Azure.Identity;
+using Azure.Core;
 
 namespace LibraryManagement.Data;
 
@@ -7,7 +9,25 @@ public static class DatabaseHelper
 {
     public static SqlConnection CreateConnection()
     {
-        return new SqlConnection(AppConfig.ConnectionString);
+        var conn = new SqlConnection(AppConfig.ConnectionString);
+
+        // If connection string indicates Azure AD authentication, attempt to set AccessToken.
+        // When running locally, DefaultAzureCredential will pick up Visual Studio / Azure CLI credentials.
+        try
+        {
+            if (!string.IsNullOrWhiteSpace(AppConfig.ConnectionString) && AppConfig.ConnectionString.Contains("Active Directory", StringComparison.OrdinalIgnoreCase))
+            {
+                var cred = new DefaultAzureCredential();
+                var token = cred.GetToken(new TokenRequestContext(new[] { "https://database.windows.net/.default" }));
+                conn.AccessToken = token.Token;
+            }
+        }
+        catch
+        {
+            // If token acquisition fails locally, fall back to connection string behavior (will raise at open)
+        }
+
+        return conn;
     }
 
     public static DataTable ExecuteStoredProcedure(string spName, params SqlParameter[] parameters)

@@ -29,10 +29,12 @@ public class LibraryManagementDbContext : DbContext
         // Account configuration
         modelBuilder.Entity<Account>(entity =>
         {
-            entity.HasKey(e => e.Username);
-            entity.Property(e => e.Username).HasMaxLength(50).IsRequired();
-            entity.Property(e => e.Password).HasMaxLength(255).IsRequired();
+            entity.HasKey(e => e.AccountID);
+            entity.Property(e => e.Username).HasMaxLength(100).IsRequired();
+            entity.HasIndex(e => e.Username).IsUnique();
+            entity.Property(e => e.PasswordHash).IsRequired(); // BCrypt generates ~60 character hash
             entity.Property(e => e.Status).HasMaxLength(20).HasDefaultValue("Active");
+            entity.Property(e => e.CreatedDate).HasDefaultValueSql("GETUTCDATE()");
             entity.HasOne(e => e.Role).WithMany(r => r.Accounts).HasForeignKey(e => e.RoleID);
         });
 
@@ -40,12 +42,13 @@ public class LibraryManagementDbContext : DbContext
         modelBuilder.Entity<User>(entity =>
         {
             entity.HasKey(e => e.UserID);
-            entity.Property(e => e.FullName).HasMaxLength(100).IsRequired();
+            entity.Property(e => e.FullName).HasMaxLength(200).IsRequired();
             entity.Property(e => e.Email).HasMaxLength(100);
             entity.Property(e => e.Phone).HasMaxLength(20);
             entity.Property(e => e.UserType).HasMaxLength(20);
-            entity.Property(e => e.Username).HasMaxLength(50).IsRequired();
-            entity.HasOne(e => e.Account).WithOne(a => a.User).HasForeignKey<User>(e => e.Username);
+            entity.Property(e => e.Username).HasMaxLength(100).IsRequired();
+            entity.HasIndex(e => e.Username).IsUnique();
+            entity.HasOne(e => e.Account).WithOne(a => a.User).HasForeignKey<User>(e => e.Username).HasPrincipalKey<Account>(e => e.Username);
         });
 
         // Book configuration

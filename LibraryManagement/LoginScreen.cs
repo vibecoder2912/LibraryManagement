@@ -15,6 +15,15 @@ namespace LibraryManagement
         {
             InitializeComponent();
 
+            // === DIAGNOSTIC: Log startup configuration ===
+            Console.WriteLine($"\n{'='*70}");
+            Console.WriteLine($"[STARTUP] LibraryManagement WinForms Application");
+            Console.WriteLine($"  - AppConfig.ApiBaseUrl: {AppConfig.ApiBaseUrl}");
+            Console.WriteLine($"  - ApiTimeout: {AppConfig.ApiTimeout}s");
+            Console.WriteLine($"  - EnableLogging: {AppConfig.ApiLoggingEnabled}");
+            Console.WriteLine($"  - Log File: {Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "LibraryManagement", "LibraryManagement.log")}");
+            Console.WriteLine($"{'='*70}\n");
+
             // Thiết lập nút hiển thị với hình ảnh
             Revealbtn.Text = "";
             Revealbtn.Size = new Size(30, 30);
@@ -43,10 +52,10 @@ namespace LibraryManagement
             string username = usernametb.Text.Trim();
             string password = REMOVED;
 
-            // --- Xác thực đầu vào ---
+            // --- Validate input ---
             if (string.IsNullOrWhiteSpace(username))
             {
-                MessageBox.Show("Vui lòng nhập tên đăng nhập.", "Lỗi",
+                MessageBox.Show("Please enter your username.", "Input Error",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 usernametb.Focus();
                 return;
@@ -54,41 +63,63 @@ namespace LibraryManagement
 
             if (string.IsNullOrWhiteSpace(password))
             {
-                MessageBox.Show("Vui lòng nhập mật khẩu.", "Lỗi",
+                MessageBox.Show("Please enter your password.", "Input Error",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 passtb.Focus();
                 return;
             }
 
-            // --- Xác thực qua API ---
+            // --- Authenticate via API ---
+            Loginbtn.Enabled = false;
+            Loginbtn.Text = "Authenticating...";
+
             try
             {
-                Loginbtn.Enabled = false;
-                Loginbtn.Text = "Đang xác thực...";
+                Console.WriteLine($"\n{'='*60}");
+                Console.WriteLine($"[LOGIN] Starting login for user: {username}");
+                Console.WriteLine($"[LOGIN] API Base URL: {AppConfig.ApiBaseUrl}");
+                Console.WriteLine($"[LOGIN] Request Timeout: {AppConfig.ApiTimeout}s");
 
                 var apiClient = new Services.ApiClient();
                 var result = await apiClient.LoginAsync(username, password);
 
+                Console.WriteLine($"[LOGIN] API Response Success: {result.Success}");
+                Console.WriteLine($"[LOGIN] Response Message: {result.Message}");
+                Console.WriteLine($"{'='*60}\n");
+
                 if (!result.Success || result.Data == null)
                 {
-                    MessageBox.Show(result.Message, "Đăng nhập thất bại",
+                    // SHOW DETAILED ERROR TO USER
+                    var errorMsg = $"Login Failed\n\n" +
+                                   $"Error:\n{result.Message}\n\n" +
+                                   $"Troubleshooting:\n" +
+                                   $"1. Check username and password\n" +
+                                   $"2. Verify network connectivity\n" +
+                                   $"3. Check Azure App Service status\n" +
+                                   $"4. Look for diagnostic log in:\n" +
+                                   $"   {Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "LibraryManagement", "LibraryManagement.log")}";
+
+                    MessageBox.Show(errorMsg, "Login Failed",
                         MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
 
                 var loginResponse = result.Data;
-                
-                // Lưu token và thông tin người dùng vào AppConfig
+
+                // Save token and user info
                 AppConfig.JwtToken = loginResponse.Token;
                 AppConfig.CurrentUserId = loginResponse.User.UserID;
                 AppConfig.CurrentUsername = loginResponse.User.Username;
                 AppConfig.CurrentRoleName = loginResponse.User.RoleName;
 
-                // --- Đăng nhập thành công ---
-                MessageBox.Show("Đăng nhập thành công!", "Thành công",
+                Console.WriteLine($"[LOGIN] ✅ Login successful!");
+                Console.WriteLine($"[LOGIN] User ID: {loginResponse.User.UserID}, Role: {loginResponse.User.RoleName}");
+
+                // Login successful
+                MessageBox.Show("Login successful!", "Success",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                // Ẩn form đăng nhập và hiển thị form phù hợp dựa trên vai trò
+                // Hide login form and show role-specific form
                 this.Hide();
                 Form mainForm = loginResponse.User.RoleName switch
                 {
@@ -96,7 +127,7 @@ namespace LibraryManagement
                     "Lecturer" => new Lecturer(username),
                     "Librarian" => new Librarian(username),
                     "Admin" => new Admin(username),
-                    _ => throw new InvalidOperationException($"Không rõ người dùng: {loginResponse.User.RoleName}")
+                    _ => throw new InvalidOperationException($"Unknown role: {loginResponse.User.RoleName}")
                 };
                 mainForm.FormClosed += (s, args) =>
                 {
@@ -107,13 +138,17 @@ namespace LibraryManagement
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Lỗi đăng nhập:\n{ex.Message}", "Lỗi",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Console.WriteLine($"[LOGIN] ❌ UNHANDLED EXCEPTION: {ex.Message}");
+                Console.WriteLine($"[LOGIN] Stack Trace: {ex.StackTrace}");
+                
+                MessageBox.Show($"Login Error:\n\n{ex.Message}\n\n" +
+                               $"Please contact support if this persists.",
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             finally
             {
                 Loginbtn.Enabled = true;
-                Loginbtn.Text = "Đăng nhập";
+                Loginbtn.Text = "Login";
             }
         }
 

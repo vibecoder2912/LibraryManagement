@@ -76,39 +76,44 @@ namespace LibraryManagement
 
         public async void RegisterButton_Click(object sender, EventArgs e)
         {
-            // 1. Lấy giá trị
+            // 1. Get form values
             string username = usernametb.Text.Trim();
             string password = REMOVED;
             string confirmPassword = passtbagain.Text;
             string email = emailtb.Text.Trim();
-            string? role = rolecombo.SelectedItem?.ToString(); // "Sinh viên", "Giảng viên", "Thủ thư"
+            string? phone = null; // Phone is optional
+            string? role = rolecombo.SelectedItem?.ToString();
 
-            // 2. Xác thực
+            // 2. Validate inputs
             if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password) || string.IsNullOrWhiteSpace(email))
             {
-                MessageBox.Show("Vui lòng điền đầy đủ các trường bắt buộc (Tên đăng nhập, Mật khẩu, Email).", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Please fill all required fields (Username, Password, Email).", "Input Error", 
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             if (password != confirmPassword)
             {
-                MessageBox.Show("Mật khẩu nhập lại không khớp.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Passwords do not match.", "Input Error", 
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             if (password.Length < 6)
             {
-                MessageBox.Show("Mật khẩu phải có ít nhất 6 ký tự.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Password must be at least 6 characters.", "Input Error", 
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             if (string.IsNullOrEmpty(role))
             {
-                MessageBox.Show("Vui lòng chọn vai trò.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Please select a role.", "Input Error", 
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            // 3. Ánh xạ tên vai trò tiếng Việt sang RoleNames trong DB tiếng Anh
+            // 3. Map Vietnamese role names to English database names
             string dbRoleName = role switch
             {
                 "Sinh viên" => "Student",
@@ -117,35 +122,59 @@ namespace LibraryManagement
                 _ => "Student"
             };
 
-            // 4. Gọi API đăng ký
+            // 4. Call API to register (USING USERNAME AS FULLNAME - THIS IS INTENTIONAL)
+            var registerBtn = sender as Button;
             try
             {
-                var registerBtn = sender as Button;
                 if (registerBtn != null)
                 {
                     registerBtn.Enabled = false;
-                    registerBtn.Text = "Đang đăng ký...";
+                    registerBtn.Text = "Registering...";
                 }
 
+                Console.WriteLine($"\n{'='*60}");
+                Console.WriteLine($"[REGISTER] Starting registration for user: {username}");
+                Console.WriteLine($"[REGISTER] Email: {email}");
+                Console.WriteLine($"[REGISTER] Role: {dbRoleName}");
+                Console.WriteLine($"[REGISTER] FullName: {username}");
+
                 var apiClient = new Services.ApiClient();
-                var result = await apiClient.RegisterAsync(username, password, username, email, null, dbRoleName);
+                var result = await apiClient.RegisterAsync(username, password, username, email, phone, dbRoleName);
+
+                Console.WriteLine($"[REGISTER] API Response Success: {result.Success}");
+                Console.WriteLine($"[REGISTER] API Response Message: {result.Message}");
+                Console.WriteLine($"{'='*60}\n");
 
                 if (!result.Success)
                 {
-                    MessageBox.Show(result.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    // SHOW DETAILED ERROR TO USER
+                    var errorMsg = $"Registration Failed\n\n" +
+                                   $"Error:\n{result.Message}\n\n" +
+                                   $"Possible causes:\n" +
+                                   $"1. Username already exists\n" +
+                                   $"2. Invalid email format\n" +
+                                   $"3. Network connectivity issue\n" +
+                                   $"4. Server error - check logs";
+
+                    MessageBox.Show(errorMsg, "Registration Failed", 
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 
-                MessageBox.Show("Đăng ký thành công! Vui lòng đăng nhập.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Registration successful! Please login with your credentials.", "Success", 
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
                 OnRegistrationSuccess(username);
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Lỗi đăng ký: {ex.Message}", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Console.WriteLine($"[REGISTER] ❌ EXCEPTION: {ex.Message}");
+                Console.WriteLine($"[REGISTER] ❌ STACK TRACE: {ex.StackTrace}");
+                MessageBox.Show($"Registration Error:\n\n{ex.Message}\n\n" +
+                               $"Please check your network connection and try again.",
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             finally
             {
-                var registerBtn = sender as Button;
                 if (registerBtn != null)
                 {
                     registerBtn.Enabled = true;

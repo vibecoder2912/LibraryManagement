@@ -35,10 +35,112 @@
             đôiMâtKhâuToolStripMenuItem = new ToolStripMenuItem();
             panel1 = new Panel();
             tabPage4 = new TabPage();
+            splitContainer3 = new SplitContainer();
+            tableLayoutPanel6 = new TableLayoutPanel();
+            panel11 = new Panel();
+            comboBox1 = new ComboBox();
+            label14 = new Label();
+            dataGridView2 = new DataGridView();
+            panel12 = new Panel();
+            comboBox2 = new ComboBox();
+            label15 = new Label();
+            panel13 = new Panel();
+            panel17 = new Panel();
+            button7 = new Button();
+            textBox2 = new TextBox();
+            label16 = new Label();
+            tableLayoutPanel10 = new TableLayoutPanel();
+            textBox38 = new TextBox();
+            label50 = new Label();
+            textBox18 = new TextBox();
+            label37 = new Label();
+            textBox19 = new TextBox();
+            label38 = new Label();
+            textBox20 = new TextBox();
+            label39 = new Label();
+            textBox21 = new TextBox();
+            label40 = new Label();
+            textBox22 = new TextBox();
+            label41 = new Label();
+            textBox23 = new TextBox();
+            label42 = new Label();
+            textBox24 = new TextBox();
+            label43 = new Label();
+            textBox25 = new TextBox();
+            label47 = new Label();
+            textBox26 = new TextBox();
+            label48 = new Label();
+            label49 = new Label();
+            textBox27 = new TextBox();
             tabPage3 = new TabPage();
+            splitContainer2 = new SplitContainer();
+            tableLayoutPanel9 = new TableLayoutPanel();
+            panel8 = new Panel();
+            comboBox3 = new ComboBox();
+            label18 = new Label();
+            dataGridView3 = new DataGridView();
+            panel9 = new Panel();
+            comboBox4 = new ComboBox();
+            label19 = new Label();
+            panel10 = new Panel();
+            panel15 = new Panel();
+            button6 = new Button();
+            textBox3 = new TextBox();
+            label20 = new Label();
+            tableLayoutPanel7 = new TableLayoutPanel();
+            textBox6 = new TextBox();
+            label17 = new Label();
+            textBox8 = new TextBox();
+            label24 = new Label();
+            textBox9 = new TextBox();
+            label25 = new Label();
+            textBox10 = new TextBox();
+            label26 = new Label();
+            tableLayoutPanel8 = new TableLayoutPanel();
+            button3 = new Button();
+            textBox12 = new TextBox();
+            label28 = new Label();
+            textBox13 = new TextBox();
+            label29 = new Label();
+            textBox14 = new TextBox();
+            label30 = new Label();
+            textBox15 = new TextBox();
+            label31 = new Label();
+            textBox16 = new TextBox();
+            label32 = new Label();
+            label33 = new Label();
+            textBox17 = new TextBox();
             tabPage2 = new TabPage();
+            splitContainer4 = new SplitContainer();
+            tableLayoutPanel3 = new TableLayoutPanel();
+            panel5 = new Panel();
+            cb = new ComboBox();
+            label11 = new Label();
+            dgvBorrowed = new DataGridView();
+            panel6 = new Panel();
+            cbtacgia2 = new ComboBox();
+            label12 = new Label();
+            panel7 = new Panel();
+            panel14 = new Panel();
+            button5 = new Button();
+            textBox1 = new TextBox();
+            label13 = new Label();
+            tableLayoutPanel4 = new TableLayoutPanel();
+            tableLayoutPanel14 = new TableLayoutPanel();
+            button2 = new Button();
+            button1 = new Button();
+            button11 = new Button();
+            textBox7 = new TextBox();
+            label51 = new Label();
+            textBox30 = new TextBox();
+            label52 = new Label();
+            label57 = new Label();
+            textBox36 = new TextBox();
+            label58 = new Label();
+            label59 = new Label();
+            textBox37 = new TextBox();
+            numericUpDown1 = new NumericUpDown();
             tabPage1 = new TabPage();
-            tabControl1 = new TabControl();
             splitContainer1 = new SplitContainer();
             tableLayoutPanel2 = new TableLayoutPanel();
             panel2 = new Panel();
@@ -77,127 +179,34 @@
             txtTitle = new TextBox();
             label1 = new Label();
             txtBookId = new TextBox();
-            splitContainer4 = new SplitContainer();
-            tableLayoutPanel3 = new TableLayoutPanel();
-            panel5 = new Panel();
-            cb = new ComboBox();
-            label11 = new Label();
-            dgvBorrowed = new DataGridView();
-            panel6 = new Panel();
-            cbtacgia2 = new ComboBox();
-            label12 = new Label();
-            panel7 = new Panel();
-            panel14 = new Panel();
-            button5 = new Button();
-            textBox1 = new TextBox();
-            label13 = new Label();
-            tableLayoutPanel4 = new TableLayoutPanel();
-            tableLayoutPanel14 = new TableLayoutPanel();
-            button2 = new Button();
-            button1 = new Button();
-            button11 = new Button();
-            textBox7 = new TextBox();
-            label51 = new Label();
-            textBox30 = new TextBox();
-            label52 = new Label();
-            label57 = new Label();
-            textBox36 = new TextBox();
-            label58 = new Label();
-            label59 = new Label();
-            textBox37 = new TextBox();
-            numericUpDown1 = new NumericUpDown();
-            splitContainer3 = new SplitContainer();
-            tableLayoutPanel6 = new TableLayoutPanel();
-            panel11 = new Panel();
-            comboBox1 = new ComboBox();
-            label14 = new Label();
-            dataGridView2 = new DataGridView();
-            panel12 = new Panel();
-            comboBox2 = new ComboBox();
-            label15 = new Label();
-            panel13 = new Panel();
-            panel17 = new Panel();
-            button7 = new Button();
-            textBox2 = new TextBox();
-            label16 = new Label();
-            tableLayoutPanel10 = new TableLayoutPanel();
-            textBox38 = new TextBox();
-            label50 = new Label();
-            textBox18 = new TextBox();
-            label37 = new Label();
-            textBox19 = new TextBox();
-            label38 = new Label();
-            textBox20 = new TextBox();
-            label39 = new Label();
-            textBox21 = new TextBox();
-            label40 = new Label();
-            textBox22 = new TextBox();
-            label41 = new Label();
-            textBox23 = new TextBox();
-            label42 = new Label();
-            textBox24 = new TextBox();
-            label43 = new Label();
-            textBox25 = new TextBox();
-            label47 = new Label();
-            textBox26 = new TextBox();
-            label48 = new Label();
-            label49 = new Label();
-            textBox27 = new TextBox();
-            splitContainer2 = new SplitContainer();
-            tableLayoutPanel9 = new TableLayoutPanel();
-            panel8 = new Panel();
-            comboBox3 = new ComboBox();
-            label18 = new Label();
-            dataGridView3 = new DataGridView();
-            panel9 = new Panel();
-            comboBox4 = new ComboBox();
-            label19 = new Label();
-            panel10 = new Panel();
-            panel15 = new Panel();
-            button6 = new Button();
-            textBox3 = new TextBox();
-            label20 = new Label();
-            tableLayoutPanel7 = new TableLayoutPanel();
-            textBox6 = new TextBox();
-            label17 = new Label();
-            textBox8 = new TextBox();
-            label24 = new Label();
-            textBox9 = new TextBox();
-            label25 = new Label();
-            textBox10 = new TextBox();
-            label26 = new Label();
-            tableLayoutPanel8 = new TableLayoutPanel();
-            button3 = new Button();
-            textBox12 = new TextBox();
-            label28 = new Label();
-            textBox13 = new TextBox();
-            label29 = new Label();
-            textBox14 = new TextBox();
-            label30 = new Label();
-            textBox15 = new TextBox();
-            label31 = new Label();
-            textBox16 = new TextBox();
-            label32 = new Label();
-            label33 = new Label();
-            textBox17 = new TextBox();
+            tabControl1 = new TabControl();
             menuStrip1.SuspendLayout();
             tabPage4.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)splitContainer3).BeginInit();
+            splitContainer3.Panel1.SuspendLayout();
+            splitContainer3.Panel2.SuspendLayout();
+            splitContainer3.SuspendLayout();
+            tableLayoutPanel6.SuspendLayout();
+            panel11.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dataGridView2).BeginInit();
+            panel12.SuspendLayout();
+            panel13.SuspendLayout();
+            panel17.SuspendLayout();
+            tableLayoutPanel10.SuspendLayout();
             tabPage3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)splitContainer2).BeginInit();
+            splitContainer2.Panel1.SuspendLayout();
+            splitContainer2.Panel2.SuspendLayout();
+            splitContainer2.SuspendLayout();
+            tableLayoutPanel9.SuspendLayout();
+            panel8.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dataGridView3).BeginInit();
+            panel9.SuspendLayout();
+            panel10.SuspendLayout();
+            panel15.SuspendLayout();
+            tableLayoutPanel7.SuspendLayout();
+            tableLayoutPanel8.SuspendLayout();
             tabPage2.SuspendLayout();
-            tabPage1.SuspendLayout();
-            tabControl1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
-            splitContainer1.Panel1.SuspendLayout();
-            splitContainer1.Panel2.SuspendLayout();
-            splitContainer1.SuspendLayout();
-            tableLayoutPanel2.SuspendLayout();
-            panel2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
-            panel3.SuspendLayout();
-            panel4.SuspendLayout();
-            panel16.SuspendLayout();
-            tableLayoutPanel1.SuspendLayout();
-            tableLayoutPanel5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)splitContainer4).BeginInit();
             splitContainer4.Panel1.SuspendLayout();
             splitContainer4.Panel2.SuspendLayout();
@@ -211,35 +220,26 @@
             tableLayoutPanel4.SuspendLayout();
             tableLayoutPanel14.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numericUpDown1).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)splitContainer3).BeginInit();
-            splitContainer3.Panel1.SuspendLayout();
-            splitContainer3.Panel2.SuspendLayout();
-            splitContainer3.SuspendLayout();
-            tableLayoutPanel6.SuspendLayout();
-            panel11.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView2).BeginInit();
-            panel12.SuspendLayout();
-            panel13.SuspendLayout();
-            panel17.SuspendLayout();
-            tableLayoutPanel10.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)splitContainer2).BeginInit();
-            splitContainer2.Panel1.SuspendLayout();
-            splitContainer2.Panel2.SuspendLayout();
-            splitContainer2.SuspendLayout();
-            tableLayoutPanel9.SuspendLayout();
-            panel8.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView3).BeginInit();
-            panel9.SuspendLayout();
-            panel10.SuspendLayout();
-            panel15.SuspendLayout();
-            tableLayoutPanel7.SuspendLayout();
-            tableLayoutPanel8.SuspendLayout();
+            tabPage1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
+            splitContainer1.Panel1.SuspendLayout();
+            splitContainer1.Panel2.SuspendLayout();
+            splitContainer1.SuspendLayout();
+            tableLayoutPanel2.SuspendLayout();
+            panel2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            panel3.SuspendLayout();
+            panel4.SuspendLayout();
+            panel16.SuspendLayout();
+            tableLayoutPanel1.SuspendLayout();
+            tableLayoutPanel5.SuspendLayout();
+            tabControl1.SuspendLayout();
             SuspendLayout();
             // 
             // logouttsmi
             // 
             logouttsmi.Name = "logouttsmi";
-            logouttsmi.Size = new Size(145, 22);
+            logouttsmi.Size = new Size(181, 26);
             logouttsmi.Text = "Ðang xuâ´t";
             // 
             // menuStrip1
@@ -248,7 +248,8 @@
             menuStrip1.Items.AddRange(new ToolStripItem[] { toolStripMenuItem1 });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(943, 24);
+            menuStrip1.Padding = new Padding(7, 3, 0, 3);
+            menuStrip1.Size = new Size(1078, 30);
             menuStrip1.TabIndex = 6;
             menuStrip1.Text = "menuStrip1";
             // 
@@ -256,833 +257,42 @@
             // 
             toolStripMenuItem1.DropDownItems.AddRange(new ToolStripItem[] { logouttsmi, đôiMâtKhâuToolStripMenuItem });
             toolStripMenuItem1.Name = "toolStripMenuItem1";
-            toolStripMenuItem1.Size = new Size(42, 20);
+            toolStripMenuItem1.Size = new Size(52, 24);
             toolStripMenuItem1.Text = "help";
             // 
             // đôiMâtKhâuToolStripMenuItem
             // 
             đôiMâtKhâuToolStripMenuItem.Name = "đôiMâtKhâuToolStripMenuItem";
-            đôiMâtKhâuToolStripMenuItem.Size = new Size(145, 22);
+            đôiMâtKhâuToolStripMenuItem.Size = new Size(181, 26);
             đôiMâtKhâuToolStripMenuItem.Text = "Đổi mật khẩu";
             đôiMâtKhâuToolStripMenuItem.Click += đôiMâtKhâuToolStripMenuItem_Click;
             // 
             // panel1
             // 
             panel1.Dock = DockStyle.Fill;
-            panel1.Location = new Point(0, 24);
+            panel1.Location = new Point(0, 30);
+            panel1.Margin = new Padding(3, 4, 3, 4);
             panel1.Name = "panel1";
-            panel1.Size = new Size(943, 426);
+            panel1.Size = new Size(1078, 570);
             panel1.TabIndex = 7;
             // 
             // tabPage4
             // 
             tabPage4.Controls.Add(splitContainer3);
-            tabPage4.Location = new Point(4, 24);
+            tabPage4.Location = new Point(4, 29);
+            tabPage4.Margin = new Padding(3, 4, 3, 4);
             tabPage4.Name = "tabPage4";
-            tabPage4.Padding = new Padding(3);
-            tabPage4.Size = new Size(935, 398);
+            tabPage4.Padding = new Padding(3, 4, 3, 4);
+            tabPage4.Size = new Size(1070, 537);
             tabPage4.TabIndex = 3;
             tabPage4.Text = "Lịch sử mượn trả";
             tabPage4.UseVisualStyleBackColor = true;
             // 
-            // tabPage3
-            // 
-            tabPage3.Controls.Add(splitContainer2);
-            tabPage3.Location = new Point(4, 24);
-            tabPage3.Name = "tabPage3";
-            tabPage3.Padding = new Padding(3);
-            tabPage3.Size = new Size(935, 398);
-            tabPage3.TabIndex = 2;
-            tabPage3.Text = "Quản lý mượn trả";
-            tabPage3.UseVisualStyleBackColor = true;
-            // 
-            // tabPage2
-            // 
-            tabPage2.Controls.Add(splitContainer4);
-            tabPage2.Location = new Point(4, 24);
-            tabPage2.Name = "tabPage2";
-            tabPage2.Padding = new Padding(3);
-            tabPage2.Size = new Size(935, 398);
-            tabPage2.TabIndex = 1;
-            tabPage2.Text = "Quản lý sách";
-            tabPage2.UseVisualStyleBackColor = true;
-            // 
-            // tabPage1
-            // 
-            tabPage1.Controls.Add(splitContainer1);
-            tabPage1.Location = new Point(4, 24);
-            tabPage1.Name = "tabPage1";
-            tabPage1.Padding = new Padding(3);
-            tabPage1.Size = new Size(935, 398);
-            tabPage1.TabIndex = 0;
-            tabPage1.Text = "Duyệt yêu cầu";
-            tabPage1.UseVisualStyleBackColor = true;
-            // 
-            // tabControl1
-            // 
-            tabControl1.Controls.Add(tabPage1);
-            tabControl1.Controls.Add(tabPage2);
-            tabControl1.Controls.Add(tabPage3);
-            tabControl1.Controls.Add(tabPage4);
-            tabControl1.Dock = DockStyle.Fill;
-            tabControl1.Location = new Point(0, 24);
-            tabControl1.Name = "tabControl1";
-            tabControl1.SelectedIndex = 0;
-            tabControl1.Size = new Size(943, 426);
-            tabControl1.TabIndex = 0;
-            // 
-            // splitContainer1
-            // 
-            splitContainer1.Dock = DockStyle.Fill;
-            splitContainer1.Location = new Point(3, 3);
-            splitContainer1.Name = "splitContainer1";
-            // 
-            // splitContainer1.Panel1
-            // 
-            splitContainer1.Panel1.Controls.Add(tableLayoutPanel2);
-            // 
-            // splitContainer1.Panel2
-            // 
-            splitContainer1.Panel2.Controls.Add(tableLayoutPanel1);
-            splitContainer1.Size = new Size(929, 392);
-            splitContainer1.SplitterDistance = 334;
-            splitContainer1.TabIndex = 26;
-            // 
-            // tableLayoutPanel2
-            // 
-            tableLayoutPanel2.ColumnCount = 1;
-            tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            tableLayoutPanel2.Controls.Add(panel2, 0, 2);
-            tableLayoutPanel2.Controls.Add(dataGridView1, 0, 3);
-            tableLayoutPanel2.Controls.Add(panel3, 0, 1);
-            tableLayoutPanel2.Controls.Add(panel4, 0, 0);
-            tableLayoutPanel2.Dock = DockStyle.Fill;
-            tableLayoutPanel2.Location = new Point(0, 0);
-            tableLayoutPanel2.Name = "tableLayoutPanel2";
-            tableLayoutPanel2.RowCount = 4;
-            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 7.908163F));
-            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 8.163265F));
-            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 8.163265F));
-            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 75.5102F));
-            tableLayoutPanel2.Size = new Size(334, 392);
-            tableLayoutPanel2.TabIndex = 6;
-            // 
-            // panel2
-            // 
-            panel2.Controls.Add(comboBox10);
-            panel2.Controls.Add(label8);
-            panel2.Dock = DockStyle.Fill;
-            panel2.Location = new Point(3, 66);
-            panel2.Name = "panel2";
-            panel2.Size = new Size(328, 26);
-            panel2.TabIndex = 5;
-            // 
-            // comboBox10
-            // 
-            comboBox10.Dock = DockStyle.Right;
-            comboBox10.FormattingEnabled = true;
-            comboBox10.Location = new Point(71, 0);
-            comboBox10.Name = "comboBox10";
-            comboBox10.Size = new Size(257, 23);
-            comboBox10.TabIndex = 1;
-            // 
-            // label8
-            // 
-            label8.AutoSize = true;
-            label8.Dock = DockStyle.Left;
-            label8.Location = new Point(0, 0);
-            label8.Name = "label8";
-            label8.Size = new Size(73, 15);
-            label8.TabIndex = 0;
-            label8.Text = "Loại yêu cầu";
-            // 
-            // dataGridView1
-            // 
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Dock = DockStyle.Fill;
-            dataGridView1.Location = new Point(3, 98);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.ReadOnly = true;
-            dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(328, 291);
-            dataGridView1.TabIndex = 2;
-            // 
-            // panel3
-            // 
-            panel3.Controls.Add(comboBox11);
-            panel3.Controls.Add(label9);
-            panel3.Dock = DockStyle.Fill;
-            panel3.Location = new Point(3, 34);
-            panel3.Name = "panel3";
-            panel3.Size = new Size(328, 26);
-            panel3.TabIndex = 4;
-            // 
-            // comboBox11
-            // 
-            comboBox11.Dock = DockStyle.Right;
-            comboBox11.FormattingEnabled = true;
-            comboBox11.Location = new Point(71, 0);
-            comboBox11.Name = "comboBox11";
-            comboBox11.Size = new Size(257, 23);
-            comboBox11.TabIndex = 1;
-            // 
-            // label9
-            // 
-            label9.AutoSize = true;
-            label9.Dock = DockStyle.Left;
-            label9.Location = new Point(0, 0);
-            label9.Name = "label9";
-            label9.Size = new Size(40, 15);
-            label9.TabIndex = 0;
-            label9.Text = "Vai trò";
-            // 
-            // panel4
-            // 
-            panel4.Controls.Add(panel16);
-            panel4.Dock = DockStyle.Fill;
-            panel4.Location = new Point(3, 3);
-            panel4.Name = "panel4";
-            panel4.Size = new Size(328, 25);
-            panel4.TabIndex = 0;
-            // 
-            // panel16
-            // 
-            panel16.Controls.Add(button4);
-            panel16.Controls.Add(textBox28);
-            panel16.Controls.Add(label10);
-            panel16.Dock = DockStyle.Fill;
-            panel16.Location = new Point(0, 0);
-            panel16.Name = "panel16";
-            panel16.Size = new Size(328, 25);
-            panel16.TabIndex = 1;
-            // 
-            // button4
-            // 
-            button4.Dock = DockStyle.Right;
-            button4.Location = new Point(253, 0);
-            button4.Name = "button4";
-            button4.Size = new Size(75, 25);
-            button4.TabIndex = 2;
-            button4.Text = "Tìm";
-            button4.UseVisualStyleBackColor = true;
-            // 
-            // textBox28
-            // 
-            textBox28.Dock = DockStyle.Left;
-            textBox28.Location = new Point(0, 0);
-            textBox28.Name = "textBox28";
-            textBox28.Size = new Size(260, 23);
-            textBox28.TabIndex = 1;
-            // 
-            // label10
-            // 
-            label10.AutoSize = true;
-            label10.Dock = DockStyle.Left;
-            label10.Location = new Point(0, 0);
-            label10.Name = "label10";
-            label10.Size = new Size(0, 15);
-            label10.TabIndex = 0;
-            // 
-            // tableLayoutPanel1
-            // 
-            tableLayoutPanel1.ColumnCount = 2;
-            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 14.66667F));
-            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 85.3333359F));
-            tableLayoutPanel1.Controls.Add(label2, 0, 3);
-            tableLayoutPanel1.Controls.Add(label3, 0, 4);
-            tableLayoutPanel1.Controls.Add(label4, 0, 5);
-            tableLayoutPanel1.Controls.Add(label5, 0, 6);
-            tableLayoutPanel1.Controls.Add(label6, 0, 7);
-            tableLayoutPanel1.Controls.Add(txtlyc, 1, 8);
-            tableLayoutPanel1.Controls.Add(label23, 0, 8);
-            tableLayoutPanel1.Controls.Add(txtmnyc, 1, 1);
-            tableLayoutPanel1.Controls.Add(label22, 0, 1);
-            tableLayoutPanel1.Controls.Add(txttnyc, 1, 0);
-            tableLayoutPanel1.Controls.Add(label21, 0, 0);
-            tableLayoutPanel1.Controls.Add(txtStatus, 1, 9);
-            tableLayoutPanel1.Controls.Add(tableLayoutPanel5, 1, 10);
-            tableLayoutPanel1.Controls.Add(label7, 0, 9);
-            tableLayoutPanel1.Controls.Add(txtReturnDate, 1, 7);
-            tableLayoutPanel1.Controls.Add(txtBorrowDate, 1, 6);
-            tableLayoutPanel1.Controls.Add(txtCategory, 1, 5);
-            tableLayoutPanel1.Controls.Add(txtAuthor, 1, 4);
-            tableLayoutPanel1.Controls.Add(txtTitle, 1, 3);
-            tableLayoutPanel1.Controls.Add(label1, 0, 2);
-            tableLayoutPanel1.Controls.Add(txtBookId, 1, 2);
-            tableLayoutPanel1.Dock = DockStyle.Fill;
-            tableLayoutPanel1.Location = new Point(0, 0);
-            tableLayoutPanel1.Name = "tableLayoutPanel1";
-            tableLayoutPanel1.RowCount = 11;
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 9.090909F));
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 9.090909F));
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 9.090909F));
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 9.090909F));
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 9.090909F));
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 9.090909F));
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 9.090909F));
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 9.090909F));
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 9.090909F));
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 9.090909F));
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 9.090909F));
-            tableLayoutPanel1.Size = new Size(591, 392);
-            tableLayoutPanel1.TabIndex = 24;
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Dock = DockStyle.Fill;
-            label2.Location = new Point(3, 105);
-            label2.Name = "label2";
-            label2.Size = new Size(80, 35);
-            label2.TabIndex = 33;
-            label2.Text = "Mã sách";
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Dock = DockStyle.Fill;
-            label3.Location = new Point(3, 140);
-            label3.Name = "label3";
-            label3.Size = new Size(80, 35);
-            label3.TabIndex = 32;
-            label3.Text = "Tên sách";
-            // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Dock = DockStyle.Fill;
-            label4.Location = new Point(3, 175);
-            label4.Name = "label4";
-            label4.Size = new Size(80, 35);
-            label4.TabIndex = 31;
-            label4.Text = "Tác giả";
-            // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Dock = DockStyle.Fill;
-            label5.Location = new Point(3, 210);
-            label5.Name = "label5";
-            label5.Size = new Size(80, 35);
-            label5.TabIndex = 30;
-            label5.Text = "Loại sách";
-            // 
-            // label6
-            // 
-            label6.AutoSize = true;
-            label6.Dock = DockStyle.Fill;
-            label6.Location = new Point(3, 245);
-            label6.Name = "label6";
-            label6.Size = new Size(80, 35);
-            label6.TabIndex = 29;
-            label6.Text = "Ngày yêu cầu";
-            // 
-            // txtlyc
-            // 
-            txtlyc.Dock = DockStyle.Fill;
-            txtlyc.Location = new Point(89, 283);
-            txtlyc.Name = "txtlyc";
-            txtlyc.ReadOnly = true;
-            txtlyc.Size = new Size(499, 23);
-            txtlyc.TabIndex = 28;
-            // 
-            // label23
-            // 
-            label23.AutoSize = true;
-            label23.Dock = DockStyle.Fill;
-            label23.Location = new Point(3, 280);
-            label23.Name = "label23";
-            label23.Size = new Size(80, 35);
-            label23.TabIndex = 27;
-            label23.Text = "Loại yêu cầu";
-            // 
-            // txtmnyc
-            // 
-            txtmnyc.Dock = DockStyle.Fill;
-            txtmnyc.Location = new Point(89, 38);
-            txtmnyc.Name = "txtmnyc";
-            txtmnyc.ReadOnly = true;
-            txtmnyc.Size = new Size(499, 23);
-            txtmnyc.TabIndex = 26;
-            // 
-            // label22
-            // 
-            label22.AutoSize = true;
-            label22.Dock = DockStyle.Fill;
-            label22.Location = new Point(3, 35);
-            label22.Name = "label22";
-            label22.Size = new Size(80, 35);
-            label22.TabIndex = 25;
-            label22.Text = "Tên người yêu cầu";
-            // 
-            // txttnyc
-            // 
-            txttnyc.Dock = DockStyle.Fill;
-            txttnyc.Location = new Point(89, 3);
-            txttnyc.Name = "txttnyc";
-            txttnyc.ReadOnly = true;
-            txttnyc.Size = new Size(499, 23);
-            txttnyc.TabIndex = 24;
-            // 
-            // label21
-            // 
-            label21.AutoSize = true;
-            label21.Dock = DockStyle.Fill;
-            label21.Location = new Point(3, 0);
-            label21.Name = "label21";
-            label21.Size = new Size(80, 35);
-            label21.TabIndex = 23;
-            label21.Text = "Mã người yêu cầu";
-            // 
-            // txtStatus
-            // 
-            txtStatus.Dock = DockStyle.Fill;
-            txtStatus.Location = new Point(89, 318);
-            txtStatus.Name = "txtStatus";
-            txtStatus.ReadOnly = true;
-            txtStatus.Size = new Size(499, 23);
-            txtStatus.TabIndex = 19;
-            // 
-            // tableLayoutPanel5
-            // 
-            tableLayoutPanel5.ColumnCount = 2;
-            tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
-            tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
-            tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 20F));
-            tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 20F));
-            tableLayoutPanel5.Controls.Add(btnReject, 1, 0);
-            tableLayoutPanel5.Controls.Add(btnApprove, 0, 0);
-            tableLayoutPanel5.Dock = DockStyle.Right;
-            tableLayoutPanel5.Location = new Point(414, 353);
-            tableLayoutPanel5.Name = "tableLayoutPanel5";
-            tableLayoutPanel5.RowCount = 1;
-            tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tableLayoutPanel5.Size = new Size(174, 36);
-            tableLayoutPanel5.TabIndex = 22;
-            // 
-            // btnReject
-            // 
-            btnReject.Dock = DockStyle.Fill;
-            btnReject.Location = new Point(90, 3);
-            btnReject.Name = "btnReject";
-            btnReject.Size = new Size(81, 30);
-            btnReject.TabIndex = 1;
-            btnReject.Text = "Từ chối";
-            btnReject.UseVisualStyleBackColor = true;
-            // 
-            // btnApprove
-            // 
-            btnApprove.Dock = DockStyle.Fill;
-            btnApprove.Location = new Point(3, 3);
-            btnApprove.Name = "btnApprove";
-            btnApprove.Size = new Size(81, 30);
-            btnApprove.TabIndex = 0;
-            btnApprove.Text = "Duyệt";
-            btnApprove.UseVisualStyleBackColor = true;
-            // 
-            // label7
-            // 
-            label7.AutoSize = true;
-            label7.Dock = DockStyle.Fill;
-            label7.Location = new Point(3, 315);
-            label7.Name = "label7";
-            label7.Size = new Size(80, 35);
-            label7.TabIndex = 18;
-            label7.Text = "Số lượng";
-            // 
-            // txtReturnDate
-            // 
-            txtReturnDate.Dock = DockStyle.Fill;
-            txtReturnDate.Location = new Point(89, 248);
-            txtReturnDate.Name = "txtReturnDate";
-            txtReturnDate.ReadOnly = true;
-            txtReturnDate.Size = new Size(499, 23);
-            txtReturnDate.TabIndex = 11;
-            // 
-            // txtBorrowDate
-            // 
-            txtBorrowDate.Dock = DockStyle.Fill;
-            txtBorrowDate.Location = new Point(89, 213);
-            txtBorrowDate.Name = "txtBorrowDate";
-            txtBorrowDate.ReadOnly = true;
-            txtBorrowDate.Size = new Size(499, 23);
-            txtBorrowDate.TabIndex = 9;
-            // 
-            // txtCategory
-            // 
-            txtCategory.Dock = DockStyle.Fill;
-            txtCategory.Location = new Point(89, 178);
-            txtCategory.Name = "txtCategory";
-            txtCategory.ReadOnly = true;
-            txtCategory.Size = new Size(499, 23);
-            txtCategory.TabIndex = 7;
-            // 
-            // txtAuthor
-            // 
-            txtAuthor.Dock = DockStyle.Fill;
-            txtAuthor.Location = new Point(89, 143);
-            txtAuthor.Name = "txtAuthor";
-            txtAuthor.ReadOnly = true;
-            txtAuthor.Size = new Size(499, 23);
-            txtAuthor.TabIndex = 5;
-            // 
-            // txtTitle
-            // 
-            txtTitle.Dock = DockStyle.Fill;
-            txtTitle.Location = new Point(89, 108);
-            txtTitle.Name = "txtTitle";
-            txtTitle.ReadOnly = true;
-            txtTitle.Size = new Size(499, 23);
-            txtTitle.TabIndex = 3;
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Dock = DockStyle.Fill;
-            label1.Location = new Point(3, 70);
-            label1.Name = "label1";
-            label1.Size = new Size(80, 35);
-            label1.TabIndex = 0;
-            label1.Text = "Vai trò";
-            // 
-            // txtBookId
-            // 
-            txtBookId.Dock = DockStyle.Fill;
-            txtBookId.Location = new Point(89, 73);
-            txtBookId.Name = "txtBookId";
-            txtBookId.ReadOnly = true;
-            txtBookId.Size = new Size(499, 23);
-            txtBookId.TabIndex = 1;
-            // 
-            // splitContainer4
-            // 
-            splitContainer4.Dock = DockStyle.Fill;
-            splitContainer4.Location = new Point(3, 3);
-            splitContainer4.Name = "splitContainer4";
-            // 
-            // splitContainer4.Panel1
-            // 
-            splitContainer4.Panel1.Controls.Add(tableLayoutPanel3);
-            // 
-            // splitContainer4.Panel2
-            // 
-            splitContainer4.Panel2.Controls.Add(tableLayoutPanel4);
-            splitContainer4.Size = new Size(929, 392);
-            splitContainer4.SplitterDistance = 345;
-            splitContainer4.TabIndex = 1;
-            // 
-            // tableLayoutPanel3
-            // 
-            tableLayoutPanel3.ColumnCount = 1;
-            tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            tableLayoutPanel3.Controls.Add(panel5, 0, 2);
-            tableLayoutPanel3.Controls.Add(dgvBorrowed, 0, 3);
-            tableLayoutPanel3.Controls.Add(panel6, 0, 1);
-            tableLayoutPanel3.Controls.Add(panel7, 0, 0);
-            tableLayoutPanel3.Dock = DockStyle.Fill;
-            tableLayoutPanel3.Location = new Point(0, 0);
-            tableLayoutPanel3.Name = "tableLayoutPanel3";
-            tableLayoutPanel3.RowCount = 4;
-            tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 7.908163F));
-            tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 8.163265F));
-            tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 8.163265F));
-            tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 75.5102F));
-            tableLayoutPanel3.Size = new Size(345, 392);
-            tableLayoutPanel3.TabIndex = 6;
-            // 
-            // panel5
-            // 
-            panel5.Controls.Add(cb);
-            panel5.Controls.Add(label11);
-            panel5.Dock = DockStyle.Fill;
-            panel5.Location = new Point(3, 66);
-            panel5.Name = "panel5";
-            panel5.Size = new Size(339, 26);
-            panel5.TabIndex = 5;
-            // 
-            // cb
-            // 
-            cb.Dock = DockStyle.Right;
-            cb.FormattingEnabled = true;
-            cb.Location = new Point(95, 0);
-            cb.Name = "cb";
-            cb.Size = new Size(244, 23);
-            cb.TabIndex = 1;
-            // 
-            // label11
-            // 
-            label11.AutoSize = true;
-            label11.Dock = DockStyle.Left;
-            label11.Location = new Point(0, 0);
-            label11.Name = "label11";
-            label11.Size = new Size(56, 15);
-            label11.TabIndex = 0;
-            label11.Text = "Loại sách";
-            // 
-            // dgvBorrowed
-            // 
-            dgvBorrowed.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvBorrowed.Dock = DockStyle.Fill;
-            dgvBorrowed.Location = new Point(3, 98);
-            dgvBorrowed.Name = "dgvBorrowed";
-            dgvBorrowed.ReadOnly = true;
-            dgvBorrowed.RowHeadersWidth = 51;
-            dgvBorrowed.Size = new Size(339, 291);
-            dgvBorrowed.TabIndex = 2;
-            // 
-            // panel6
-            // 
-            panel6.Controls.Add(cbtacgia2);
-            panel6.Controls.Add(label12);
-            panel6.Dock = DockStyle.Fill;
-            panel6.Location = new Point(3, 34);
-            panel6.Name = "panel6";
-            panel6.Size = new Size(339, 26);
-            panel6.TabIndex = 4;
-            // 
-            // cbtacgia2
-            // 
-            cbtacgia2.Dock = DockStyle.Right;
-            cbtacgia2.FormattingEnabled = true;
-            cbtacgia2.Location = new Point(95, 0);
-            cbtacgia2.Name = "cbtacgia2";
-            cbtacgia2.Size = new Size(244, 23);
-            cbtacgia2.TabIndex = 1;
-            // 
-            // label12
-            // 
-            label12.AutoSize = true;
-            label12.Dock = DockStyle.Left;
-            label12.Location = new Point(0, 0);
-            label12.Name = "label12";
-            label12.Size = new Size(43, 15);
-            label12.TabIndex = 0;
-            label12.Text = "Tác giả";
-            // 
-            // panel7
-            // 
-            panel7.Controls.Add(panel14);
-            panel7.Dock = DockStyle.Fill;
-            panel7.Location = new Point(3, 3);
-            panel7.Name = "panel7";
-            panel7.Size = new Size(339, 25);
-            panel7.TabIndex = 0;
-            // 
-            // panel14
-            // 
-            panel14.Controls.Add(button5);
-            panel14.Controls.Add(textBox1);
-            panel14.Controls.Add(label13);
-            panel14.Dock = DockStyle.Fill;
-            panel14.Location = new Point(0, 0);
-            panel14.Name = "panel14";
-            panel14.Size = new Size(339, 25);
-            panel14.TabIndex = 1;
-            // 
-            // button5
-            // 
-            button5.Dock = DockStyle.Right;
-            button5.Location = new Point(264, 0);
-            button5.Name = "button5";
-            button5.Size = new Size(75, 25);
-            button5.TabIndex = 2;
-            button5.Text = "Tìm";
-            button5.UseVisualStyleBackColor = true;
-            // 
-            // textBox1
-            // 
-            textBox1.Dock = DockStyle.Left;
-            textBox1.Location = new Point(0, 0);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(260, 23);
-            textBox1.TabIndex = 1;
-            // 
-            // label13
-            // 
-            label13.AutoSize = true;
-            label13.Dock = DockStyle.Left;
-            label13.Location = new Point(0, 0);
-            label13.Name = "label13";
-            label13.Size = new Size(0, 15);
-            label13.TabIndex = 0;
-            // 
-            // tableLayoutPanel4
-            // 
-            tableLayoutPanel4.ColumnCount = 2;
-            tableLayoutPanel4.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 14.6666689F));
-            tableLayoutPanel4.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 85.3333359F));
-            tableLayoutPanel4.Controls.Add(tableLayoutPanel14, 1, 5);
-            tableLayoutPanel4.Controls.Add(textBox7, 1, 1);
-            tableLayoutPanel4.Controls.Add(label51, 0, 1);
-            tableLayoutPanel4.Controls.Add(textBox30, 1, 0);
-            tableLayoutPanel4.Controls.Add(label52, 0, 0);
-            tableLayoutPanel4.Controls.Add(label57, 0, 4);
-            tableLayoutPanel4.Controls.Add(textBox36, 1, 3);
-            tableLayoutPanel4.Controls.Add(label58, 0, 3);
-            tableLayoutPanel4.Controls.Add(label59, 0, 2);
-            tableLayoutPanel4.Controls.Add(textBox37, 1, 2);
-            tableLayoutPanel4.Controls.Add(numericUpDown1, 1, 4);
-            tableLayoutPanel4.Dock = DockStyle.Fill;
-            tableLayoutPanel4.Location = new Point(0, 0);
-            tableLayoutPanel4.Name = "tableLayoutPanel4";
-            tableLayoutPanel4.RowCount = 6;
-            tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Percent, 16.666666F));
-            tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Percent, 16.666666F));
-            tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Percent, 16.666666F));
-            tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Percent, 16.666666F));
-            tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Percent, 16.666666F));
-            tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Percent, 16.666666F));
-            tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            tableLayoutPanel4.Size = new Size(580, 392);
-            tableLayoutPanel4.TabIndex = 26;
-            // 
-            // tableLayoutPanel14
-            // 
-            tableLayoutPanel14.ColumnCount = 3;
-            tableLayoutPanel14.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
-            tableLayoutPanel14.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
-            tableLayoutPanel14.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
-            tableLayoutPanel14.Controls.Add(button2, 2, 0);
-            tableLayoutPanel14.Controls.Add(button1, 1, 0);
-            tableLayoutPanel14.Controls.Add(button11, 0, 0);
-            tableLayoutPanel14.Dock = DockStyle.Right;
-            tableLayoutPanel14.Location = new Point(373, 328);
-            tableLayoutPanel14.Name = "tableLayoutPanel14";
-            tableLayoutPanel14.RowCount = 1;
-            tableLayoutPanel14.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tableLayoutPanel14.Size = new Size(204, 61);
-            tableLayoutPanel14.TabIndex = 28;
-            // 
-            // button2
-            // 
-            button2.Dock = DockStyle.Fill;
-            button2.Location = new Point(137, 3);
-            button2.Name = "button2";
-            button2.Size = new Size(64, 55);
-            button2.TabIndex = 5;
-            button2.Text = "Xoá";
-            button2.UseVisualStyleBackColor = true;
-            // 
-            // button1
-            // 
-            button1.Dock = DockStyle.Fill;
-            button1.Location = new Point(70, 3);
-            button1.Name = "button1";
-            button1.Size = new Size(61, 55);
-            button1.TabIndex = 4;
-            button1.Text = "Cập nhật";
-            button1.UseVisualStyleBackColor = true;
-            // 
-            // button11
-            // 
-            button11.Dock = DockStyle.Fill;
-            button11.Location = new Point(3, 3);
-            button11.Name = "button11";
-            button11.Size = new Size(61, 55);
-            button11.TabIndex = 3;
-            button11.Text = "Thêm";
-            button11.UseVisualStyleBackColor = true;
-            // 
-            // textBox7
-            // 
-            textBox7.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
-            textBox7.AutoCompleteSource = AutoCompleteSource.CustomSource;
-            textBox7.Dock = DockStyle.Fill;
-            textBox7.Location = new Point(88, 68);
-            textBox7.Name = "textBox7";
-            textBox7.Size = new Size(489, 23);
-            textBox7.TabIndex = 26;
-            // 
-            // label51
-            // 
-            label51.AutoSize = true;
-            label51.Dock = DockStyle.Fill;
-            label51.Location = new Point(3, 65);
-            label51.Name = "label51";
-            label51.Size = new Size(79, 65);
-            label51.TabIndex = 25;
-            label51.Text = "Tên sách";
-            // 
-            // textBox30
-            // 
-            textBox30.Dock = DockStyle.Fill;
-            textBox30.Location = new Point(88, 3);
-            textBox30.Name = "textBox30";
-            textBox30.Size = new Size(489, 23);
-            textBox30.TabIndex = 24;
-            // 
-            // label52
-            // 
-            label52.AutoSize = true;
-            label52.Dock = DockStyle.Fill;
-            label52.Location = new Point(3, 0);
-            label52.Name = "label52";
-            label52.Size = new Size(79, 65);
-            label52.TabIndex = 23;
-            label52.Text = "Mã sách";
-            // 
-            // label57
-            // 
-            label57.AutoSize = true;
-            label57.Dock = DockStyle.Fill;
-            label57.Location = new Point(3, 260);
-            label57.Name = "label57";
-            label57.Size = new Size(79, 65);
-            label57.TabIndex = 4;
-            label57.Text = "Số lượng";
-            // 
-            // textBox36
-            // 
-            textBox36.Dock = DockStyle.Fill;
-            textBox36.Location = new Point(88, 198);
-            textBox36.Name = "textBox36";
-            textBox36.Size = new Size(489, 23);
-            textBox36.TabIndex = 3;
-            // 
-            // label58
-            // 
-            label58.AutoSize = true;
-            label58.Dock = DockStyle.Fill;
-            label58.Location = new Point(3, 195);
-            label58.Name = "label58";
-            label58.Size = new Size(79, 65);
-            label58.TabIndex = 2;
-            label58.Text = "Loại sách";
-            // 
-            // label59
-            // 
-            label59.AutoSize = true;
-            label59.Dock = DockStyle.Fill;
-            label59.Location = new Point(3, 130);
-            label59.Name = "label59";
-            label59.Size = new Size(79, 65);
-            label59.TabIndex = 0;
-            label59.Text = "Tác giả";
-            // 
-            // textBox37
-            // 
-            textBox37.Dock = DockStyle.Fill;
-            textBox37.Location = new Point(88, 133);
-            textBox37.Name = "textBox37";
-            textBox37.Size = new Size(489, 23);
-            textBox37.TabIndex = 1;
-            // 
-            // numericUpDown1
-            // 
-            numericUpDown1.Dock = DockStyle.Fill;
-            numericUpDown1.Location = new Point(88, 263);
-            numericUpDown1.Name = "numericUpDown1";
-            numericUpDown1.Size = new Size(489, 23);
-            numericUpDown1.TabIndex = 29;
-            // 
             // splitContainer3
             // 
             splitContainer3.Dock = DockStyle.Fill;
-            splitContainer3.Location = new Point(3, 3);
+            splitContainer3.Location = new Point(3, 4);
+            splitContainer3.Margin = new Padding(3, 4, 3, 4);
             splitContainer3.Name = "splitContainer3";
             // 
             // splitContainer3.Panel1
@@ -1092,8 +302,9 @@
             // splitContainer3.Panel2
             // 
             splitContainer3.Panel2.Controls.Add(tableLayoutPanel10);
-            splitContainer3.Size = new Size(929, 392);
-            splitContainer3.SplitterDistance = 338;
+            splitContainer3.Size = new Size(1064, 529);
+            splitContainer3.SplitterDistance = 387;
+            splitContainer3.SplitterWidth = 5;
             splitContainer3.TabIndex = 31;
             // 
             // tableLayoutPanel6
@@ -1106,13 +317,14 @@
             tableLayoutPanel6.Controls.Add(panel13, 0, 0);
             tableLayoutPanel6.Dock = DockStyle.Fill;
             tableLayoutPanel6.Location = new Point(0, 0);
+            tableLayoutPanel6.Margin = new Padding(3, 4, 3, 4);
             tableLayoutPanel6.Name = "tableLayoutPanel6";
             tableLayoutPanel6.RowCount = 4;
             tableLayoutPanel6.RowStyles.Add(new RowStyle(SizeType.Percent, 7.908163F));
             tableLayoutPanel6.RowStyles.Add(new RowStyle(SizeType.Percent, 8.163265F));
             tableLayoutPanel6.RowStyles.Add(new RowStyle(SizeType.Percent, 8.163265F));
             tableLayoutPanel6.RowStyles.Add(new RowStyle(SizeType.Percent, 75.5102F));
-            tableLayoutPanel6.Size = new Size(338, 392);
+            tableLayoutPanel6.Size = new Size(387, 529);
             tableLayoutPanel6.TabIndex = 7;
             // 
             // panel11
@@ -1120,18 +332,20 @@
             panel11.Controls.Add(comboBox1);
             panel11.Controls.Add(label14);
             panel11.Dock = DockStyle.Fill;
-            panel11.Location = new Point(3, 66);
+            panel11.Location = new Point(3, 88);
+            panel11.Margin = new Padding(3, 4, 3, 4);
             panel11.Name = "panel11";
-            panel11.Size = new Size(332, 26);
+            panel11.Size = new Size(381, 35);
             panel11.TabIndex = 5;
             // 
             // comboBox1
             // 
             comboBox1.Dock = DockStyle.Right;
             comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(75, 0);
+            comboBox1.Location = new Point(88, 0);
+            comboBox1.Margin = new Padding(3, 4, 3, 4);
             comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(257, 23);
+            comboBox1.Size = new Size(293, 28);
             comboBox1.TabIndex = 1;
             // 
             // label14
@@ -1140,7 +354,7 @@
             label14.Dock = DockStyle.Left;
             label14.Location = new Point(0, 0);
             label14.Name = "label14";
-            label14.Size = new Size(56, 15);
+            label14.Size = new Size(70, 20);
             label14.TabIndex = 0;
             label14.Text = "Loại sách";
             // 
@@ -1148,11 +362,12 @@
             // 
             dataGridView2.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView2.Dock = DockStyle.Fill;
-            dataGridView2.Location = new Point(3, 98);
+            dataGridView2.Location = new Point(3, 131);
+            dataGridView2.Margin = new Padding(3, 4, 3, 4);
             dataGridView2.Name = "dataGridView2";
             dataGridView2.ReadOnly = true;
             dataGridView2.RowHeadersWidth = 51;
-            dataGridView2.Size = new Size(332, 291);
+            dataGridView2.Size = new Size(381, 394);
             dataGridView2.TabIndex = 2;
             // 
             // panel12
@@ -1160,18 +375,20 @@
             panel12.Controls.Add(comboBox2);
             panel12.Controls.Add(label15);
             panel12.Dock = DockStyle.Fill;
-            panel12.Location = new Point(3, 34);
+            panel12.Location = new Point(3, 45);
+            panel12.Margin = new Padding(3, 4, 3, 4);
             panel12.Name = "panel12";
-            panel12.Size = new Size(332, 26);
+            panel12.Size = new Size(381, 35);
             panel12.TabIndex = 4;
             // 
             // comboBox2
             // 
             comboBox2.Dock = DockStyle.Right;
             comboBox2.FormattingEnabled = true;
-            comboBox2.Location = new Point(75, 0);
+            comboBox2.Location = new Point(88, 0);
+            comboBox2.Margin = new Padding(3, 4, 3, 4);
             comboBox2.Name = "comboBox2";
-            comboBox2.Size = new Size(257, 23);
+            comboBox2.Size = new Size(293, 28);
             comboBox2.TabIndex = 1;
             // 
             // label15
@@ -1180,7 +397,7 @@
             label15.Dock = DockStyle.Left;
             label15.Location = new Point(0, 0);
             label15.Name = "label15";
-            label15.Size = new Size(40, 15);
+            label15.Size = new Size(52, 20);
             label15.TabIndex = 0;
             label15.Text = "Vai trò";
             // 
@@ -1188,9 +405,10 @@
             // 
             panel13.Controls.Add(panel17);
             panel13.Dock = DockStyle.Fill;
-            panel13.Location = new Point(3, 3);
+            panel13.Location = new Point(3, 4);
+            panel13.Margin = new Padding(3, 4, 3, 4);
             panel13.Name = "panel13";
-            panel13.Size = new Size(332, 25);
+            panel13.Size = new Size(381, 33);
             panel13.TabIndex = 0;
             // 
             // panel17
@@ -1200,16 +418,18 @@
             panel17.Controls.Add(label16);
             panel17.Dock = DockStyle.Fill;
             panel17.Location = new Point(0, 0);
+            panel17.Margin = new Padding(3, 4, 3, 4);
             panel17.Name = "panel17";
-            panel17.Size = new Size(332, 25);
+            panel17.Size = new Size(381, 33);
             panel17.TabIndex = 1;
             // 
             // button7
             // 
             button7.Dock = DockStyle.Right;
-            button7.Location = new Point(257, 0);
+            button7.Location = new Point(295, 0);
+            button7.Margin = new Padding(3, 4, 3, 4);
             button7.Name = "button7";
-            button7.Size = new Size(75, 25);
+            button7.Size = new Size(86, 33);
             button7.TabIndex = 2;
             button7.Text = "Tìm";
             button7.UseVisualStyleBackColor = true;
@@ -1218,8 +438,9 @@
             // 
             textBox2.Dock = DockStyle.Left;
             textBox2.Location = new Point(0, 0);
+            textBox2.Margin = new Padding(3, 4, 3, 4);
             textBox2.Name = "textBox2";
-            textBox2.Size = new Size(260, 23);
+            textBox2.Size = new Size(297, 27);
             textBox2.TabIndex = 1;
             // 
             // label16
@@ -1228,7 +449,7 @@
             label16.Dock = DockStyle.Left;
             label16.Location = new Point(0, 0);
             label16.Name = "label16";
-            label16.Size = new Size(0, 15);
+            label16.Size = new Size(0, 20);
             label16.TabIndex = 0;
             // 
             // tableLayoutPanel10
@@ -1260,6 +481,7 @@
             tableLayoutPanel10.Controls.Add(textBox27, 1, 3);
             tableLayoutPanel10.Dock = DockStyle.Fill;
             tableLayoutPanel10.Location = new Point(0, 0);
+            tableLayoutPanel10.Margin = new Padding(3, 4, 3, 4);
             tableLayoutPanel10.Name = "tableLayoutPanel10";
             tableLayoutPanel10.RowCount = 11;
             tableLayoutPanel10.RowStyles.Add(new RowStyle(SizeType.Percent, 9.090909F));
@@ -1273,73 +495,77 @@
             tableLayoutPanel10.RowStyles.Add(new RowStyle(SizeType.Percent, 9.090909F));
             tableLayoutPanel10.RowStyles.Add(new RowStyle(SizeType.Percent, 9.090909F));
             tableLayoutPanel10.RowStyles.Add(new RowStyle(SizeType.Percent, 9.090909F));
-            tableLayoutPanel10.Size = new Size(587, 392);
+            tableLayoutPanel10.Size = new Size(672, 529);
             tableLayoutPanel10.TabIndex = 29;
             // 
             // textBox38
             // 
             textBox38.Dock = DockStyle.Fill;
-            textBox38.Location = new Point(89, 73);
+            textBox38.Location = new Point(101, 100);
+            textBox38.Margin = new Padding(3, 4, 3, 4);
             textBox38.Name = "textBox38";
             textBox38.ReadOnly = true;
-            textBox38.Size = new Size(495, 23);
+            textBox38.Size = new Size(568, 27);
             textBox38.TabIndex = 30;
             // 
             // label50
             // 
             label50.AutoSize = true;
             label50.Dock = DockStyle.Fill;
-            label50.Location = new Point(3, 70);
+            label50.Location = new Point(3, 96);
             label50.Name = "label50";
-            label50.Size = new Size(80, 35);
+            label50.Size = new Size(92, 48);
             label50.TabIndex = 29;
             label50.Text = "Vai trò";
             // 
             // textBox18
             // 
             textBox18.Dock = DockStyle.Fill;
-            textBox18.Location = new Point(89, 318);
+            textBox18.Location = new Point(101, 436);
+            textBox18.Margin = new Padding(3, 4, 3, 4);
             textBox18.Name = "textBox18";
             textBox18.ReadOnly = true;
-            textBox18.Size = new Size(495, 23);
+            textBox18.Size = new Size(568, 27);
             textBox18.TabIndex = 28;
             // 
             // label37
             // 
             label37.AutoSize = true;
             label37.Dock = DockStyle.Fill;
-            label37.Location = new Point(3, 315);
+            label37.Location = new Point(3, 432);
             label37.Name = "label37";
-            label37.Size = new Size(80, 35);
+            label37.Size = new Size(92, 48);
             label37.TabIndex = 27;
             label37.Text = "Số ngày quá hạn";
             // 
             // textBox19
             // 
             textBox19.Dock = DockStyle.Fill;
-            textBox19.Location = new Point(89, 38);
+            textBox19.Location = new Point(101, 52);
+            textBox19.Margin = new Padding(3, 4, 3, 4);
             textBox19.Name = "textBox19";
             textBox19.ReadOnly = true;
-            textBox19.Size = new Size(495, 23);
+            textBox19.Size = new Size(568, 27);
             textBox19.TabIndex = 26;
             // 
             // label38
             // 
             label38.AutoSize = true;
             label38.Dock = DockStyle.Fill;
-            label38.Location = new Point(3, 35);
+            label38.Location = new Point(3, 48);
             label38.Name = "label38";
-            label38.Size = new Size(80, 35);
+            label38.Size = new Size(92, 48);
             label38.TabIndex = 25;
             label38.Text = "Tên người mượn";
             // 
             // textBox20
             // 
             textBox20.Dock = DockStyle.Fill;
-            textBox20.Location = new Point(89, 3);
+            textBox20.Location = new Point(101, 4);
+            textBox20.Margin = new Padding(3, 4, 3, 4);
             textBox20.Name = "textBox20";
             textBox20.ReadOnly = true;
-            textBox20.Size = new Size(495, 23);
+            textBox20.Size = new Size(568, 27);
             textBox20.TabIndex = 24;
             // 
             // label39
@@ -1348,121 +574,127 @@
             label39.Dock = DockStyle.Fill;
             label39.Location = new Point(3, 0);
             label39.Name = "label39";
-            label39.Size = new Size(80, 35);
+            label39.Size = new Size(92, 48);
             label39.TabIndex = 23;
             label39.Text = "Mã người mượn";
             // 
             // textBox21
             // 
             textBox21.Dock = DockStyle.Fill;
-            textBox21.Location = new Point(89, 353);
+            textBox21.Location = new Point(101, 484);
+            textBox21.Margin = new Padding(3, 4, 3, 4);
             textBox21.Name = "textBox21";
             textBox21.ReadOnly = true;
-            textBox21.Size = new Size(495, 23);
+            textBox21.Size = new Size(568, 27);
             textBox21.TabIndex = 19;
             // 
             // label40
             // 
             label40.AutoSize = true;
             label40.Dock = DockStyle.Fill;
-            label40.Location = new Point(3, 350);
+            label40.Location = new Point(3, 480);
             label40.Name = "label40";
-            label40.Size = new Size(80, 42);
+            label40.Size = new Size(92, 49);
             label40.TabIndex = 18;
             label40.Text = "Trạng thái";
             // 
             // textBox22
             // 
             textBox22.Dock = DockStyle.Fill;
-            textBox22.Location = new Point(89, 283);
+            textBox22.Location = new Point(101, 388);
+            textBox22.Margin = new Padding(3, 4, 3, 4);
             textBox22.Name = "textBox22";
             textBox22.ReadOnly = true;
-            textBox22.Size = new Size(495, 23);
+            textBox22.Size = new Size(568, 27);
             textBox22.TabIndex = 11;
             // 
             // label41
             // 
             label41.AutoSize = true;
             label41.Dock = DockStyle.Fill;
-            label41.Location = new Point(3, 280);
+            label41.Location = new Point(3, 384);
             label41.Name = "label41";
-            label41.Size = new Size(80, 35);
+            label41.Size = new Size(92, 48);
             label41.TabIndex = 10;
             label41.Text = "Ngày trả";
             // 
             // textBox23
             // 
             textBox23.Dock = DockStyle.Fill;
-            textBox23.Location = new Point(89, 248);
+            textBox23.Location = new Point(101, 340);
+            textBox23.Margin = new Padding(3, 4, 3, 4);
             textBox23.Name = "textBox23";
             textBox23.ReadOnly = true;
-            textBox23.Size = new Size(495, 23);
+            textBox23.Size = new Size(568, 27);
             textBox23.TabIndex = 9;
             // 
             // label42
             // 
             label42.AutoSize = true;
             label42.Dock = DockStyle.Fill;
-            label42.Location = new Point(3, 245);
+            label42.Location = new Point(3, 336);
             label42.Name = "label42";
-            label42.Size = new Size(80, 35);
+            label42.Size = new Size(92, 48);
             label42.TabIndex = 8;
             label42.Text = "Ngày mượn";
             // 
             // textBox24
             // 
             textBox24.Dock = DockStyle.Fill;
-            textBox24.Location = new Point(89, 213);
+            textBox24.Location = new Point(101, 292);
+            textBox24.Margin = new Padding(3, 4, 3, 4);
             textBox24.Name = "textBox24";
             textBox24.ReadOnly = true;
-            textBox24.Size = new Size(495, 23);
+            textBox24.Size = new Size(568, 27);
             textBox24.TabIndex = 7;
             // 
             // label43
             // 
             label43.AutoSize = true;
             label43.Dock = DockStyle.Fill;
-            label43.Location = new Point(3, 210);
+            label43.Location = new Point(3, 288);
             label43.Name = "label43";
-            label43.Size = new Size(80, 35);
+            label43.Size = new Size(92, 48);
             label43.TabIndex = 6;
             label43.Text = "Loại sách";
             // 
             // textBox25
             // 
             textBox25.Dock = DockStyle.Fill;
-            textBox25.Location = new Point(89, 178);
+            textBox25.Location = new Point(101, 244);
+            textBox25.Margin = new Padding(3, 4, 3, 4);
             textBox25.Name = "textBox25";
             textBox25.ReadOnly = true;
-            textBox25.Size = new Size(495, 23);
+            textBox25.Size = new Size(568, 27);
             textBox25.TabIndex = 5;
             // 
             // label47
             // 
             label47.AutoSize = true;
             label47.Dock = DockStyle.Fill;
-            label47.Location = new Point(3, 175);
+            label47.Location = new Point(3, 240);
             label47.Name = "label47";
-            label47.Size = new Size(80, 35);
+            label47.Size = new Size(92, 48);
             label47.TabIndex = 4;
             label47.Text = "Tác giả";
             // 
             // textBox26
             // 
             textBox26.Dock = DockStyle.Fill;
-            textBox26.Location = new Point(89, 143);
+            textBox26.Location = new Point(101, 196);
+            textBox26.Margin = new Padding(3, 4, 3, 4);
             textBox26.Name = "textBox26";
             textBox26.ReadOnly = true;
-            textBox26.Size = new Size(495, 23);
+            textBox26.Size = new Size(568, 27);
             textBox26.TabIndex = 3;
             // 
             // label48
             // 
             label48.AutoSize = true;
             label48.Dock = DockStyle.Fill;
-            label48.Location = new Point(3, 140);
+            label48.Location = new Point(3, 192);
             label48.Name = "label48";
-            label48.Size = new Size(80, 35);
+            label48.Size = new Size(92, 48);
             label48.TabIndex = 2;
             label48.Text = "Tên sách";
             // 
@@ -1470,25 +702,39 @@
             // 
             label49.AutoSize = true;
             label49.Dock = DockStyle.Fill;
-            label49.Location = new Point(3, 105);
+            label49.Location = new Point(3, 144);
             label49.Name = "label49";
-            label49.Size = new Size(80, 35);
+            label49.Size = new Size(92, 48);
             label49.TabIndex = 0;
             label49.Text = "Mã sách";
             // 
             // textBox27
             // 
             textBox27.Dock = DockStyle.Fill;
-            textBox27.Location = new Point(89, 108);
+            textBox27.Location = new Point(101, 148);
+            textBox27.Margin = new Padding(3, 4, 3, 4);
             textBox27.Name = "textBox27";
             textBox27.ReadOnly = true;
-            textBox27.Size = new Size(495, 23);
+            textBox27.Size = new Size(568, 27);
             textBox27.TabIndex = 1;
+            // 
+            // tabPage3
+            // 
+            tabPage3.Controls.Add(splitContainer2);
+            tabPage3.Location = new Point(4, 29);
+            tabPage3.Margin = new Padding(3, 4, 3, 4);
+            tabPage3.Name = "tabPage3";
+            tabPage3.Padding = new Padding(3, 4, 3, 4);
+            tabPage3.Size = new Size(1070, 537);
+            tabPage3.TabIndex = 2;
+            tabPage3.Text = "Quản lý mượn trả";
+            tabPage3.UseVisualStyleBackColor = true;
             // 
             // splitContainer2
             // 
             splitContainer2.Dock = DockStyle.Fill;
-            splitContainer2.Location = new Point(3, 3);
+            splitContainer2.Location = new Point(3, 4);
+            splitContainer2.Margin = new Padding(3, 4, 3, 4);
             splitContainer2.Name = "splitContainer2";
             // 
             // splitContainer2.Panel1
@@ -1498,8 +744,9 @@
             // splitContainer2.Panel2
             // 
             splitContainer2.Panel2.Controls.Add(tableLayoutPanel7);
-            splitContainer2.Size = new Size(929, 392);
-            splitContainer2.SplitterDistance = 335;
+            splitContainer2.Size = new Size(1064, 529);
+            splitContainer2.SplitterDistance = 383;
+            splitContainer2.SplitterWidth = 5;
             splitContainer2.TabIndex = 26;
             // 
             // tableLayoutPanel9
@@ -1512,13 +759,14 @@
             tableLayoutPanel9.Controls.Add(panel10, 0, 0);
             tableLayoutPanel9.Dock = DockStyle.Fill;
             tableLayoutPanel9.Location = new Point(0, 0);
+            tableLayoutPanel9.Margin = new Padding(3, 4, 3, 4);
             tableLayoutPanel9.Name = "tableLayoutPanel9";
             tableLayoutPanel9.RowCount = 4;
             tableLayoutPanel9.RowStyles.Add(new RowStyle(SizeType.Percent, 7.908163F));
             tableLayoutPanel9.RowStyles.Add(new RowStyle(SizeType.Percent, 8.163265F));
             tableLayoutPanel9.RowStyles.Add(new RowStyle(SizeType.Percent, 8.163265F));
             tableLayoutPanel9.RowStyles.Add(new RowStyle(SizeType.Percent, 75.5102F));
-            tableLayoutPanel9.Size = new Size(335, 392);
+            tableLayoutPanel9.Size = new Size(383, 529);
             tableLayoutPanel9.TabIndex = 8;
             // 
             // panel8
@@ -1526,18 +774,20 @@
             panel8.Controls.Add(comboBox3);
             panel8.Controls.Add(label18);
             panel8.Dock = DockStyle.Fill;
-            panel8.Location = new Point(3, 66);
+            panel8.Location = new Point(3, 88);
+            panel8.Margin = new Padding(3, 4, 3, 4);
             panel8.Name = "panel8";
-            panel8.Size = new Size(329, 26);
+            panel8.Size = new Size(377, 35);
             panel8.TabIndex = 5;
             // 
             // comboBox3
             // 
             comboBox3.Dock = DockStyle.Right;
             comboBox3.FormattingEnabled = true;
-            comboBox3.Location = new Point(72, 0);
+            comboBox3.Location = new Point(84, 0);
+            comboBox3.Margin = new Padding(3, 4, 3, 4);
             comboBox3.Name = "comboBox3";
-            comboBox3.Size = new Size(257, 23);
+            comboBox3.Size = new Size(293, 28);
             comboBox3.TabIndex = 1;
             // 
             // label18
@@ -1546,7 +796,7 @@
             label18.Dock = DockStyle.Left;
             label18.Location = new Point(0, 0);
             label18.Name = "label18";
-            label18.Size = new Size(56, 15);
+            label18.Size = new Size(70, 20);
             label18.TabIndex = 0;
             label18.Text = "Loại sách";
             // 
@@ -1554,11 +804,12 @@
             // 
             dataGridView3.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView3.Dock = DockStyle.Fill;
-            dataGridView3.Location = new Point(3, 98);
+            dataGridView3.Location = new Point(3, 131);
+            dataGridView3.Margin = new Padding(3, 4, 3, 4);
             dataGridView3.Name = "dataGridView3";
             dataGridView3.ReadOnly = true;
             dataGridView3.RowHeadersWidth = 51;
-            dataGridView3.Size = new Size(329, 291);
+            dataGridView3.Size = new Size(377, 394);
             dataGridView3.TabIndex = 2;
             // 
             // panel9
@@ -1566,18 +817,20 @@
             panel9.Controls.Add(comboBox4);
             panel9.Controls.Add(label19);
             panel9.Dock = DockStyle.Fill;
-            panel9.Location = new Point(3, 34);
+            panel9.Location = new Point(3, 45);
+            panel9.Margin = new Padding(3, 4, 3, 4);
             panel9.Name = "panel9";
-            panel9.Size = new Size(329, 26);
+            panel9.Size = new Size(377, 35);
             panel9.TabIndex = 4;
             // 
             // comboBox4
             // 
             comboBox4.Dock = DockStyle.Right;
             comboBox4.FormattingEnabled = true;
-            comboBox4.Location = new Point(72, 0);
+            comboBox4.Location = new Point(84, 0);
+            comboBox4.Margin = new Padding(3, 4, 3, 4);
             comboBox4.Name = "comboBox4";
-            comboBox4.Size = new Size(257, 23);
+            comboBox4.Size = new Size(293, 28);
             comboBox4.TabIndex = 1;
             // 
             // label19
@@ -1586,7 +839,7 @@
             label19.Dock = DockStyle.Left;
             label19.Location = new Point(0, 0);
             label19.Name = "label19";
-            label19.Size = new Size(40, 15);
+            label19.Size = new Size(52, 20);
             label19.TabIndex = 0;
             label19.Text = "Vai trò";
             // 
@@ -1594,9 +847,10 @@
             // 
             panel10.Controls.Add(panel15);
             panel10.Dock = DockStyle.Fill;
-            panel10.Location = new Point(3, 3);
+            panel10.Location = new Point(3, 4);
+            panel10.Margin = new Padding(3, 4, 3, 4);
             panel10.Name = "panel10";
-            panel10.Size = new Size(329, 25);
+            panel10.Size = new Size(377, 33);
             panel10.TabIndex = 0;
             // 
             // panel15
@@ -1606,16 +860,18 @@
             panel15.Controls.Add(label20);
             panel15.Dock = DockStyle.Fill;
             panel15.Location = new Point(0, 0);
+            panel15.Margin = new Padding(3, 4, 3, 4);
             panel15.Name = "panel15";
-            panel15.Size = new Size(329, 25);
+            panel15.Size = new Size(377, 33);
             panel15.TabIndex = 1;
             // 
             // button6
             // 
             button6.Dock = DockStyle.Right;
-            button6.Location = new Point(254, 0);
+            button6.Location = new Point(291, 0);
+            button6.Margin = new Padding(3, 4, 3, 4);
             button6.Name = "button6";
-            button6.Size = new Size(75, 25);
+            button6.Size = new Size(86, 33);
             button6.TabIndex = 2;
             button6.Text = "Tìm";
             button6.UseVisualStyleBackColor = true;
@@ -1624,8 +880,9 @@
             // 
             textBox3.Dock = DockStyle.Left;
             textBox3.Location = new Point(0, 0);
+            textBox3.Margin = new Padding(3, 4, 3, 4);
             textBox3.Name = "textBox3";
-            textBox3.Size = new Size(260, 23);
+            textBox3.Size = new Size(297, 27);
             textBox3.TabIndex = 1;
             // 
             // label20
@@ -1634,7 +891,7 @@
             label20.Dock = DockStyle.Left;
             label20.Location = new Point(0, 0);
             label20.Name = "label20";
-            label20.Size = new Size(0, 15);
+            label20.Size = new Size(0, 20);
             label20.TabIndex = 0;
             // 
             // tableLayoutPanel7
@@ -1665,6 +922,7 @@
             tableLayoutPanel7.Controls.Add(textBox17, 1, 3);
             tableLayoutPanel7.Dock = DockStyle.Fill;
             tableLayoutPanel7.Location = new Point(0, 0);
+            tableLayoutPanel7.Margin = new Padding(3, 4, 3, 4);
             tableLayoutPanel7.Name = "tableLayoutPanel7";
             tableLayoutPanel7.RowCount = 11;
             tableLayoutPanel7.RowStyles.Add(new RowStyle(SizeType.Percent, 9.090909F));
@@ -1678,73 +936,77 @@
             tableLayoutPanel7.RowStyles.Add(new RowStyle(SizeType.Percent, 9.090909F));
             tableLayoutPanel7.RowStyles.Add(new RowStyle(SizeType.Percent, 9.090909F));
             tableLayoutPanel7.RowStyles.Add(new RowStyle(SizeType.Percent, 9.090909F));
-            tableLayoutPanel7.Size = new Size(590, 392);
+            tableLayoutPanel7.Size = new Size(676, 529);
             tableLayoutPanel7.TabIndex = 25;
             // 
             // textBox6
             // 
             textBox6.Dock = DockStyle.Fill;
-            textBox6.Location = new Point(89, 38);
+            textBox6.Location = new Point(102, 52);
+            textBox6.Margin = new Padding(3, 4, 3, 4);
             textBox6.Name = "textBox6";
             textBox6.ReadOnly = true;
-            textBox6.Size = new Size(498, 23);
+            textBox6.Size = new Size(571, 27);
             textBox6.TabIndex = 30;
             // 
             // label17
             // 
             label17.AutoSize = true;
             label17.Dock = DockStyle.Fill;
-            label17.Location = new Point(3, 35);
+            label17.Location = new Point(3, 48);
             label17.Name = "label17";
-            label17.Size = new Size(80, 35);
+            label17.Size = new Size(93, 48);
             label17.TabIndex = 29;
             label17.Text = "Tên người mượn";
             // 
             // textBox8
             // 
             textBox8.Dock = DockStyle.Fill;
-            textBox8.Location = new Point(89, 318);
+            textBox8.Location = new Point(102, 436);
+            textBox8.Margin = new Padding(3, 4, 3, 4);
             textBox8.Name = "textBox8";
             textBox8.ReadOnly = true;
-            textBox8.Size = new Size(498, 23);
+            textBox8.Size = new Size(571, 27);
             textBox8.TabIndex = 28;
             // 
             // label24
             // 
             label24.AutoSize = true;
             label24.Dock = DockStyle.Fill;
-            label24.Location = new Point(3, 315);
+            label24.Location = new Point(3, 432);
             label24.Name = "label24";
-            label24.Size = new Size(80, 35);
+            label24.Size = new Size(93, 48);
             label24.TabIndex = 27;
             label24.Text = "Số ngày quá hạn";
             // 
             // textBox9
             // 
             textBox9.Dock = DockStyle.Fill;
-            textBox9.Location = new Point(89, 73);
+            textBox9.Location = new Point(102, 100);
+            textBox9.Margin = new Padding(3, 4, 3, 4);
             textBox9.Name = "textBox9";
             textBox9.ReadOnly = true;
-            textBox9.Size = new Size(498, 23);
+            textBox9.Size = new Size(571, 27);
             textBox9.TabIndex = 26;
             // 
             // label25
             // 
             label25.AutoSize = true;
             label25.Dock = DockStyle.Fill;
-            label25.Location = new Point(3, 70);
+            label25.Location = new Point(3, 96);
             label25.Name = "label25";
-            label25.Size = new Size(80, 35);
+            label25.Size = new Size(93, 48);
             label25.TabIndex = 25;
             label25.Text = "Vai trò";
             // 
             // textBox10
             // 
             textBox10.Dock = DockStyle.Fill;
-            textBox10.Location = new Point(89, 3);
+            textBox10.Location = new Point(102, 4);
+            textBox10.Margin = new Padding(3, 4, 3, 4);
             textBox10.Name = "textBox10";
             textBox10.ReadOnly = true;
-            textBox10.Size = new Size(498, 23);
+            textBox10.Size = new Size(571, 27);
             textBox10.TabIndex = 24;
             // 
             // label26
@@ -1753,7 +1015,7 @@
             label26.Dock = DockStyle.Fill;
             label26.Location = new Point(3, 0);
             label26.Name = "label26";
-            label26.Size = new Size(80, 35);
+            label26.Size = new Size(93, 48);
             label26.TabIndex = 23;
             label26.Text = "Mã người mượn";
             // 
@@ -1761,24 +1023,26 @@
             // 
             tableLayoutPanel8.ColumnCount = 1;
             tableLayoutPanel8.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            tableLayoutPanel8.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 20F));
-            tableLayoutPanel8.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 20F));
-            tableLayoutPanel8.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 20F));
+            tableLayoutPanel8.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 23F));
+            tableLayoutPanel8.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 23F));
+            tableLayoutPanel8.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 23F));
             tableLayoutPanel8.Controls.Add(button3, 0, 0);
             tableLayoutPanel8.Dock = DockStyle.Right;
-            tableLayoutPanel8.Location = new Point(463, 353);
+            tableLayoutPanel8.Location = new Point(531, 484);
+            tableLayoutPanel8.Margin = new Padding(3, 4, 3, 4);
             tableLayoutPanel8.Name = "tableLayoutPanel8";
             tableLayoutPanel8.RowCount = 1;
             tableLayoutPanel8.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tableLayoutPanel8.Size = new Size(124, 36);
+            tableLayoutPanel8.Size = new Size(142, 41);
             tableLayoutPanel8.TabIndex = 22;
             // 
             // button3
             // 
             button3.Dock = DockStyle.Fill;
-            button3.Location = new Point(3, 3);
+            button3.Location = new Point(3, 4);
+            button3.Margin = new Padding(3, 4, 3, 4);
             button3.Name = "button3";
-            button3.Size = new Size(118, 30);
+            button3.Size = new Size(136, 33);
             button3.TabIndex = 3;
             button3.Text = "Yêu cầu trả";
             button3.UseVisualStyleBackColor = true;
@@ -1786,95 +1050,100 @@
             // textBox12
             // 
             textBox12.Dock = DockStyle.Fill;
-            textBox12.Location = new Point(89, 283);
+            textBox12.Location = new Point(102, 388);
+            textBox12.Margin = new Padding(3, 4, 3, 4);
             textBox12.Name = "textBox12";
             textBox12.ReadOnly = true;
-            textBox12.Size = new Size(498, 23);
+            textBox12.Size = new Size(571, 27);
             textBox12.TabIndex = 11;
             // 
             // label28
             // 
             label28.AutoSize = true;
             label28.Dock = DockStyle.Fill;
-            label28.Location = new Point(3, 280);
+            label28.Location = new Point(3, 384);
             label28.Name = "label28";
-            label28.Size = new Size(80, 35);
+            label28.Size = new Size(93, 48);
             label28.TabIndex = 10;
             label28.Text = "Ngày trả";
             // 
             // textBox13
             // 
             textBox13.Dock = DockStyle.Fill;
-            textBox13.Location = new Point(89, 248);
+            textBox13.Location = new Point(102, 340);
+            textBox13.Margin = new Padding(3, 4, 3, 4);
             textBox13.Name = "textBox13";
             textBox13.ReadOnly = true;
-            textBox13.Size = new Size(498, 23);
+            textBox13.Size = new Size(571, 27);
             textBox13.TabIndex = 9;
             // 
             // label29
             // 
             label29.AutoSize = true;
             label29.Dock = DockStyle.Fill;
-            label29.Location = new Point(3, 245);
+            label29.Location = new Point(3, 336);
             label29.Name = "label29";
-            label29.Size = new Size(80, 35);
+            label29.Size = new Size(93, 48);
             label29.TabIndex = 8;
             label29.Text = "Ngày mượn";
             // 
             // textBox14
             // 
             textBox14.Dock = DockStyle.Fill;
-            textBox14.Location = new Point(89, 213);
+            textBox14.Location = new Point(102, 292);
+            textBox14.Margin = new Padding(3, 4, 3, 4);
             textBox14.Name = "textBox14";
             textBox14.ReadOnly = true;
-            textBox14.Size = new Size(498, 23);
+            textBox14.Size = new Size(571, 27);
             textBox14.TabIndex = 7;
             // 
             // label30
             // 
             label30.AutoSize = true;
             label30.Dock = DockStyle.Fill;
-            label30.Location = new Point(3, 210);
+            label30.Location = new Point(3, 288);
             label30.Name = "label30";
-            label30.Size = new Size(80, 35);
+            label30.Size = new Size(93, 48);
             label30.TabIndex = 6;
             label30.Text = "Loại sách";
             // 
             // textBox15
             // 
             textBox15.Dock = DockStyle.Fill;
-            textBox15.Location = new Point(89, 178);
+            textBox15.Location = new Point(102, 244);
+            textBox15.Margin = new Padding(3, 4, 3, 4);
             textBox15.Name = "textBox15";
             textBox15.ReadOnly = true;
-            textBox15.Size = new Size(498, 23);
+            textBox15.Size = new Size(571, 27);
             textBox15.TabIndex = 5;
             // 
             // label31
             // 
             label31.AutoSize = true;
             label31.Dock = DockStyle.Fill;
-            label31.Location = new Point(3, 175);
+            label31.Location = new Point(3, 240);
             label31.Name = "label31";
-            label31.Size = new Size(80, 35);
+            label31.Size = new Size(93, 48);
             label31.TabIndex = 4;
             label31.Text = "Tác giả";
             // 
             // textBox16
             // 
             textBox16.Dock = DockStyle.Fill;
-            textBox16.Location = new Point(89, 143);
+            textBox16.Location = new Point(102, 196);
+            textBox16.Margin = new Padding(3, 4, 3, 4);
             textBox16.Name = "textBox16";
             textBox16.ReadOnly = true;
-            textBox16.Size = new Size(498, 23);
+            textBox16.Size = new Size(571, 27);
             textBox16.TabIndex = 3;
             // 
             // label32
             // 
             label32.AutoSize = true;
             label32.Dock = DockStyle.Fill;
-            label32.Location = new Point(3, 140);
+            label32.Location = new Point(3, 192);
             label32.Name = "label32";
-            label32.Size = new Size(80, 35);
+            label32.Size = new Size(93, 48);
             label32.TabIndex = 2;
             label32.Text = "Tên sách";
             // 
@@ -1882,55 +1151,905 @@
             // 
             label33.AutoSize = true;
             label33.Dock = DockStyle.Fill;
-            label33.Location = new Point(3, 105);
+            label33.Location = new Point(3, 144);
             label33.Name = "label33";
-            label33.Size = new Size(80, 35);
+            label33.Size = new Size(93, 48);
             label33.TabIndex = 0;
             label33.Text = "Mã sách";
             // 
             // textBox17
             // 
             textBox17.Dock = DockStyle.Fill;
-            textBox17.Location = new Point(89, 108);
+            textBox17.Location = new Point(102, 148);
+            textBox17.Margin = new Padding(3, 4, 3, 4);
             textBox17.Name = "textBox17";
             textBox17.ReadOnly = true;
-            textBox17.Size = new Size(498, 23);
+            textBox17.Size = new Size(571, 27);
             textBox17.TabIndex = 1;
+            // 
+            // tabPage2
+            // 
+            tabPage2.Controls.Add(splitContainer4);
+            tabPage2.Location = new Point(4, 29);
+            tabPage2.Margin = new Padding(3, 4, 3, 4);
+            tabPage2.Name = "tabPage2";
+            tabPage2.Padding = new Padding(3, 4, 3, 4);
+            tabPage2.Size = new Size(1070, 537);
+            tabPage2.TabIndex = 1;
+            tabPage2.Text = "Quản lý sách";
+            tabPage2.UseVisualStyleBackColor = true;
+            // 
+            // splitContainer4
+            // 
+            splitContainer4.Dock = DockStyle.Fill;
+            splitContainer4.Location = new Point(3, 4);
+            splitContainer4.Margin = new Padding(3, 4, 3, 4);
+            splitContainer4.Name = "splitContainer4";
+            // 
+            // splitContainer4.Panel1
+            // 
+            splitContainer4.Panel1.Controls.Add(tableLayoutPanel3);
+            // 
+            // splitContainer4.Panel2
+            // 
+            splitContainer4.Panel2.Controls.Add(tableLayoutPanel4);
+            splitContainer4.Size = new Size(1064, 529);
+            splitContainer4.SplitterDistance = 395;
+            splitContainer4.SplitterWidth = 5;
+            splitContainer4.TabIndex = 1;
+            // 
+            // tableLayoutPanel3
+            // 
+            tableLayoutPanel3.ColumnCount = 1;
+            tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tableLayoutPanel3.Controls.Add(panel5, 0, 2);
+            tableLayoutPanel3.Controls.Add(dgvBorrowed, 0, 3);
+            tableLayoutPanel3.Controls.Add(panel6, 0, 1);
+            tableLayoutPanel3.Controls.Add(panel7, 0, 0);
+            tableLayoutPanel3.Dock = DockStyle.Fill;
+            tableLayoutPanel3.Location = new Point(0, 0);
+            tableLayoutPanel3.Margin = new Padding(3, 4, 3, 4);
+            tableLayoutPanel3.Name = "tableLayoutPanel3";
+            tableLayoutPanel3.RowCount = 4;
+            tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 7.908163F));
+            tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 8.163265F));
+            tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 8.163265F));
+            tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 75.5102F));
+            tableLayoutPanel3.Size = new Size(395, 529);
+            tableLayoutPanel3.TabIndex = 6;
+            // 
+            // panel5
+            // 
+            panel5.Controls.Add(cb);
+            panel5.Controls.Add(label11);
+            panel5.Dock = DockStyle.Fill;
+            panel5.Location = new Point(3, 88);
+            panel5.Margin = new Padding(3, 4, 3, 4);
+            panel5.Name = "panel5";
+            panel5.Size = new Size(389, 35);
+            panel5.TabIndex = 5;
+            // 
+            // cb
+            // 
+            cb.Dock = DockStyle.Right;
+            cb.FormattingEnabled = true;
+            cb.Location = new Point(111, 0);
+            cb.Margin = new Padding(3, 4, 3, 4);
+            cb.Name = "cb";
+            cb.Size = new Size(278, 28);
+            cb.TabIndex = 1;
+            // 
+            // label11
+            // 
+            label11.AutoSize = true;
+            label11.Dock = DockStyle.Left;
+            label11.Location = new Point(0, 0);
+            label11.Name = "label11";
+            label11.Size = new Size(70, 20);
+            label11.TabIndex = 0;
+            label11.Text = "Loại sách";
+            // 
+            // dgvBorrowed
+            // 
+            dgvBorrowed.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvBorrowed.Dock = DockStyle.Fill;
+            dgvBorrowed.Location = new Point(3, 131);
+            dgvBorrowed.Margin = new Padding(3, 4, 3, 4);
+            dgvBorrowed.Name = "dgvBorrowed";
+            dgvBorrowed.ReadOnly = true;
+            dgvBorrowed.RowHeadersWidth = 51;
+            dgvBorrowed.Size = new Size(389, 394);
+            dgvBorrowed.TabIndex = 2;
+            // 
+            // panel6
+            // 
+            panel6.Controls.Add(cbtacgia2);
+            panel6.Controls.Add(label12);
+            panel6.Dock = DockStyle.Fill;
+            panel6.Location = new Point(3, 45);
+            panel6.Margin = new Padding(3, 4, 3, 4);
+            panel6.Name = "panel6";
+            panel6.Size = new Size(389, 35);
+            panel6.TabIndex = 4;
+            // 
+            // cbtacgia2
+            // 
+            cbtacgia2.Dock = DockStyle.Right;
+            cbtacgia2.FormattingEnabled = true;
+            cbtacgia2.Location = new Point(111, 0);
+            cbtacgia2.Margin = new Padding(3, 4, 3, 4);
+            cbtacgia2.Name = "cbtacgia2";
+            cbtacgia2.Size = new Size(278, 28);
+            cbtacgia2.TabIndex = 1;
+            // 
+            // label12
+            // 
+            label12.AutoSize = true;
+            label12.Dock = DockStyle.Left;
+            label12.Location = new Point(0, 0);
+            label12.Name = "label12";
+            label12.Size = new Size(55, 20);
+            label12.TabIndex = 0;
+            label12.Text = "Tác giả";
+            // 
+            // panel7
+            // 
+            panel7.Controls.Add(panel14);
+            panel7.Dock = DockStyle.Fill;
+            panel7.Location = new Point(3, 4);
+            panel7.Margin = new Padding(3, 4, 3, 4);
+            panel7.Name = "panel7";
+            panel7.Size = new Size(389, 33);
+            panel7.TabIndex = 0;
+            // 
+            // panel14
+            // 
+            panel14.Controls.Add(button5);
+            panel14.Controls.Add(textBox1);
+            panel14.Controls.Add(label13);
+            panel14.Dock = DockStyle.Fill;
+            panel14.Location = new Point(0, 0);
+            panel14.Margin = new Padding(3, 4, 3, 4);
+            panel14.Name = "panel14";
+            panel14.Size = new Size(389, 33);
+            panel14.TabIndex = 1;
+            // 
+            // button5
+            // 
+            button5.Dock = DockStyle.Right;
+            button5.Location = new Point(303, 0);
+            button5.Margin = new Padding(3, 4, 3, 4);
+            button5.Name = "button5";
+            button5.Size = new Size(86, 33);
+            button5.TabIndex = 2;
+            button5.Text = "Tìm";
+            button5.UseVisualStyleBackColor = true;
+            // 
+            // textBox1
+            // 
+            textBox1.Dock = DockStyle.Left;
+            textBox1.Location = new Point(0, 0);
+            textBox1.Margin = new Padding(3, 4, 3, 4);
+            textBox1.Name = "textBox1";
+            textBox1.Size = new Size(297, 27);
+            textBox1.TabIndex = 1;
+            // 
+            // label13
+            // 
+            label13.AutoSize = true;
+            label13.Dock = DockStyle.Left;
+            label13.Location = new Point(0, 0);
+            label13.Name = "label13";
+            label13.Size = new Size(0, 20);
+            label13.TabIndex = 0;
+            // 
+            // tableLayoutPanel4
+            // 
+            tableLayoutPanel4.ColumnCount = 2;
+            tableLayoutPanel4.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 14.6666689F));
+            tableLayoutPanel4.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 85.3333359F));
+            tableLayoutPanel4.Controls.Add(tableLayoutPanel14, 1, 5);
+            tableLayoutPanel4.Controls.Add(textBox7, 1, 1);
+            tableLayoutPanel4.Controls.Add(label51, 0, 1);
+            tableLayoutPanel4.Controls.Add(textBox30, 1, 0);
+            tableLayoutPanel4.Controls.Add(label52, 0, 0);
+            tableLayoutPanel4.Controls.Add(label57, 0, 4);
+            tableLayoutPanel4.Controls.Add(textBox36, 1, 3);
+            tableLayoutPanel4.Controls.Add(label58, 0, 3);
+            tableLayoutPanel4.Controls.Add(label59, 0, 2);
+            tableLayoutPanel4.Controls.Add(textBox37, 1, 2);
+            tableLayoutPanel4.Controls.Add(numericUpDown1, 1, 4);
+            tableLayoutPanel4.Dock = DockStyle.Fill;
+            tableLayoutPanel4.Location = new Point(0, 0);
+            tableLayoutPanel4.Margin = new Padding(3, 4, 3, 4);
+            tableLayoutPanel4.Name = "tableLayoutPanel4";
+            tableLayoutPanel4.RowCount = 6;
+            tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Percent, 16.666666F));
+            tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Percent, 16.666666F));
+            tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Percent, 16.666666F));
+            tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Percent, 16.666666F));
+            tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Percent, 16.666666F));
+            tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Percent, 16.666666F));
+            tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Absolute, 27F));
+            tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Absolute, 27F));
+            tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Absolute, 27F));
+            tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Absolute, 27F));
+            tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Absolute, 27F));
+            tableLayoutPanel4.Size = new Size(664, 529);
+            tableLayoutPanel4.TabIndex = 26;
+            // 
+            // tableLayoutPanel14
+            // 
+            tableLayoutPanel14.ColumnCount = 3;
+            tableLayoutPanel14.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
+            tableLayoutPanel14.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
+            tableLayoutPanel14.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
+            tableLayoutPanel14.Controls.Add(button2, 2, 0);
+            tableLayoutPanel14.Controls.Add(button1, 1, 0);
+            tableLayoutPanel14.Controls.Add(button11, 0, 0);
+            tableLayoutPanel14.Dock = DockStyle.Right;
+            tableLayoutPanel14.Location = new Point(428, 444);
+            tableLayoutPanel14.Margin = new Padding(3, 4, 3, 4);
+            tableLayoutPanel14.Name = "tableLayoutPanel14";
+            tableLayoutPanel14.RowCount = 1;
+            tableLayoutPanel14.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tableLayoutPanel14.Size = new Size(233, 81);
+            tableLayoutPanel14.TabIndex = 28;
+            // 
+            // button2
+            // 
+            button2.Dock = DockStyle.Fill;
+            button2.Location = new Point(157, 4);
+            button2.Margin = new Padding(3, 4, 3, 4);
+            button2.Name = "button2";
+            button2.Size = new Size(73, 73);
+            button2.TabIndex = 5;
+            button2.Text = "Xoá";
+            button2.UseVisualStyleBackColor = true;
+            // 
+            // button1
+            // 
+            button1.Dock = DockStyle.Fill;
+            button1.Location = new Point(80, 4);
+            button1.Margin = new Padding(3, 4, 3, 4);
+            button1.Name = "button1";
+            button1.Size = new Size(71, 73);
+            button1.TabIndex = 4;
+            button1.Text = "Cập nhật";
+            button1.UseVisualStyleBackColor = true;
+            // 
+            // button11
+            // 
+            button11.Dock = DockStyle.Fill;
+            button11.Location = new Point(3, 4);
+            button11.Margin = new Padding(3, 4, 3, 4);
+            button11.Name = "button11";
+            button11.Size = new Size(71, 73);
+            button11.TabIndex = 3;
+            button11.Text = "Thêm";
+            button11.UseVisualStyleBackColor = true;
+            button11.Click += button11_Click;
+            // 
+            // textBox7
+            // 
+            textBox7.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+            textBox7.AutoCompleteSource = AutoCompleteSource.CustomSource;
+            textBox7.Dock = DockStyle.Fill;
+            textBox7.Location = new Point(100, 92);
+            textBox7.Margin = new Padding(3, 4, 3, 4);
+            textBox7.Name = "textBox7";
+            textBox7.Size = new Size(561, 27);
+            textBox7.TabIndex = 26;
+            // 
+            // label51
+            // 
+            label51.AutoSize = true;
+            label51.Dock = DockStyle.Fill;
+            label51.Location = new Point(3, 88);
+            label51.Name = "label51";
+            label51.Size = new Size(91, 88);
+            label51.TabIndex = 25;
+            label51.Text = "Tên sách";
+            // 
+            // textBox30
+            // 
+            textBox30.Dock = DockStyle.Fill;
+            textBox30.Location = new Point(100, 4);
+            textBox30.Margin = new Padding(3, 4, 3, 4);
+            textBox30.Name = "textBox30";
+            textBox30.Size = new Size(561, 27);
+            textBox30.TabIndex = 24;
+            // 
+            // label52
+            // 
+            label52.AutoSize = true;
+            label52.Dock = DockStyle.Fill;
+            label52.Location = new Point(3, 0);
+            label52.Name = "label52";
+            label52.Size = new Size(91, 88);
+            label52.TabIndex = 23;
+            label52.Text = "Mã sách";
+            // 
+            // label57
+            // 
+            label57.AutoSize = true;
+            label57.Dock = DockStyle.Fill;
+            label57.Location = new Point(3, 352);
+            label57.Name = "label57";
+            label57.Size = new Size(91, 88);
+            label57.TabIndex = 4;
+            label57.Text = "Số lượng";
+            // 
+            // textBox36
+            // 
+            textBox36.Dock = DockStyle.Fill;
+            textBox36.Location = new Point(100, 268);
+            textBox36.Margin = new Padding(3, 4, 3, 4);
+            textBox36.Name = "textBox36";
+            textBox36.Size = new Size(561, 27);
+            textBox36.TabIndex = 3;
+            // 
+            // label58
+            // 
+            label58.AutoSize = true;
+            label58.Dock = DockStyle.Fill;
+            label58.Location = new Point(3, 264);
+            label58.Name = "label58";
+            label58.Size = new Size(91, 88);
+            label58.TabIndex = 2;
+            label58.Text = "Loại sách";
+            // 
+            // label59
+            // 
+            label59.AutoSize = true;
+            label59.Dock = DockStyle.Fill;
+            label59.Location = new Point(3, 176);
+            label59.Name = "label59";
+            label59.Size = new Size(91, 88);
+            label59.TabIndex = 0;
+            label59.Text = "Tác giả";
+            // 
+            // textBox37
+            // 
+            textBox37.Dock = DockStyle.Fill;
+            textBox37.Location = new Point(100, 180);
+            textBox37.Margin = new Padding(3, 4, 3, 4);
+            textBox37.Name = "textBox37";
+            textBox37.Size = new Size(561, 27);
+            textBox37.TabIndex = 1;
+            // 
+            // numericUpDown1
+            // 
+            numericUpDown1.Dock = DockStyle.Fill;
+            numericUpDown1.Location = new Point(100, 356);
+            numericUpDown1.Margin = new Padding(3, 4, 3, 4);
+            numericUpDown1.Name = "numericUpDown1";
+            numericUpDown1.Size = new Size(561, 27);
+            numericUpDown1.TabIndex = 29;
+            // 
+            // tabPage1
+            // 
+            tabPage1.Controls.Add(splitContainer1);
+            tabPage1.Location = new Point(4, 29);
+            tabPage1.Margin = new Padding(3, 4, 3, 4);
+            tabPage1.Name = "tabPage1";
+            tabPage1.Padding = new Padding(3, 4, 3, 4);
+            tabPage1.Size = new Size(1070, 537);
+            tabPage1.TabIndex = 0;
+            tabPage1.Text = "Duyệt yêu cầu";
+            tabPage1.UseVisualStyleBackColor = true;
+            // 
+            // splitContainer1
+            // 
+            splitContainer1.Dock = DockStyle.Fill;
+            splitContainer1.Location = new Point(3, 4);
+            splitContainer1.Margin = new Padding(3, 4, 3, 4);
+            splitContainer1.Name = "splitContainer1";
+            // 
+            // splitContainer1.Panel1
+            // 
+            splitContainer1.Panel1.Controls.Add(tableLayoutPanel2);
+            // 
+            // splitContainer1.Panel2
+            // 
+            splitContainer1.Panel2.Controls.Add(tableLayoutPanel1);
+            splitContainer1.Size = new Size(1064, 529);
+            splitContainer1.SplitterDistance = 382;
+            splitContainer1.SplitterWidth = 5;
+            splitContainer1.TabIndex = 26;
+            // 
+            // tableLayoutPanel2
+            // 
+            tableLayoutPanel2.ColumnCount = 1;
+            tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tableLayoutPanel2.Controls.Add(panel2, 0, 2);
+            tableLayoutPanel2.Controls.Add(dataGridView1, 0, 3);
+            tableLayoutPanel2.Controls.Add(panel3, 0, 1);
+            tableLayoutPanel2.Controls.Add(panel4, 0, 0);
+            tableLayoutPanel2.Dock = DockStyle.Fill;
+            tableLayoutPanel2.Location = new Point(0, 0);
+            tableLayoutPanel2.Margin = new Padding(3, 4, 3, 4);
+            tableLayoutPanel2.Name = "tableLayoutPanel2";
+            tableLayoutPanel2.RowCount = 4;
+            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 7.908163F));
+            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 8.163265F));
+            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 8.163265F));
+            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 75.5102F));
+            tableLayoutPanel2.Size = new Size(382, 529);
+            tableLayoutPanel2.TabIndex = 6;
+            // 
+            // panel2
+            // 
+            panel2.Controls.Add(comboBox10);
+            panel2.Controls.Add(label8);
+            panel2.Dock = DockStyle.Fill;
+            panel2.Location = new Point(3, 88);
+            panel2.Margin = new Padding(3, 4, 3, 4);
+            panel2.Name = "panel2";
+            panel2.Size = new Size(376, 35);
+            panel2.TabIndex = 5;
+            // 
+            // comboBox10
+            // 
+            comboBox10.Dock = DockStyle.Right;
+            comboBox10.FormattingEnabled = true;
+            comboBox10.Location = new Point(83, 0);
+            comboBox10.Margin = new Padding(3, 4, 3, 4);
+            comboBox10.Name = "comboBox10";
+            comboBox10.Size = new Size(293, 28);
+            comboBox10.TabIndex = 1;
+            // 
+            // label8
+            // 
+            label8.AutoSize = true;
+            label8.Dock = DockStyle.Left;
+            label8.Location = new Point(0, 0);
+            label8.Name = "label8";
+            label8.Size = new Size(91, 20);
+            label8.TabIndex = 0;
+            label8.Text = "Loại yêu cầu";
+            // 
+            // dataGridView1
+            // 
+            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridView1.Dock = DockStyle.Fill;
+            dataGridView1.Location = new Point(3, 131);
+            dataGridView1.Margin = new Padding(3, 4, 3, 4);
+            dataGridView1.Name = "dataGridView1";
+            dataGridView1.ReadOnly = true;
+            dataGridView1.RowHeadersWidth = 51;
+            dataGridView1.Size = new Size(376, 394);
+            dataGridView1.TabIndex = 2;
+            // 
+            // panel3
+            // 
+            panel3.Controls.Add(comboBox11);
+            panel3.Controls.Add(label9);
+            panel3.Dock = DockStyle.Fill;
+            panel3.Location = new Point(3, 45);
+            panel3.Margin = new Padding(3, 4, 3, 4);
+            panel3.Name = "panel3";
+            panel3.Size = new Size(376, 35);
+            panel3.TabIndex = 4;
+            // 
+            // comboBox11
+            // 
+            comboBox11.Dock = DockStyle.Right;
+            comboBox11.FormattingEnabled = true;
+            comboBox11.Location = new Point(83, 0);
+            comboBox11.Margin = new Padding(3, 4, 3, 4);
+            comboBox11.Name = "comboBox11";
+            comboBox11.Size = new Size(293, 28);
+            comboBox11.TabIndex = 1;
+            // 
+            // label9
+            // 
+            label9.AutoSize = true;
+            label9.Dock = DockStyle.Left;
+            label9.Location = new Point(0, 0);
+            label9.Name = "label9";
+            label9.Size = new Size(52, 20);
+            label9.TabIndex = 0;
+            label9.Text = "Vai trò";
+            // 
+            // panel4
+            // 
+            panel4.Controls.Add(panel16);
+            panel4.Dock = DockStyle.Fill;
+            panel4.Location = new Point(3, 4);
+            panel4.Margin = new Padding(3, 4, 3, 4);
+            panel4.Name = "panel4";
+            panel4.Size = new Size(376, 33);
+            panel4.TabIndex = 0;
+            // 
+            // panel16
+            // 
+            panel16.Controls.Add(button4);
+            panel16.Controls.Add(textBox28);
+            panel16.Controls.Add(label10);
+            panel16.Dock = DockStyle.Fill;
+            panel16.Location = new Point(0, 0);
+            panel16.Margin = new Padding(3, 4, 3, 4);
+            panel16.Name = "panel16";
+            panel16.Size = new Size(376, 33);
+            panel16.TabIndex = 1;
+            // 
+            // button4
+            // 
+            button4.Dock = DockStyle.Right;
+            button4.Location = new Point(290, 0);
+            button4.Margin = new Padding(3, 4, 3, 4);
+            button4.Name = "button4";
+            button4.Size = new Size(86, 33);
+            button4.TabIndex = 2;
+            button4.Text = "Tìm";
+            button4.UseVisualStyleBackColor = true;
+            // 
+            // textBox28
+            // 
+            textBox28.Dock = DockStyle.Left;
+            textBox28.Location = new Point(0, 0);
+            textBox28.Margin = new Padding(3, 4, 3, 4);
+            textBox28.Name = "textBox28";
+            textBox28.Size = new Size(297, 27);
+            textBox28.TabIndex = 1;
+            // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.Dock = DockStyle.Left;
+            label10.Location = new Point(0, 0);
+            label10.Name = "label10";
+            label10.Size = new Size(0, 20);
+            label10.TabIndex = 0;
+            // 
+            // tableLayoutPanel1
+            // 
+            tableLayoutPanel1.ColumnCount = 2;
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 14.66667F));
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 85.3333359F));
+            tableLayoutPanel1.Controls.Add(label2, 0, 3);
+            tableLayoutPanel1.Controls.Add(label3, 0, 4);
+            tableLayoutPanel1.Controls.Add(label4, 0, 5);
+            tableLayoutPanel1.Controls.Add(label5, 0, 6);
+            tableLayoutPanel1.Controls.Add(label6, 0, 7);
+            tableLayoutPanel1.Controls.Add(txtlyc, 1, 8);
+            tableLayoutPanel1.Controls.Add(label23, 0, 8);
+            tableLayoutPanel1.Controls.Add(txtmnyc, 1, 1);
+            tableLayoutPanel1.Controls.Add(label22, 0, 1);
+            tableLayoutPanel1.Controls.Add(txttnyc, 1, 0);
+            tableLayoutPanel1.Controls.Add(label21, 0, 0);
+            tableLayoutPanel1.Controls.Add(txtStatus, 1, 9);
+            tableLayoutPanel1.Controls.Add(tableLayoutPanel5, 1, 10);
+            tableLayoutPanel1.Controls.Add(label7, 0, 9);
+            tableLayoutPanel1.Controls.Add(txtReturnDate, 1, 7);
+            tableLayoutPanel1.Controls.Add(txtBorrowDate, 1, 6);
+            tableLayoutPanel1.Controls.Add(txtCategory, 1, 5);
+            tableLayoutPanel1.Controls.Add(txtAuthor, 1, 4);
+            tableLayoutPanel1.Controls.Add(txtTitle, 1, 3);
+            tableLayoutPanel1.Controls.Add(label1, 0, 2);
+            tableLayoutPanel1.Controls.Add(txtBookId, 1, 2);
+            tableLayoutPanel1.Dock = DockStyle.Fill;
+            tableLayoutPanel1.Location = new Point(0, 0);
+            tableLayoutPanel1.Margin = new Padding(3, 4, 3, 4);
+            tableLayoutPanel1.Name = "tableLayoutPanel1";
+            tableLayoutPanel1.RowCount = 11;
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 9.090909F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 9.090909F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 9.090909F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 9.090909F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 9.090909F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 9.090909F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 9.090909F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 9.090909F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 9.090909F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 9.090909F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 9.090909F));
+            tableLayoutPanel1.Size = new Size(677, 529);
+            tableLayoutPanel1.TabIndex = 24;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Dock = DockStyle.Fill;
+            label2.Location = new Point(3, 144);
+            label2.Name = "label2";
+            label2.Size = new Size(93, 48);
+            label2.TabIndex = 33;
+            label2.Text = "Mã sách";
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Dock = DockStyle.Fill;
+            label3.Location = new Point(3, 192);
+            label3.Name = "label3";
+            label3.Size = new Size(93, 48);
+            label3.TabIndex = 32;
+            label3.Text = "Tên sách";
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Dock = DockStyle.Fill;
+            label4.Location = new Point(3, 240);
+            label4.Name = "label4";
+            label4.Size = new Size(93, 48);
+            label4.TabIndex = 31;
+            label4.Text = "Tác giả";
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Dock = DockStyle.Fill;
+            label5.Location = new Point(3, 288);
+            label5.Name = "label5";
+            label5.Size = new Size(93, 48);
+            label5.TabIndex = 30;
+            label5.Text = "Loại sách";
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Dock = DockStyle.Fill;
+            label6.Location = new Point(3, 336);
+            label6.Name = "label6";
+            label6.Size = new Size(93, 48);
+            label6.TabIndex = 29;
+            label6.Text = "Ngày yêu cầu";
+            // 
+            // txtlyc
+            // 
+            txtlyc.Dock = DockStyle.Fill;
+            txtlyc.Location = new Point(102, 388);
+            txtlyc.Margin = new Padding(3, 4, 3, 4);
+            txtlyc.Name = "txtlyc";
+            txtlyc.ReadOnly = true;
+            txtlyc.Size = new Size(572, 27);
+            txtlyc.TabIndex = 28;
+            // 
+            // label23
+            // 
+            label23.AutoSize = true;
+            label23.Dock = DockStyle.Fill;
+            label23.Location = new Point(3, 384);
+            label23.Name = "label23";
+            label23.Size = new Size(93, 48);
+            label23.TabIndex = 27;
+            label23.Text = "Loại yêu cầu";
+            // 
+            // txtmnyc
+            // 
+            txtmnyc.Dock = DockStyle.Fill;
+            txtmnyc.Location = new Point(102, 52);
+            txtmnyc.Margin = new Padding(3, 4, 3, 4);
+            txtmnyc.Name = "txtmnyc";
+            txtmnyc.ReadOnly = true;
+            txtmnyc.Size = new Size(572, 27);
+            txtmnyc.TabIndex = 26;
+            // 
+            // label22
+            // 
+            label22.AutoSize = true;
+            label22.Dock = DockStyle.Fill;
+            label22.Location = new Point(3, 48);
+            label22.Name = "label22";
+            label22.Size = new Size(93, 48);
+            label22.TabIndex = 25;
+            label22.Text = "Tên người yêu cầu";
+            // 
+            // txttnyc
+            // 
+            txttnyc.Dock = DockStyle.Fill;
+            txttnyc.Location = new Point(102, 4);
+            txttnyc.Margin = new Padding(3, 4, 3, 4);
+            txttnyc.Name = "txttnyc";
+            txttnyc.ReadOnly = true;
+            txttnyc.Size = new Size(572, 27);
+            txttnyc.TabIndex = 24;
+            // 
+            // label21
+            // 
+            label21.AutoSize = true;
+            label21.Dock = DockStyle.Fill;
+            label21.Location = new Point(3, 0);
+            label21.Name = "label21";
+            label21.Size = new Size(93, 48);
+            label21.TabIndex = 23;
+            label21.Text = "Mã người yêu cầu";
+            // 
+            // txtStatus
+            // 
+            txtStatus.Dock = DockStyle.Fill;
+            txtStatus.Location = new Point(102, 436);
+            txtStatus.Margin = new Padding(3, 4, 3, 4);
+            txtStatus.Name = "txtStatus";
+            txtStatus.ReadOnly = true;
+            txtStatus.Size = new Size(572, 27);
+            txtStatus.TabIndex = 19;
+            // 
+            // tableLayoutPanel5
+            // 
+            tableLayoutPanel5.ColumnCount = 2;
+            tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 23F));
+            tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 23F));
+            tableLayoutPanel5.Controls.Add(btnReject, 1, 0);
+            tableLayoutPanel5.Controls.Add(btnApprove, 0, 0);
+            tableLayoutPanel5.Dock = DockStyle.Right;
+            tableLayoutPanel5.Location = new Point(475, 484);
+            tableLayoutPanel5.Margin = new Padding(3, 4, 3, 4);
+            tableLayoutPanel5.Name = "tableLayoutPanel5";
+            tableLayoutPanel5.RowCount = 1;
+            tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tableLayoutPanel5.Size = new Size(199, 41);
+            tableLayoutPanel5.TabIndex = 22;
+            // 
+            // btnReject
+            // 
+            btnReject.Dock = DockStyle.Fill;
+            btnReject.Location = new Point(102, 4);
+            btnReject.Margin = new Padding(3, 4, 3, 4);
+            btnReject.Name = "btnReject";
+            btnReject.Size = new Size(94, 33);
+            btnReject.TabIndex = 1;
+            btnReject.Text = "Từ chối";
+            btnReject.UseVisualStyleBackColor = true;
+            // 
+            // btnApprove
+            // 
+            btnApprove.Dock = DockStyle.Fill;
+            btnApprove.Location = new Point(3, 4);
+            btnApprove.Margin = new Padding(3, 4, 3, 4);
+            btnApprove.Name = "btnApprove";
+            btnApprove.Size = new Size(93, 33);
+            btnApprove.TabIndex = 0;
+            btnApprove.Text = "Duyệt";
+            btnApprove.UseVisualStyleBackColor = true;
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Dock = DockStyle.Fill;
+            label7.Location = new Point(3, 432);
+            label7.Name = "label7";
+            label7.Size = new Size(93, 48);
+            label7.TabIndex = 18;
+            label7.Text = "Số lượng";
+            // 
+            // txtReturnDate
+            // 
+            txtReturnDate.Dock = DockStyle.Fill;
+            txtReturnDate.Location = new Point(102, 340);
+            txtReturnDate.Margin = new Padding(3, 4, 3, 4);
+            txtReturnDate.Name = "txtReturnDate";
+            txtReturnDate.ReadOnly = true;
+            txtReturnDate.Size = new Size(572, 27);
+            txtReturnDate.TabIndex = 11;
+            // 
+            // txtBorrowDate
+            // 
+            txtBorrowDate.Dock = DockStyle.Fill;
+            txtBorrowDate.Location = new Point(102, 292);
+            txtBorrowDate.Margin = new Padding(3, 4, 3, 4);
+            txtBorrowDate.Name = "txtBorrowDate";
+            txtBorrowDate.ReadOnly = true;
+            txtBorrowDate.Size = new Size(572, 27);
+            txtBorrowDate.TabIndex = 9;
+            // 
+            // txtCategory
+            // 
+            txtCategory.Dock = DockStyle.Fill;
+            txtCategory.Location = new Point(102, 244);
+            txtCategory.Margin = new Padding(3, 4, 3, 4);
+            txtCategory.Name = "txtCategory";
+            txtCategory.ReadOnly = true;
+            txtCategory.Size = new Size(572, 27);
+            txtCategory.TabIndex = 7;
+            // 
+            // txtAuthor
+            // 
+            txtAuthor.Dock = DockStyle.Fill;
+            txtAuthor.Location = new Point(102, 196);
+            txtAuthor.Margin = new Padding(3, 4, 3, 4);
+            txtAuthor.Name = "txtAuthor";
+            txtAuthor.ReadOnly = true;
+            txtAuthor.Size = new Size(572, 27);
+            txtAuthor.TabIndex = 5;
+            // 
+            // txtTitle
+            // 
+            txtTitle.Dock = DockStyle.Fill;
+            txtTitle.Location = new Point(102, 148);
+            txtTitle.Margin = new Padding(3, 4, 3, 4);
+            txtTitle.Name = "txtTitle";
+            txtTitle.ReadOnly = true;
+            txtTitle.Size = new Size(572, 27);
+            txtTitle.TabIndex = 3;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Dock = DockStyle.Fill;
+            label1.Location = new Point(3, 96);
+            label1.Name = "label1";
+            label1.Size = new Size(93, 48);
+            label1.TabIndex = 0;
+            label1.Text = "Vai trò";
+            // 
+            // txtBookId
+            // 
+            txtBookId.Dock = DockStyle.Fill;
+            txtBookId.Location = new Point(102, 100);
+            txtBookId.Margin = new Padding(3, 4, 3, 4);
+            txtBookId.Name = "txtBookId";
+            txtBookId.ReadOnly = true;
+            txtBookId.Size = new Size(572, 27);
+            txtBookId.TabIndex = 1;
+            // 
+            // tabControl1
+            // 
+            tabControl1.Controls.Add(tabPage1);
+            tabControl1.Controls.Add(tabPage2);
+            tabControl1.Controls.Add(tabPage3);
+            tabControl1.Controls.Add(tabPage4);
+            tabControl1.Dock = DockStyle.Fill;
+            tabControl1.Location = new Point(0, 30);
+            tabControl1.Margin = new Padding(3, 4, 3, 4);
+            tabControl1.Name = "tabControl1";
+            tabControl1.SelectedIndex = 0;
+            tabControl1.Size = new Size(1078, 570);
+            tabControl1.TabIndex = 0;
             // 
             // Librarian
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(943, 450);
+            ClientSize = new Size(1078, 600);
             Controls.Add(tabControl1);
             Controls.Add(panel1);
             Controls.Add(menuStrip1);
             Icon = (Icon)resources.GetObject("$this.Icon");
+            Margin = new Padding(3, 4, 3, 4);
             Name = "Librarian";
             Text = "Librarian";
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
             tabPage4.ResumeLayout(false);
+            splitContainer3.Panel1.ResumeLayout(false);
+            splitContainer3.Panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)splitContainer3).EndInit();
+            splitContainer3.ResumeLayout(false);
+            tableLayoutPanel6.ResumeLayout(false);
+            panel11.ResumeLayout(false);
+            panel11.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dataGridView2).EndInit();
+            panel12.ResumeLayout(false);
+            panel12.PerformLayout();
+            panel13.ResumeLayout(false);
+            panel17.ResumeLayout(false);
+            panel17.PerformLayout();
+            tableLayoutPanel10.ResumeLayout(false);
+            tableLayoutPanel10.PerformLayout();
             tabPage3.ResumeLayout(false);
+            splitContainer2.Panel1.ResumeLayout(false);
+            splitContainer2.Panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)splitContainer2).EndInit();
+            splitContainer2.ResumeLayout(false);
+            tableLayoutPanel9.ResumeLayout(false);
+            panel8.ResumeLayout(false);
+            panel8.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dataGridView3).EndInit();
+            panel9.ResumeLayout(false);
+            panel9.PerformLayout();
+            panel10.ResumeLayout(false);
+            panel15.ResumeLayout(false);
+            panel15.PerformLayout();
+            tableLayoutPanel7.ResumeLayout(false);
+            tableLayoutPanel7.PerformLayout();
+            tableLayoutPanel8.ResumeLayout(false);
             tabPage2.ResumeLayout(false);
-            tabPage1.ResumeLayout(false);
-            tabControl1.ResumeLayout(false);
-            splitContainer1.Panel1.ResumeLayout(false);
-            splitContainer1.Panel2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)splitContainer1).EndInit();
-            splitContainer1.ResumeLayout(false);
-            tableLayoutPanel2.ResumeLayout(false);
-            panel2.ResumeLayout(false);
-            panel2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
-            panel3.ResumeLayout(false);
-            panel3.PerformLayout();
-            panel4.ResumeLayout(false);
-            panel16.ResumeLayout(false);
-            panel16.PerformLayout();
-            tableLayoutPanel1.ResumeLayout(false);
-            tableLayoutPanel1.PerformLayout();
-            tableLayoutPanel5.ResumeLayout(false);
             splitContainer4.Panel1.ResumeLayout(false);
             splitContainer4.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)splitContainer4).EndInit();
@@ -1948,37 +2067,24 @@
             tableLayoutPanel4.PerformLayout();
             tableLayoutPanel14.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)numericUpDown1).EndInit();
-            splitContainer3.Panel1.ResumeLayout(false);
-            splitContainer3.Panel2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)splitContainer3).EndInit();
-            splitContainer3.ResumeLayout(false);
-            tableLayoutPanel6.ResumeLayout(false);
-            panel11.ResumeLayout(false);
-            panel11.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView2).EndInit();
-            panel12.ResumeLayout(false);
-            panel12.PerformLayout();
-            panel13.ResumeLayout(false);
-            panel17.ResumeLayout(false);
-            panel17.PerformLayout();
-            tableLayoutPanel10.ResumeLayout(false);
-            tableLayoutPanel10.PerformLayout();
-            splitContainer2.Panel1.ResumeLayout(false);
-            splitContainer2.Panel2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)splitContainer2).EndInit();
-            splitContainer2.ResumeLayout(false);
-            tableLayoutPanel9.ResumeLayout(false);
-            panel8.ResumeLayout(false);
-            panel8.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView3).EndInit();
-            panel9.ResumeLayout(false);
-            panel9.PerformLayout();
-            panel10.ResumeLayout(false);
-            panel15.ResumeLayout(false);
-            panel15.PerformLayout();
-            tableLayoutPanel7.ResumeLayout(false);
-            tableLayoutPanel7.PerformLayout();
-            tableLayoutPanel8.ResumeLayout(false);
+            tabPage1.ResumeLayout(false);
+            splitContainer1.Panel1.ResumeLayout(false);
+            splitContainer1.Panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)splitContainer1).EndInit();
+            splitContainer1.ResumeLayout(false);
+            tableLayoutPanel2.ResumeLayout(false);
+            panel2.ResumeLayout(false);
+            panel2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            panel3.ResumeLayout(false);
+            panel3.PerformLayout();
+            panel4.ResumeLayout(false);
+            panel16.ResumeLayout(false);
+            panel16.PerformLayout();
+            tableLayoutPanel1.ResumeLayout(false);
+            tableLayoutPanel1.PerformLayout();
+            tableLayoutPanel5.ResumeLayout(false);
+            tabControl1.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }

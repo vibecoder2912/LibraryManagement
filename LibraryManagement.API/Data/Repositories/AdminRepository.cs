@@ -254,7 +254,7 @@ public class AdminRepository
             }
 
             // Hash the new password using BCrypt
-            user.Account.Password = BCrypt.Net.BCrypt.HashPassword(newPassword);
+            user.Account.PasswordHash = BCrypt.Net.BCrypt.HashPassword(newPassword);
 
             _context.Accounts.Update(user.Account);
             await _context.SaveChangesAsync();
