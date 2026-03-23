@@ -55,7 +55,7 @@ namespace LibraryManagement
             // --- Validate input ---
             if (string.IsNullOrWhiteSpace(username))
             {
-                MessageBox.Show("Please enter your username.", "Input Error",
+                MessageBox.Show("Vui lòng nhập tên đăng nhập.", "Lỗi nhập liệu",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 usernametb.Focus();
                 return;
@@ -63,7 +63,7 @@ namespace LibraryManagement
 
             if (string.IsNullOrWhiteSpace(password))
             {
-                MessageBox.Show("Please enter your password.", "Input Error",
+                MessageBox.Show("Vui lòng nhập mật khẩu.", "Lỗi nhập liệu",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 passtb.Focus();
                 return;
@@ -71,7 +71,7 @@ namespace LibraryManagement
 
             // --- Authenticate via API ---
             Loginbtn.Enabled = false;
-            Loginbtn.Text = "Authenticating...";
+            Loginbtn.Text = "Đang xác thực...";
 
             try
             {
@@ -90,16 +90,16 @@ namespace LibraryManagement
                 if (!result.Success || result.Data == null)
                 {
                     // SHOW DETAILED ERROR TO USER
-                    var errorMsg = $"Login Failed\n\n" +
-                                   $"Error:\n{result.Message}\n\n" +
-                                   $"Troubleshooting:\n" +
-                                   $"1. Check username and password\n" +
-                                   $"2. Verify network connectivity\n" +
-                                   $"3. Check Azure App Service status\n" +
-                                   $"4. Look for diagnostic log in:\n" +
+                    var errorMsg = $"Đăng nhập thất bại\n\n" +
+                                   $"Lỗi:\n{result.Message}\n\n" +
+                                   $"Khắc phục sự cố:\n" +
+                                   $"1. Kiểm tra tên đăng nhập và mật khẩu\n" +
+                                   $"2. Xác minh kết nối mạng\n" +
+                                   $"3. Kiểm tra trạng thái Azure App Service\n" +
+                                   $"4. Tìm nhật ký chẩn đoán trong:\n" +
                                    $"   {Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "LibraryManagement", "LibraryManagement.log")}";
 
-                    MessageBox.Show(errorMsg, "Login Failed",
+                    MessageBox.Show(errorMsg, "Đăng nhập thất bại",
                         MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
@@ -108,6 +108,7 @@ namespace LibraryManagement
 
                 // Save token and user info
                 AppConfig.JwtToken = loginResponse.Token;
+                AppConfig.RefreshToken = loginResponse.RefreshToken;
                 AppConfig.CurrentUserId = loginResponse.User.UserID;
                 AppConfig.CurrentUsername = loginResponse.User.Username;
                 AppConfig.CurrentRoleName = loginResponse.User.RoleName;
@@ -116,7 +117,7 @@ namespace LibraryManagement
                 Console.WriteLine($"[LOGIN] User ID: {loginResponse.User.UserID}, Role: {loginResponse.User.RoleName}");
 
                 // Login successful
-                MessageBox.Show("Login successful!", "Success",
+                MessageBox.Show("Đăng nhập thành công!", "Thành công",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 // Hide login form and show role-specific form
@@ -127,7 +128,7 @@ namespace LibraryManagement
                     "Lecturer" => new Lecturer(username),
                     "Librarian" => new Librarian(username),
                     "Admin" => new Admin(username),
-                    _ => throw new InvalidOperationException($"Unknown role: {loginResponse.User.RoleName}")
+                    _ => throw new InvalidOperationException($"Vai trò không xác định: {loginResponse.User.RoleName}")
                 };
                 mainForm.FormClosed += (s, args) =>
                 {
@@ -141,14 +142,14 @@ namespace LibraryManagement
                 Console.WriteLine($"[LOGIN] ❌ UNHANDLED EXCEPTION: {ex.Message}");
                 Console.WriteLine($"[LOGIN] Stack Trace: {ex.StackTrace}");
                 
-                MessageBox.Show($"Login Error:\n\n{ex.Message}\n\n" +
-                               $"Please contact support if this persists.",
-                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"Lỗi đăng nhập:\n\n{ex.Message}\n\n" +
+                               $"Vui lòng liên hệ hỗ trợ nếu sự cố này tiếp tục.",
+                    "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             finally
             {
                 Loginbtn.Enabled = true;
-                Loginbtn.Text = "Login";
+                Loginbtn.Text = "Đăng nhập";
             }
         }
 

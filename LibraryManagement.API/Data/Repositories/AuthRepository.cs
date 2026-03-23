@@ -343,4 +343,119 @@ public class AuthRepository
             return null;
         }
     }
+
+    public async Task<RefreshToken?> SaveRefreshTokenAsync(int accountId, string token, DateTime expiryDate)
+    {
+        try
+        {
+            _logger.LogDebug("[REFRESH_TOKEN] Saving refresh token for AccountID: {AccountID}", accountId);
+            
+            var refreshToken = new RefreshToken
+            {
+                AccountID = accountId,
+                Token = token,
+                ExpiryDate = expiryDate,
+                CreatedDate = DateTime.UtcNow
+            };
+
+            _context.RefreshTokens.Add(refreshToken);
+            await _context.SaveChangesAsync();
+
+            _logger.LogInformation("[REFRESH_TOKEN] Refresh token saved successfully for AccountID: {AccountID}", accountId);
+            return refreshToken;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "[REFRESH_TOKEN] Error saving refresh token for AccountID: {AccountID}", accountId);
+            return null;
+        }
+    }
+
+    public async Task<RefreshToken?> GetValidRefreshTokenAsync(string token)
+    {
+        try
+        {
+            _logger.LogDebug("[REFRESH_TOKEN] Retrieving refresh token");
+            var refreshToken = await _context.RefreshTokens
+                .Include(rt => rt.Account)
+                .FirstOrDefaultAsync(rt => rt.Token == token);
+
+            if (refreshToken == null)
+            {
+                _logger.LogWarning("[REFRESH_TOKEN] Refresh token not found");
+                return null;
+            }
+
+            if (!refreshToken.IsValid)
+            {
+                _logger.LogWarning("[REFRESH_TOKEN] Refresh token is invalid (expired or revoked)");
+                return null;
+            }
+
+            _logger.LogInformation("[REFRESH_TOKEN] Valid refresh token retrieved for AccountID: {AccountID}", refreshToken.AccountID);
+            return refreshToken;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "[REFRESH_TOKEN] Error retrieving refresh token");
+            return null;
+        }
+    }
+
+    public async Task<bool> RevokeRefreshTokenAsync(string token)
+    {
+        try
+        {
+            _logger.LogDebug("[REFRESH_TOKEN] Revoking refresh token");
+            var refreshToken = await _context.RefreshTokens
+                .FirstOrDefaultAsync(rt => rt.Token == token);
+
+            if (refreshToken == null)
+            {
+                _logger.LogWarning("[REFRESH_TOKEN] Refresh token not found for revocation");
+                return false;
+            }
+
+            refreshToken.RevokedDate = DateTime.UtcNow;
+            await _context.SaveChangesAsync();
+
+            _logger.LogInformation("[REFRESH_TOKEN] Refresh token revoked successfully");
+            return true;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "[REFRESH_TOKEN] Error revoking refresh token");
+            return false;
+        }
+    }
+
+    public async Task<bool> RevokeAllUserRefreshTokensAsync(int accountId)
+    {
+        try
+        {
+            _logger.LogDebug("[REFRESH_TOKEN] Revoking all refresh tokens for AccountID: {AccountID}", accountId);
+            var tokens = await _context.RefreshTokens
+                .Where(rt => rt.AccountID == accountId && rt.RevokedDate == null)
+                .ToListAsync();
+
+            foreach (var token in tokens)
+            {
+                token.RevokedDate = DateTime.UtcNow;
+            }
+
+            if (tokens.Count > 0)
+            {
+                await _context.SaveChangesAsync();
+            }
+
+            _logger.LogInformation("[REFRESH_TOKEN] All refresh tokens revoked for AccountID: {AccountID}", accountId);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "[REFRESH_TOKEN] Error revoking all refresh tokens for AccountID: {AccountID}", accountId);
+            return false;
+        }
+    }
 }
+

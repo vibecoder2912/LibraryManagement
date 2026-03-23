@@ -2,6 +2,7 @@ using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
 using System.Windows.Forms;
+using LibraryManagement.Models;
 
 namespace LibraryManagement.Services;
 
@@ -327,6 +328,158 @@ public class ApiClient
         }
     }
 
+    public async Task<ApiResponse<RefreshTokenResponse>> RefreshTokenAsync()
+    {
+        try
+        {
+            if (string.IsNullOrWhiteSpace(AppConfig.JwtToken) || string.IsNullOrWhiteSpace(AppConfig.RefreshToken))
+            {
+                _logger.LogWarning("Cannot refresh token: JWT or Refresh token is missing");
+                return new ApiResponse<RefreshTokenResponse> 
+                { 
+                    Success = false, 
+                    Message = "Refresh token không khả dụng. Vui lòng đăng nhập lại." 
+                };
+            }
+
+            _logger.LogInformation("[TOKEN_REFRESH] Attempting to refresh token");
+            _diagnosticLogger.Log($"[TOKEN_REFRESH] Current JWT length: {AppConfig.JwtToken?.Length ?? 0}");
+            _diagnosticLogger.Log($"[TOKEN_REFRESH] Current Refresh token length: {AppConfig.RefreshToken?.Length ?? 0}");
+
+            var request = new 
+            { 
+                token = AppConfig.JwtToken, 
+                refreshToken = AppConfig.RefreshToken 
+            };
+
+            var response = await _httpClient.PostAsJsonAsync("/api/auth/refresh", request);
+            var result = await HandleResponse<RefreshTokenResponse>(response);
+
+            if (result.Success && result.Data != null)
+            {
+                _logger.LogInformation("[TOKEN_REFRESH] Token refresh successful");
+                _diagnosticLogger.Log($"[TOKEN_REFRESH] New token generated");
+
+                // Update stored tokens
+                AppConfig.JwtToken = result.Data.Token;
+                AppConfig.RefreshToken = result.Data.RefreshToken;
+
+                // Update authorization header
+                if (!string.IsNullOrWhiteSpace(result.Data.Token))
+                {
+                    SetAuthorizationToken(result.Data.Token);
+                }
+
+                return result;
+            }
+
+            _logger.LogWarning($"[TOKEN_REFRESH] Token refresh failed: {result.Message}");
+            return result;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError("[TOKEN_REFRESH] Token refresh error", ex);
+            _diagnosticLogger.LogError("[TOKEN_REFRESH] Exception during refresh", ex);
+            return new ApiResponse<RefreshTokenResponse> 
+            { 
+                Success = false, 
+                Message = $"Token refresh error: {ex.Message}" 
+            };
+        }
+    }
+
+    public async Task<bool> EnsureTokenValidAsync()
+    {
+        try
+        {
+            if (string.IsNullOrWhiteSpace(AppConfig.JwtToken))
+            {
+                _logger.LogWarning("[TOKEN_VALIDATION] No JWT token available");
+                return false;
+            }
+
+            // Check if we can decode the token and check expiry
+            if (!IsTokenExpiringSoon(AppConfig.JwtToken))
+            {
+                _diagnosticLogger.Log($"[TOKEN_VALIDATION] Token is still valid");
+                return true;
+            }
+
+            _logger.LogInformation("[TOKEN_VALIDATION] Token expiring soon, attempting refresh");
+
+            if (string.IsNullOrWhiteSpace(AppConfig.RefreshToken))
+            {
+                _logger.LogWarning("[TOKEN_VALIDATION] Refresh token not available");
+                AppConfig.ClearAuthentication();
+                return false;
+            }
+
+            // Attempt to refresh the token
+            var refreshResult = await RefreshTokenAsync();
+
+            if (!refreshResult.Success)
+            {
+                _logger.LogWarning("[TOKEN_VALIDATION] Token refresh failed, clearing authentication");
+                AppConfig.ClearAuthentication();
+                return false;
+            }
+
+            _logger.LogInformation("[TOKEN_VALIDATION] Token successfully refreshed");
+            return true;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError("[TOKEN_VALIDATION] Error validating/refreshing token", ex);
+            AppConfig.ClearAuthentication();
+            return false;
+        }
+    }
+
+    private bool IsTokenExpiringSoon(string token)
+    {
+        try
+        {
+            // Simple check: decode the JWT and check if expiry is within 5 minutes
+            var parts = token.Split('.');
+            if (parts.Length != 3) return true; // Invalid token
+
+            var payload = parts[1];
+            // Add padding if needed
+            while (payload.Length % 4 != 0)
+                payload += "=";
+
+            var jsonBytes = Convert.FromBase64String(payload);
+            var json = System.Text.Encoding.UTF8.GetString(jsonBytes);
+            
+            using (JsonDocument doc = JsonDocument.Parse(json))
+            {
+                var root = doc.RootElement;
+                if (root.TryGetProperty("exp", out var expProp) && expProp.TryGetInt64(out var expValue))
+                {
+                    var expiryTime = UnixTimeStampToDateTime(expValue);
+                    var thresholdTime = DateTime.UtcNow.AddMinutes(5); // Refresh if expiring within 5 minutes
+                    
+                    _diagnosticLogger.Log($"[TOKEN_EXPIRY] Expiry time: {expiryTime:O}, Threshold: {thresholdTime:O}");
+                    return expiryTime <= thresholdTime;
+                }
+            }
+
+            return true; // If we can't determine expiry, treat as expiring
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError("[TOKEN_EXPIRY] Error checking token expiry", ex);
+            return true; // If we can't check, treat as expiring
+        }
+    }
+
+    private DateTime UnixTimeStampToDateTime(long unixTimeStamp)
+    {
+        var dateTime = new DateTime(1970, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc);
+        dateTime = dateTime.AddSeconds(unixTimeStamp).ToUniversalTime();
+        return dateTime;
+    }
+
     private async Task<ApiResponse<T>> HandleResponse<T>(HttpResponseMessage response)
     {
         try
@@ -453,6 +606,7 @@ public class LoginResponse
     public bool Success { get; set; }
     public string Message { get; set; } = string.Empty;
     public string? Token { get; set; }
+    public string? RefreshToken { get; set; }
     public UserDto? User { get; set; }
 }
 

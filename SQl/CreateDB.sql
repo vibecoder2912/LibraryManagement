@@ -1,94 +1,80 @@
 -- LibraryMngt Database Creation Script
 -- This script creates the complete database schema for the Library Management System
 
--- Drop database if exists (for rebuild)
-IF EXISTS (SELECT * FROM sys.databases WHERE name = N'LibraryMngt')
-BEGIN
-    ALTER DATABASE [LibraryMngt] SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
-    DROP DATABASE [LibraryMngt];
-END
-GO
-
--- Create database
-CREATE DATABASE [LibraryMngt]
-GO
-
-USE [LibraryMngt]
-GO
 
 -- ===================================
 -- Create Tables
 -- ===================================
 
--- 1. Roles Table
-CREATE TABLE [Roles] (
-    [RoleID] INT PRIMARY KEY IDENTITY(1,1),
-    [RoleName] NVARCHAR(50) NOT NULL UNIQUE,
-    [Description] NVARCHAR(500) NULL
+-- 1. Vai Trò Table
+CREATE TABLE [Vai Trò] (
+    [Vai Trò ID] INT PRIMARY KEY IDENTITY(1,1),
+    [Tên vai trò] NVARCHAR(50) NOT NULL UNIQUE,
+    [Mô tả] NVARCHAR(500) NULL
 )
 GO
 
--- 2. Accounts Table (Login credentials)
-CREATE TABLE [Accounts] (
-    [AccountID] INT PRIMARY KEY IDENTITY(1,1),
-    [Username] NVARCHAR(100) NOT NULL UNIQUE,
-    [PasswordHash] NVARCHAR(MAX) NOT NULL,
-    [RoleID] INT NOT NULL,
-    [Status] NVARCHAR(20) NOT NULL DEFAULT 'Active',
-    [CreatedDate] DATETIME NOT NULL DEFAULT GETUTCDATE(),
-    FOREIGN KEY ([RoleID]) REFERENCES [Roles]([RoleID])
+-- 2. Tài khoản Table (Thông tin đăng nhập)
+CREATE TABLE [Tài khoản] (
+    [Tài khoản ID] INT PRIMARY KEY IDENTITY(1,1),
+    [Tên đăng nhập] NVARCHAR(100) NOT NULL UNIQUE,
+    [Mật khẩu băm] NVARCHAR(MAX) NOT NULL,
+    [Vai trò ID] INT NOT NULL,
+    [Trạng thái] NVARCHAR(20) NOT NULL DEFAULT N'Hoạt động',
+    [Ngày tạo] DATETIME NOT NULL DEFAULT GETUTCDATE(),
+    FOREIGN KEY ([Vai trò ID]) REFERENCES [Vai Trò]([Vai Trò ID])
 )
 GO
 
--- 3. Users Table (User profile information)
-CREATE TABLE [Users] (
-    [UserID] INT PRIMARY KEY IDENTITY(1,1),
-    [Username] NVARCHAR(100) NOT NULL UNIQUE,
-    [FullName] NVARCHAR(200) NOT NULL,
+-- 3. Người dùng Table (Thông tin hồ sơ)
+CREATE TABLE [Người dùng] (
+    [Người dùng ID] INT PRIMARY KEY IDENTITY(1,1),
+    [Tên đăng nhập] NVARCHAR(100) NOT NULL UNIQUE,
+    [Họ tên] NVARCHAR(200) NOT NULL,
     [Email] NVARCHAR(100) NULL,
-    [Phone] NVARCHAR(20) NULL,
-    [UserType] NVARCHAR(20) NULL,
-    [CreatedDate] DATETIME NOT NULL DEFAULT GETUTCDATE()
+    [SĐT] NVARCHAR(20) NULL,
+    [Loại người dùng] NVARCHAR(20) NULL,
+    [Ngày tạo] DATETIME NOT NULL DEFAULT GETUTCDATE()
 )
 GO
 
--- Add foreign key from Users.Username to Accounts.Username to match EF Core one-to-one mapping
-ALTER TABLE [Users]
-    ADD CONSTRAINT FK_Users_Accounts_Username FOREIGN KEY ([Username]) REFERENCES [Accounts]([Username]);
+-- Thêm khóa ngoại từ Người dùng.Tên đăng nhập đến Tài khoản.Tên đăng nhập
+ALTER TABLE [Người dùng]
+    ADD CONSTRAINT FK_Người_dùng_Tài_khoản_Tên_đăng_nhập FOREIGN KEY ([Tên đăng nhập]) REFERENCES [Tài khoản]([Tên đăng nhập]);
 GO
 
--- 4. Books Table
-CREATE TABLE [Books] (
-    [BookID] INT PRIMARY KEY IDENTITY(1,1),
-    [Title] NVARCHAR(300) NOT NULL,
-    [Author] NVARCHAR(200) NOT NULL,
-    [Category] NVARCHAR(100) NULL,
-    [TotalQuantity] INT NOT NULL DEFAULT 0,
-    [AvailableQuantity] INT NOT NULL DEFAULT 0,
-    [CreatedDate] DATETIME NOT NULL DEFAULT GETUTCDATE()
+-- 4. Sách Table
+CREATE TABLE [Sách] (
+    [Sách ID] INT PRIMARY KEY IDENTITY(1,1),
+    [Tiêu đề] NVARCHAR(300) NOT NULL,
+    [Tác giả] NVARCHAR(200) NOT NULL,
+    [Thể loại] NVARCHAR(100) NULL,
+    [Số lượng tổng] INT NOT NULL DEFAULT 0,
+    [Số lượng còn] INT NOT NULL DEFAULT 0,
+    [Ngày tạo] DATETIME NOT NULL DEFAULT GETUTCDATE()
 )
 GO
 
--- 5. Requests Table
-CREATE TABLE [Requests] (
-    [RequestID] INT PRIMARY KEY IDENTITY(1,1),
-    [SenderID] INT NOT NULL,
-    [BookID] INT NULL,
-    [RequestType] NVARCHAR(50) NOT NULL, -- 'Muon'(Borrow), 'Sach moi'(New Book), 'Renewal'
-    [Description] NVARCHAR(MAX) NULL,
-    [RequestedTitle] NVARCHAR(300) NULL,
-    [RequestedAuthor] NVARCHAR(200) NULL,
-    [RequestedCategory] NVARCHAR(100) NULL,
-    [RequestedQuantity] INT NULL,
-    [RequestDate] DATETIME NOT NULL DEFAULT GETUTCDATE(),
-    [Status] INT NOT NULL DEFAULT 0, -- 0=Pending, 1=Approved, 2=Rejected, 3=Completed
-    [ApproverID] INT NULL,
-    [ApprovalDate] DATETIME NULL,
-    [DueDate] DATETIME NULL,
-    [ReturnDate] DATETIME NULL,
-    FOREIGN KEY ([SenderID]) REFERENCES [Users]([UserID]),
-    FOREIGN KEY ([BookID]) REFERENCES [Books]([BookID]),
-    FOREIGN KEY ([ApproverID]) REFERENCES [Users]([UserID])
+-- 5. Yêu cầu Table
+CREATE TABLE [Yêu cầu] (
+    [Yêu cầu ID] INT PRIMARY KEY IDENTITY(1,1),
+    [Người gửi ID] INT NOT NULL,
+    [Sách ID] INT NULL,
+    [Loại yêu cầu] NVARCHAR(50) NOT NULL, -- 'Mượn', 'Sách mới', 'Gia hạn'
+    [Mô tả] NVARCHAR(MAX) NULL,
+    [Tiêu đề yêu cầu] NVARCHAR(300) NULL,
+    [Tác giả yêu cầu] NVARCHAR(200) NULL,
+    [Thể loại yêu cầu] NVARCHAR(100) NULL,
+    [Số lượng yêu cầu] INT NULL,
+    [Ngày yêu cầu] DATETIME NOT NULL DEFAULT GETUTCDATE(),
+    [Trạng thái] INT NOT NULL DEFAULT 0, -- 0=Chờ duyệt, 1=Đã duyệt, 2=Đã từ chối, 3=Hoàn thành
+    [Người duyệt ID] INT NULL,
+    [Ngày duyệt] DATETIME NULL,
+    [Hạn trả] DATETIME NULL,
+    [Ngày trả] DATETIME NULL,
+    FOREIGN KEY ([Người gửi ID]) REFERENCES [Người dùng]([Người dùng ID]),
+    FOREIGN KEY ([Sách ID]) REFERENCES [Sách]([Sách ID]),
+    FOREIGN KEY ([Người duyệt ID]) REFERENCES [Người dùng]([Người dùng ID])
 )
 GO
 
@@ -96,29 +82,29 @@ GO
 -- Create Indexes for Performance
 -- ===================================
 
-CREATE INDEX [IX_Accounts_RoleID] ON [Accounts]([RoleID])
+CREATE INDEX [IX_Tài_khoản_Vai_trò_ID] ON [Tài khoản]([Vai trò ID])
 GO
 
-CREATE INDEX [IX_Requests_SenderID] ON [Requests]([SenderID])
+CREATE INDEX [IX_Yêu_cầu_Người_gửi_ID] ON [Yêu cầu]([Người gửi ID])
 GO
 
-CREATE INDEX [IX_Requests_BookID] ON [Requests]([BookID])
+CREATE INDEX [IX_Yêu_cầu_Sách_ID] ON [Yêu cầu]([Sách ID])
 GO
 
-CREATE INDEX [IX_Requests_ApproverID] ON [Requests]([ApproverID])
+CREATE INDEX [IX_Yêu_cầu_Người_duyệt_ID] ON [Yêu cầu]([Người duyệt ID])
 GO
 
-CREATE INDEX [IX_Requests_Status] ON [Requests]([Status])
+CREATE INDEX [IX_Yêu_cầu_Trạng_thái] ON [Yêu cầu]([Trạng thái])
 GO
 
-CREATE INDEX [IX_Requests_RequestDate] ON [Requests]([RequestDate])
+CREATE INDEX [IX_Yêu_cầu_Ngày_yêu_cầu] ON [Yêu cầu]([Ngày yêu cầu])
 GO
 
 -- ===================================
 -- Insert Default Roles
 -- ===================================
 
-INSERT INTO [Roles] ([RoleName], [Description]) VALUES
+INSERT INTO [Vai Trò] ([Tên vai trò], [Mô tả]) VALUES
 ('Student', 'Student role - can borrow books and request new books'),
 ('Lecturer', 'Lecturer role - can borrow books with extended due dates'),
 ('Librarian', 'Librarian role - can manage books and approve/reject requests'),
@@ -129,7 +115,7 @@ GO
 -- Insert Sample Books
 -- ===================================
 
-INSERT INTO [Books] ([Title], [Author], [Category], [TotalQuantity], [AvailableQuantity]) VALUES
+INSERT INTO [Sách] ([Tiêu đề], [Tác giả], [Thể loại], [Số lượng tổng], [Số lượng còn]) VALUES
 ('Introduction to Algorithms', 'Thomas H. Cormen', 'Computer Science', 5, 3),
 ('Clean Code', 'Robert C. Martin', 'Programming', 4, 2),
 ('The Pragmatic Programmer', 'Andrew Hunt', 'Programming', 3, 3),
@@ -156,20 +142,20 @@ BEGIN
     -- Return account information including stored PasswordHash. The application
     -- is responsible for verifying the incoming password using BCrypt.
     SELECT 
-        a.AccountID,
-        a.Username,
-        a.PasswordHash,
-        a.RoleID,
-        r.RoleName,
-        u.UserID,
-        u.FullName,
-        u.Email,
-        u.Phone,
-        u.UserType
-    FROM dbo.Accounts a
-    INNER JOIN dbo.Roles r ON a.RoleID = r.RoleID
-    LEFT JOIN dbo.Users u ON a.Username = u.Username
-    WHERE a.Username = @Username;
+        a.[Tài khoản ID],
+        a.[Tên đăng nhập],
+        a.[Mật khẩu băm],
+        a.[Vai trò ID],
+        r.[Tên vai trò],
+        u.[Người dùng ID],
+        u.[Họ tên],
+        u.[Email],
+        u.[SĐT],
+        u.[Loại người dùng]
+    FROM dbo.[Tài khoản] a
+    INNER JOIN dbo.[Vai Trò] r ON a.[Vai trò ID] = r.[Vai Trò ID]
+    LEFT JOIN dbo.[Người dùng] u ON a.[Tên đăng nhập] = u.[Tên đăng nhập]
+    WHERE a.[Tên đăng nhập] = @Username;
 END
 GO
 
@@ -210,16 +196,16 @@ BEGIN
         END
 
         -- Check if username exists
-        IF EXISTS (SELECT 1 FROM [Accounts] WHERE Username = @Username)
+        IF EXISTS (SELECT 1 FROM [Tài khoản] WHERE [Tên đăng nhập] = @Username)
         BEGIN
             ROLLBACK TRANSACTION;
             RAISERROR('Username already exists', 16, 1);
             RETURN;
         END
 
-        -- Get RoleID
+        -- Get Vai trò ID
         DECLARE @RoleID INT;
-        SELECT @RoleID = RoleID FROM [Roles] WHERE RoleName = @RoleName;
+        SELECT @RoleID = [Vai Trò ID] FROM [Vai Trò] WHERE [Tên vai trò] = @RoleName;
 
         IF @RoleID IS NULL
         BEGIN
@@ -228,12 +214,12 @@ BEGIN
             RETURN;
         END
 
-        -- Insert into Accounts first to satisfy FK if present
-        INSERT INTO [Accounts] (Username, PasswordHash, RoleID, Status)
-        VALUES (@Username, @PasswordHash, @RoleID, 'Active');
+        -- Insert into Tài khoản first to satisfy FK if present
+        INSERT INTO [Tài khoản] ([Tên đăng nhập], [Mật khẩu băm], [Vai trò ID], [Trạng thái])
+        VALUES (@Username, @PasswordHash, @RoleID, N'Hoạt động');
 
-        -- Insert into Users (Email/Phone/UserType may be NULL)
-        INSERT INTO [Users] (Username, FullName, Email, Phone, UserType)
+        -- Insert into Người dùng (Email/Phone/UserType may be NULL)
+        INSERT INTO [Người dùng] ([Tên đăng nhập], [Họ tên], [Email], [SĐT], [Loại người dùng])
         VALUES (@Username, @FullName, @Email, @Phone, @UserType);
 
         COMMIT TRANSACTION;
@@ -255,16 +241,16 @@ BEGIN
     SET NOCOUNT ON;
     
     SELECT 
-        BookID,
-        Title,
-        Author,
-        Category,
-        TotalQuantity,
-        AvailableQuantity,
-        CreatedDate
-    FROM [Books]
-    WHERE (@OnlyAvailable = 0) OR (AvailableQuantity > 0)
-    ORDER BY Title ASC
+        [Sách ID],
+        [Tiêu đề],
+        [Tác giả],
+        [Thể loại],
+        [Số lượng tổng],
+        [Số lượng còn],
+        [Ngày tạo]
+    FROM [Sách]
+    WHERE (@OnlyAvailable = 0) OR ([Số lượng còn] > 0)
+    ORDER BY [Tiêu đề] ASC
 END
 GO
 
@@ -276,15 +262,15 @@ BEGIN
     SET NOCOUNT ON;
     
     SELECT 
-        BookID,
-        Title,
-        Author,
-        Category,
-        TotalQuantity,
-        AvailableQuantity,
-        CreatedDate
-    FROM [Books]
-    WHERE BookID = @BookID
+        [Sách ID],
+        [Tiêu đề],
+        [Tác giả],
+        [Thể loại],
+        [Số lượng tổng],
+        [Số lượng còn],
+        [Ngày tạo]
+    FROM [Sách]
+    WHERE [Sách ID] = @BookID
 END
 GO
 
@@ -298,7 +284,7 @@ AS
 BEGIN
     SET NOCOUNT ON;
     
-    INSERT INTO [Books] (Title, Author, Category, TotalQuantity, AvailableQuantity)
+    INSERT INTO [Sách] ([Tiêu đề], [Tác giả], [Thể loại], [Số lượng tổng], [Số lượng còn])
     VALUES (@Title, @Author, @Category, @TotalQuantity, @TotalQuantity)
     
     SELECT SCOPE_IDENTITY() AS BookID
@@ -313,10 +299,10 @@ AS
 BEGIN
     SET NOCOUNT ON;
     
-    UPDATE [Books]
-    SET AvailableQuantity = AvailableQuantity + @QuantityChange,
-        TotalQuantity = TotalQuantity + @QuantityChange
-    WHERE BookID = @BookID
+    UPDATE [Sách]
+    SET [Số lượng còn] = [Số lượng còn] + @QuantityChange,
+        [Số lượng tổng] = [Số lượng tổng] + @QuantityChange
+    WHERE [Sách ID] = @BookID
     
     IF @@ROWCOUNT = 0
     BEGIN
@@ -339,7 +325,7 @@ BEGIN
     
     BEGIN TRY
         -- Check if book exists
-        IF NOT EXISTS (SELECT 1 FROM [Books] WHERE BookID = @BookID)
+        IF NOT EXISTS (SELECT 1 FROM [Sách] WHERE [Sách ID] = @BookID)
         BEGIN
             ROLLBACK TRANSACTION
             RAISERROR('Book not found', 16, 1)
@@ -350,7 +336,7 @@ BEGIN
         IF @TotalQuantity IS NOT NULL
         BEGIN
             DECLARE @CurrentTotal INT, @AvailableQty INT, @BorrowedQty INT
-            SELECT @CurrentTotal = TotalQuantity, @AvailableQty = AvailableQuantity FROM [Books] WHERE BookID = @BookID
+            SELECT @CurrentTotal = [Số lượng tổng], @AvailableQty = [Số lượng còn] FROM [Sách] WHERE [Sách ID] = @BookID
             SET @BorrowedQty = @CurrentTotal - @AvailableQty
             
             IF @TotalQuantity < @BorrowedQty
@@ -361,24 +347,24 @@ BEGIN
             END
             
             -- Update available quantity accordingly
-            UPDATE [Books]
+            UPDATE [Sách]
             SET 
-                Title = COALESCE(@Title, Title),
-                Author = COALESCE(@Author, Author),
-                Category = COALESCE(@Category, Category),
-                TotalQuantity = @TotalQuantity,
-                AvailableQuantity = @TotalQuantity - @BorrowedQty
-            WHERE BookID = @BookID
+                [Tiêu đề] = COALESCE(@Title, [Tiêu đề]),
+                [Tác giả] = COALESCE(@Author, [Tác giả]),
+                [Thể loại] = COALESCE(@Category, [Thể loại]),
+                [Số lượng tổng] = @TotalQuantity,
+                [Số lượng còn] = @TotalQuantity - @BorrowedQty
+            WHERE [Sách ID] = @BookID
         END
         ELSE
         BEGIN
             -- Update without changing quantities
-            UPDATE [Books]
+            UPDATE [Sách]
             SET 
-                Title = COALESCE(@Title, Title),
-                Author = COALESCE(@Author, Author),
-                Category = COALESCE(@Category, Category)
-            WHERE BookID = @BookID
+                [Tiêu đề] = COALESCE(@Title, [Tiêu đề]),
+                [Tác giả] = COALESCE(@Author, [Tác giả]),
+                [Thể loại] = COALESCE(@Category, [Thể loại])
+            WHERE [Sách ID] = @BookID
         END
 
         COMMIT TRANSACTION
@@ -408,7 +394,7 @@ BEGIN
     
     BEGIN TRY
         -- Check if user exists
-        IF NOT EXISTS (SELECT 1 FROM [Users] WHERE UserID = @SenderID)
+        IF NOT EXISTS (SELECT 1 FROM [Người dùng] WHERE [Người dùng ID] = @SenderID)
         BEGIN
             ROLLBACK TRANSACTION
             RAISERROR('User not found', 16, 1)
@@ -418,7 +404,7 @@ BEGIN
         -- Check if book exists (if BookID provided)
         IF @BookID IS NOT NULL
         BEGIN
-            IF NOT EXISTS (SELECT 1 FROM [Books] WHERE BookID = @BookID)
+            IF NOT EXISTS (SELECT 1 FROM [Sách] WHERE [Sách ID] = @BookID)
             BEGIN
                 ROLLBACK TRANSACTION
                 RAISERROR('Book not found', 16, 1)
@@ -426,11 +412,11 @@ BEGIN
             END
             
             -- Check if user already has active borrow for this book
-            IF EXISTS (SELECT 1 FROM [Requests] 
-                       WHERE SenderID = @SenderID 
-                       AND BookID = @BookID 
-                       AND [Status] IN (0, 1)
-                       AND ReturnDate IS NULL)
+            IF EXISTS (SELECT 1 FROM [Yêu cầu] 
+                       WHERE [Người gửi ID] = @SenderID 
+                       AND [Sách ID] = @BookID 
+                       AND [Trạng thái] IN (0, 1)
+                       AND [Ngày trả] IS NULL)
             BEGIN
                 ROLLBACK TRANSACTION
                 RAISERROR('User already has an active borrow for this book', 16, 1)
@@ -439,10 +425,10 @@ BEGIN
         END
         
         -- Insert request
-        INSERT INTO [Requests] (
-            SenderID, BookID, RequestType, Description,
-            RequestedTitle, RequestedAuthor, RequestedCategory, RequestedQuantity,
-            [Status]
+        INSERT INTO [Yêu cầu] (
+            [Người gửi ID], [Sách ID], [Loại yêu cầu], [Mô tả],
+            [Tiêu đề yêu cầu], [Tác giả yêu cầu], [Thể loại yêu cầu], [Số lượng yêu cầu],
+            [Trạng thái]
         ) VALUES (
             @SenderID, @BookID, @RequestType, @Description,
             @RequestedTitle, @RequestedAuthor, @RequestedCategory, @RequestedQuantity,
@@ -468,23 +454,23 @@ BEGIN
     SET NOCOUNT ON;
     
     SELECT 
-        r.RequestID,
-        r.SenderID,
-        r.BookID,
-        r.RequestType,
-        r.Description,
-        r.[Status],
-        r.RequestDate,
-        r.ApprovalDate,
-        r.DueDate,
-        r.ReturnDate,
-        b.Title AS BookTitle,
-        b.Author AS BookAuthor
-    FROM [Requests] r
-    LEFT JOIN [Books] b ON r.BookID = b.BookID
-    WHERE r.SenderID = @UserID
-    AND (@StatusFilter IS NULL OR r.[Status] = @StatusFilter)
-    ORDER BY r.RequestDate DESC
+        r.[Yêu cầu ID],
+        r.[Người gửi ID],
+        r.[Sách ID],
+        r.[Loại yêu cầu],
+        r.[Mô tả],
+        r.[Trạng thái],
+        r.[Ngày yêu cầu],
+        r.[Ngày duyệt],
+        r.[Hạn trả],
+        r.[Ngày trả],
+        b.[Tiêu đề] AS BookTitle,
+        b.[Tác giả] AS BookAuthor
+    FROM [Yêu cầu] r
+    LEFT JOIN [Sách] b ON r.[Sách ID] = b.[Sách ID]
+    WHERE r.[Người gửi ID] = @UserID
+    AND (@StatusFilter IS NULL OR r.[Trạng thái] = @StatusFilter)
+    ORDER BY r.[Ngày yêu cầu] DESC
 END
 GO
 
@@ -496,25 +482,25 @@ BEGIN
     SET NOCOUNT ON;
     
     SELECT 
-        r.RequestID,
-        r.SenderID,
-        r.BookID,
-        r.RequestType,
-        r.Description,
-        r.[Status],
-        r.RequestDate,
-        r.DueDate,
-        u.FullName AS SenderName,
-        u.UserType,
-        b.Title AS BookTitle,
-        b.Author AS BookAuthor,
-        b.AvailableQuantity
-    FROM [Requests] r
-    INNER JOIN [Users] u ON r.SenderID = u.UserID
-    LEFT JOIN [Books] b ON r.BookID = b.BookID
-    WHERE r.[Status] = 0 -- Pending only
-    AND (@RequestTypeFilter IS NULL OR r.RequestType = @RequestTypeFilter)
-    ORDER BY r.RequestDate ASC
+        r.[Yêu cầu ID],
+        r.[Người gửi ID],
+        r.[Sách ID],
+        r.[Loại yêu cầu],
+        r.[Mô tả],
+        r.[Trạng thái],
+        r.[Ngày yêu cầu],
+        r.[Hạn trả],
+        u.[Họ tên] AS SenderName,
+        u.[Loại người dùng],
+        b.[Tiêu đề] AS BookTitle,
+        b.[Tác giả] AS BookAuthor,
+        b.[Số lượng còn]
+    FROM [Yêu cầu] r
+    INNER JOIN [Người dùng] u ON r.[Người gửi ID] = u.[Người dùng ID]
+    LEFT JOIN [Sách] b ON r.[Sách ID] = b.[Sách ID]
+    WHERE r.[Trạng thái] = 0 -- Pending only
+    AND (@RequestTypeFilter IS NULL OR r.[Loại yêu cầu] = @RequestTypeFilter)
+    ORDER BY r.[Ngày yêu cầu] ASC
 END
 GO
 
@@ -531,13 +517,13 @@ BEGIN
     BEGIN TRY
         -- Get request details
         DECLARE @BookID INT, @RequestType NVARCHAR(50)
-        SELECT @BookID = BookID, @RequestType = RequestType FROM [Requests]
-        WHERE RequestID = @RequestID
+        SELECT @BookID = [Sách ID], @RequestType = [Loại yêu cầu] FROM [Yêu cầu]
+        WHERE [Yêu cầu ID] = @RequestID
         
-        IF @BookID IS NOT NULL AND @RequestType = 'Muon'
+        IF @BookID IS NOT NULL AND @RequestType = 'Mượn'
         BEGIN
             -- Check if book is available
-            IF NOT EXISTS (SELECT 1 FROM [Books] WHERE BookID = @BookID AND AvailableQuantity > 0)
+            IF NOT EXISTS (SELECT 1 FROM [Sách] WHERE [Sách ID] = @BookID AND [Số lượng còn] > 0)
             BEGIN
                 ROLLBACK TRANSACTION
                 RAISERROR('Book not available', 16, 1)
@@ -545,18 +531,18 @@ BEGIN
             END
             
             -- Update book stock
-            UPDATE [Books]
-            SET AvailableQuantity = AvailableQuantity - 1
-            WHERE BookID = @BookID
+            UPDATE [Sách]
+            SET [Số lượng còn] = [Số lượng còn] - 1
+            WHERE [Sách ID] = @BookID
         END
         
         -- Update request status
-        UPDATE [Requests]
-        SET [Status] = 1, -- Approved
-            ApproverID = @ApproverID,
-            ApprovalDate = GETUTCDATE(),
-            DueDate = @DueDate
-        WHERE RequestID = @RequestID
+        UPDATE [Yêu cầu]
+        SET [Trạng thái] = 1, -- Approved
+            [Người duyệt ID] = @ApproverID,
+            [Ngày duyệt] = GETUTCDATE(),
+            [Hạn trả] = @DueDate
+        WHERE [Yêu cầu ID] = @RequestID
         
         COMMIT TRANSACTION
         SELECT 'Request approved successfully' AS Message
@@ -576,11 +562,11 @@ AS
 BEGIN
     SET NOCOUNT ON;
     
-    UPDATE [Requests]
-    SET [Status] = 2, -- Rejected
-        ApproverID = @ApproverID,
-        ApprovalDate = GETUTCDATE()
-    WHERE RequestID = @RequestID
+    UPDATE [Yêu cầu]
+    SET [Trạng thái] = 2, -- Rejected
+        [Người duyệt ID] = @ApproverID,
+        [Ngày duyệt] = GETUTCDATE()
+    WHERE [Yêu cầu ID] = @RequestID
     
     SELECT 'Request rejected' AS Message
 END
@@ -597,22 +583,22 @@ BEGIN
     BEGIN TRY
         -- Get book ID
         DECLARE @BookID INT
-        SELECT @BookID = BookID FROM [Requests]
-        WHERE RequestID = @RequestID
+        SELECT @BookID = [Sách ID] FROM [Yêu cầu]
+        WHERE [Yêu cầu ID] = @RequestID
         
         -- Update book stock
         IF @BookID IS NOT NULL
         BEGIN
-            UPDATE [Books]
-            SET AvailableQuantity = AvailableQuantity + 1
-            WHERE BookID = @BookID
+            UPDATE [Sách]
+            SET [Số lượng còn] = [Số lượng còn] + 1
+            WHERE [Sách ID] = @BookID
         END
         
         -- Update request
-        UPDATE [Requests]
-        SET [Status] = 3, -- Completed
-            ReturnDate = GETUTCDATE()
-        WHERE RequestID = @RequestID
+        UPDATE [Yêu cầu]
+        SET [Trạng thái] = 3, -- Completed
+            [Ngày trả] = GETUTCDATE()
+        WHERE [Yêu cầu ID] = @RequestID
         
         COMMIT TRANSACTION
         SELECT 'Book returned successfully' AS Message
@@ -631,9 +617,9 @@ AS
 BEGIN
     SET NOCOUNT ON;
     
-    SELECT UserID
-    FROM [Users]
-    WHERE Username = @Username
+    SELECT [Người dùng ID]
+    FROM [Người dùng]
+    WHERE [Tên đăng nhập] = @Username
 END
 GO
 
@@ -663,7 +649,7 @@ BEGIN
         END
 
         -- Check if user exists
-        IF NOT EXISTS (SELECT 1 FROM [Accounts] WHERE Username = @Username)
+        IF NOT EXISTS (SELECT 1 FROM [Tài khoản] WHERE [Tên đăng nhập] = @Username)
         BEGIN
             ROLLBACK TRANSACTION
             RAISERROR('User not found', 16, 1)
@@ -671,9 +657,9 @@ BEGIN
         END
 
         -- Update password
-        UPDATE [Accounts]
-        SET PasswordHash = @NewPassword
-        WHERE Username = @Username
+        UPDATE [Tài khoản]
+        SET [Mật khẩu băm] = @NewPassword
+        WHERE [Tên đăng nhập] = @Username
 
         COMMIT TRANSACTION
         SELECT @@ROWCOUNT AS RowsAffected
@@ -694,22 +680,22 @@ BEGIN
     SET NOCOUNT ON;
     
     SELECT 
-        u.UserID,
-        a.AccountID,
-        u.Username,
-        u.FullName,
-        u.Email,
-        u.Phone,
-        u.UserType,
-        r.RoleName,
-        a.[Status],
-        u.CreatedDate
-    FROM [Users] u
-    INNER JOIN [Accounts] a ON u.Username = a.Username
-    INNER JOIN [Roles] r ON a.RoleID = r.RoleID
-    WHERE (@RoleFilter IS NULL OR r.RoleName = @RoleFilter)
-    AND (@StatusFilter IS NULL OR a.[Status] = @StatusFilter)
-    ORDER BY u.FullName ASC
+        u.[Người dùng ID],
+        a.[Tài khoản ID],
+        u.[Tên đăng nhập],
+        u.[Họ tên],
+        u.[Email],
+        u.[SĐT],
+        u.[Loại người dùng],
+        r.[Tên vai trò],
+        a.[Trạng thái],
+        u.[Ngày tạo]
+    FROM [Người dùng] u
+    INNER JOIN [Tài khoản] a ON u.[Tên đăng nhập] = a.[Tên đăng nhập]
+    INNER JOIN [Vai Trò] r ON a.[Vai trò ID] = r.[Vai Trò ID]
+    WHERE (@RoleFilter IS NULL OR r.[Tên vai trò] = @RoleFilter)
+    AND (@StatusFilter IS NULL OR a.[Trạng thái] = @StatusFilter)
+    ORDER BY u.[Họ tên] ASC
 END
 GO
 
@@ -744,16 +730,16 @@ BEGIN
         END
 
         -- Check if username already exists
-        IF EXISTS (SELECT 1 FROM [Accounts] WHERE Username = @Username)
+        IF EXISTS (SELECT 1 FROM [Tài khoản] WHERE [Tên đăng nhập] = @Username)
         BEGIN
             ROLLBACK TRANSACTION
             RAISERROR('Username already exists', 16, 1)
             RETURN
         END
 
-        -- Get RoleID
+        -- Get Vai trò ID
         DECLARE @RoleID INT
-        SELECT @RoleID = RoleID FROM [Roles] WHERE RoleName = @RoleName
+        SELECT @RoleID = [Vai Trò ID] FROM [Vai Trò] WHERE [Tên vai trò] = @RoleName
 
         IF @RoleID IS NULL
         BEGIN
@@ -762,12 +748,12 @@ BEGIN
             RETURN
         END
 
-        -- Insert into Accounts
-        INSERT INTO [Accounts] (Username, PasswordHash, RoleID, Status)
-        VALUES (@Username, @PasswordHash, @RoleID, 'Active')
+        -- Insert into Tài khoản
+        INSERT INTO [Tài khoản] ([Tên đăng nhập], [Mật khẩu băm], [Vai trò ID], [Trạng thái])
+        VALUES (@Username, @PasswordHash, @RoleID, N'Hoạt động')
 
-        -- Insert into Users
-        INSERT INTO [Users] (Username, FullName, Email, Phone, UserType)
+        -- Insert into Người dùng
+        INSERT INTO [Người dùng] ([Tên đăng nhập], [Họ tên], [Email], [SĐT], [Loại người dùng])
         VALUES (@Username, @FullName, @Email, @Phone, @UserType)
 
         COMMIT TRANSACTION
@@ -794,7 +780,7 @@ BEGIN
     
     BEGIN TRY
         -- Check if user exists
-        IF NOT EXISTS (SELECT 1 FROM [Users] WHERE Username = @Username)
+        IF NOT EXISTS (SELECT 1 FROM [Người dùng] WHERE [Tên đăng nhập] = @Username)
         BEGIN
             ROLLBACK TRANSACTION
             RAISERROR('User not found', 16, 1)
@@ -802,13 +788,13 @@ BEGIN
         END
 
         -- Update user details (only provided parameters)
-        UPDATE [Users]
+        UPDATE [Người dùng]
         SET 
-            FullName = COALESCE(@FullName, FullName),
-            Email = COALESCE(@Email, Email),
-            Phone = COALESCE(@Phone, Phone),
-            UserType = COALESCE(@UserType, UserType)
-        WHERE Username = @Username
+            [Họ tên] = COALESCE(@FullName, [Họ tên]),
+            [Email] = COALESCE(@Email, [Email]),
+            [SĐT] = COALESCE(@Phone, [SĐT]),
+            [Loại người dùng] = COALESCE(@UserType, [Loại người dùng])
+        WHERE [Tên đăng nhập] = @Username
 
         COMMIT TRANSACTION
         SELECT @@ROWCOUNT AS RowsAffected
@@ -830,7 +816,7 @@ BEGIN
     
     BEGIN TRY
         -- Check if user exists
-        IF NOT EXISTS (SELECT 1 FROM [Accounts] WHERE Username = @Username)
+        IF NOT EXISTS (SELECT 1 FROM [Tài khoản] WHERE [Tên đăng nhập] = @Username)
         BEGIN
             ROLLBACK TRANSACTION
             RAISERROR('User not found', 16, 1)
@@ -838,9 +824,9 @@ BEGIN
         END
 
         -- Soft delete - deactivate account
-        UPDATE [Accounts]
-        SET [Status] = 'Inactive'
-        WHERE Username = @Username
+        UPDATE [Tài khoản]
+        SET [Trạng thái] = N'Không hoạt động'
+        WHERE [Tên đăng nhập] = @Username
 
         COMMIT TRANSACTION
         SELECT 'User deactivated successfully' AS Message
@@ -878,7 +864,7 @@ BEGIN
         END
 
         -- Check if user exists
-        IF NOT EXISTS (SELECT 1 FROM [Accounts] WHERE Username = @Username)
+        IF NOT EXISTS (SELECT 1 FROM [Tài khoản] WHERE [Tên đăng nhập] = @Username)
         BEGIN
             ROLLBACK TRANSACTION
             RAISERROR('User not found', 16, 1)
@@ -886,9 +872,9 @@ BEGIN
         END
 
         -- Reset password
-        UPDATE [Accounts]
-        SET PasswordHash = @NewPasswordHash
-        WHERE Username = @Username
+        UPDATE [Tài khoản]
+        SET [Mật khẩu băm] = @NewPasswordHash
+        WHERE [Tên đăng nhập] = @Username
 
         COMMIT TRANSACTION
         SELECT 'Password reset successfully' AS Message
@@ -907,10 +893,10 @@ BEGIN
     SET NOCOUNT ON;
     
     SELECT 
-        (SELECT COUNT(*) FROM [Books]) AS TotalBooks,
-        (SELECT COUNT(*) FROM [Users]) AS TotalUsers,
-        (SELECT COUNT(*) FROM [Requests] WHERE [Status] IN (0, 1) AND ReturnDate IS NULL) AS BorrowedBooks,
-        (SELECT COUNT(*) FROM [Requests] WHERE [Status] = 0) AS PendingRequests
+        (SELECT COUNT(*) FROM [Sách]) AS TotalBooks,
+        (SELECT COUNT(*) FROM [Người dùng]) AS TotalUsers,
+        (SELECT COUNT(*) FROM [Yêu cầu] WHERE [Trạng thái] IN (0, 1) AND [Ngày trả] IS NULL) AS BorrowedBooks,
+        (SELECT COUNT(*) FROM [Yêu cầu] WHERE [Trạng thái] = 0) AS PendingRequests
 END
 GO
 
@@ -922,24 +908,24 @@ BEGIN
     SET NOCOUNT ON;
     
     SELECT 
-        r.RequestID,
-        r.SenderID,
-        r.BookID,
-        r.RequestType,
-        r.Description,
-        r.[Status],
-        r.RequestDate,
-        r.DueDate,
-        r.ReturnDate,
-        u.FullName AS SenderName,
-        u.UserType,
-        b.Title AS BookTitle,
-        b.Author AS BookAuthor
-    FROM [Requests] r
-    INNER JOIN [Users] u ON r.SenderID = u.UserID
-    LEFT JOIN [Books] b ON r.BookID = b.BookID
-    WHERE (@RequestTypeFilter IS NULL OR r.RequestType = @RequestTypeFilter)
-    ORDER BY r.RequestDate DESC
+        r.[Yêu cầu ID],
+        r.[Người gửi ID],
+        r.[Sách ID],
+        r.[Loại yêu cầu],
+        r.[Mô tả],
+        r.[Trạng thái],
+        r.[Ngày yêu cầu],
+        r.[Hạn trả],
+        r.[Ngày trả],
+        u.[Họ tên] AS SenderName,
+        u.[Loại người dùng],
+        b.[Tiêu đề] AS BookTitle,
+        b.[Tác giả] AS BookAuthor
+    FROM [Yêu cầu] r
+    INNER JOIN [Người dùng] u ON r.[Người gửi ID] = u.[Người dùng ID]
+    LEFT JOIN [Sách] b ON r.[Sách ID] = b.[Sách ID]
+    WHERE (@RequestTypeFilter IS NULL OR r.[Loại yêu cầu] = @RequestTypeFilter)
+    ORDER BY r.[Ngày yêu cầu] DESC
 END
 GO
 
@@ -951,16 +937,16 @@ BEGIN
     SET NOCOUNT ON;
     
     SELECT 
-        BookID,
-        Title,
-        Author,
-        Category,
-        TotalQuantity,
-        AvailableQuantity,
-        CreatedDate
-    FROM [Books]
-    WHERE (@OnlyAvailable = 0) OR (AvailableQuantity > 0)
-    ORDER BY Title ASC
+        [Sách ID],
+        [Tiêu đề],
+        [Tác giả],
+        [Thể loại],
+        [Số lượng tổng],
+        [Số lượng còn],
+        [Ngày tạo]
+    FROM [Sách]
+    WHERE (@OnlyAvailable = 0) OR ([Số lượng còn] > 0)
+    ORDER BY [Tiêu đề] ASC
 END
 GO
 
@@ -977,31 +963,31 @@ BEGIN
     BEGIN TRY
         -- Get request details
         DECLARE @BookID INT, @RequestType NVARCHAR(50)
-        SELECT @BookID = BookID, @RequestType = RequestType FROM [Requests]
-        WHERE RequestID = @RequestID
+        SELECT @BookID = [Sách ID], @RequestType = [Loại yêu cầu] FROM [Yêu cầu]
+        WHERE [Yêu cầu ID] = @RequestID
         
         -- If borrow request, decrement book stock
-        IF @BookID IS NOT NULL AND @RequestType = 'Muon'
+        IF @BookID IS NOT NULL AND @RequestType = 'Mượn'
         BEGIN
-            IF NOT EXISTS (SELECT 1 FROM [Books] WHERE BookID = @BookID AND AvailableQuantity > 0)
+            IF NOT EXISTS (SELECT 1 FROM [Sách] WHERE [Sách ID] = @BookID AND [Số lượng còn] > 0)
             BEGIN
                 ROLLBACK TRANSACTION
                 RAISERROR('Book not available', 16, 1)
                 RETURN
             END
             
-            UPDATE [Books]
-            SET AvailableQuantity = AvailableQuantity - 1
-            WHERE BookID = @BookID
+            UPDATE [Sách]
+            SET [Số lượng còn] = [Số lượng còn] - 1
+            WHERE [Sách ID] = @BookID
         END
         
         -- Update request status to Approved
-        UPDATE [Requests]
-        SET [Status] = 1, -- 1 = Approved
-            ApproverID = @ApproverID,
-            ApprovalDate = GETUTCDATE(),
-            DueDate = @DueDate
-        WHERE RequestID = @RequestID
+        UPDATE [Yêu cầu]
+        SET [Trạng thái] = 1, -- 1 = Approved
+            [Người duyệt ID] = @ApproverID,
+            [Ngày duyệt] = GETUTCDATE(),
+            [Hạn trả] = @DueDate
+        WHERE [Yêu cầu ID] = @RequestID
         
         COMMIT TRANSACTION
         SELECT 'Request approved successfully' AS Message
@@ -1021,20 +1007,159 @@ BEGIN
     SET NOCOUNT ON;
     
     SELECT 
-        a.AccountID,
-        a.Username,
-        u.FullName,
-        u.Email,
-        r.RoleName,
-        u.UserType
-    FROM [Accounts] a
-    INNER JOIN [Users] u ON a.Username = u.Username
-    INNER JOIN [Roles] r ON a.RoleID = r.RoleID
-    WHERE u.Email = @Email
-    ORDER BY u.FullName ASC
+        a.[Tài khoản ID],
+        a.[Tên đăng nhập],
+        u.[Họ tên],
+        u.[Email],
+        r.[Tên vai trò],
+        u.[Loại người dùng]
+    FROM [Tài khoản] a
+    INNER JOIN [Người dùng] u ON a.[Tên đăng nhập] = u.[Tên đăng nhập]
+    INNER JOIN [Vai Trò] r ON a.[Vai trò ID] = r.[Vai Trò ID]
+    WHERE u.[Email] = @Email
+    ORDER BY u.[Họ tên] ASC
+END
+GO
+-- 25. Auto-approve 1-copy borrow request for Students/Lecturers
+CREATE PROCEDURE sp_AutoApproveBorrowRequest
+    @SenderID INT,
+    @BookID INT,
+    @LibrarianID INT = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRANSACTION
+    
+    BEGIN TRY
+        -- Check if book is available
+        IF NOT EXISTS (SELECT 1 FROM [Sách] WHERE [Sách ID] = @BookID AND [Số lượng còn] > 0)
+        BEGIN
+            ROLLBACK TRANSACTION
+            RAISERROR('Book not available', 16, 1)
+            RETURN
+        END
+        
+        -- Check if user already has active borrow for this book
+        IF EXISTS (SELECT 1 FROM [Yêu cầu] 
+                   WHERE [Người gửi ID] = @SenderID 
+                   AND [Sách ID] = @BookID 
+                   AND [Trạng thái] IN (0, 1)
+                   AND [Ngày trả] IS NULL)
+        BEGIN
+            ROLLBACK TRANSACTION
+            RAISERROR('User already has an active borrow for this book', 16, 1)
+            RETURN
+        END
+        
+        -- Insert and approve request
+        DECLARE @RequestID INT
+        INSERT INTO [Yêu cầu] (
+            [Người gửi ID], [Sách ID], [Loại yêu cầu], [Trạng thái],
+            [Người duyệt ID], [Ngày duyệt], [Hạn trả], [Số lượng yêu cầu]
+        ) VALUES (
+            @SenderID, @BookID, 'Mượn', 1,
+            ISNULL(@LibrarianID, @SenderID), GETUTCDATE(), DATEADD(DAY, 30, GETUTCDATE()), 1
+        )
+        
+        SET @RequestID = SCOPE_IDENTITY()
+        
+        -- Update book stock
+        UPDATE [Sách]
+        SET [Số lượng còn] = [Số lượng còn] - 1
+        WHERE [Sách ID] = @BookID
+        
+        COMMIT TRANSACTION
+        SELECT @RequestID AS RequestID, 'Borrow approved successfully' AS Message
+    END TRY
+    BEGIN CATCH
+        ROLLBACK TRANSACTION
+        THROW
+    END CATCH
 END
 GO
 
+-- 26. Approve request with auto book add/reprint for Lecturer/Student requests
+CREATE PROCEDURE sp_ApproveRequestWithAutoBookAdd
+    @RequestID INT,
+    @ApproverID INT,
+    @DueDate DATETIME NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRANSACTION
+    
+    BEGIN TRY
+        -- Get request details
+        DECLARE @BookID INT, @RequestType NVARCHAR(50), @RequestedTitle NVARCHAR(300)
+        DECLARE @RequestedAuthor NVARCHAR(200), @RequestedCategory NVARCHAR(100), @RequestedQuantity INT
+        
+        SELECT 
+            @BookID = [Sách ID], 
+            @RequestType = [Loại yêu cầu],
+            @RequestedTitle = [Tiêu đề yêu cầu],
+            @RequestedAuthor = [Tác giả yêu cầu],
+            @RequestedCategory = [Thể loại yêu cầu],
+            @RequestedQuantity = ISNULL([Số lượng yêu cầu], 1)
+        FROM [Yêu cầu]
+        WHERE [Yêu cầu ID] = @RequestID
+        
+        -- Handle different request types
+        IF @RequestType = 'Thêm sách mới'
+        BEGIN
+            -- Add new book to library
+            IF @BookID IS NULL
+            BEGIN
+                INSERT INTO [Sách] ([Tiêu đề], [Tác giả], [Thể loại], [Số lượng tổng], [Số lượng còn])
+                VALUES (@RequestedTitle, @RequestedAuthor, @RequestedCategory, @RequestedQuantity, @RequestedQuantity)
+                SET @BookID = SCOPE_IDENTITY()
+            END
+            
+            -- Update request with BookID
+            UPDATE [Yêu cầu] 
+            SET [Sách ID] = @BookID 
+            WHERE [Yêu cầu ID] = @RequestID
+        END
+        ELSE IF @RequestType = 'Tái bản' AND @BookID IS NOT NULL
+        BEGIN
+            -- Increase quantity for reprint request
+            UPDATE [Sách]
+            SET [Số lượng tổng] = [Số lượng tổng] + @RequestedQuantity,
+                [Số lượng còn] = [Số lượng còn] + @RequestedQuantity
+            WHERE [Sách ID] = @BookID
+        END
+        ELSE IF @BookID IS NOT NULL AND @RequestType = 'Mượn'
+        BEGIN
+            -- Check if book is available for borrow
+            IF NOT EXISTS (SELECT 1 FROM [Sách] WHERE [Sách ID] = @BookID AND [Số lượng còn] > 0)
+            BEGIN
+                ROLLBACK TRANSACTION
+                RAISERROR('Book not available', 16, 1)
+                RETURN
+            END
+            
+            -- Update book stock for borrow request
+            UPDATE [Sách]
+            SET [Số lượng còn] = [Số lượng còn] - 1
+            WHERE [Sách ID] = @BookID
+        END
+        
+        -- Update request status to approved
+        UPDATE [Yêu cầu]
+        SET [Trạng thái] = 1,
+            [Người duyệt ID] = @ApproverID,
+            [Ngày duyệt] = GETUTCDATE(),
+            [Hạn trả] = @DueDate
+        WHERE [Yêu cầu ID] = @RequestID
+        
+        COMMIT TRANSACTION
+        SELECT 'Request approved successfully' AS Message
+    END TRY
+    BEGIN CATCH
+        ROLLBACK TRANSACTION
+        THROW
+    END CATCH
+END
+GO
 -- ===================================
 -- Grant Permissions (Optional)
 -- ===================================

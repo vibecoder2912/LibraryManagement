@@ -56,7 +56,7 @@ public static class DatabaseDiagnostics
         var query = @"
             SELECT COLUMN_NAME, DATA_TYPE, IS_NULLABLE
             FROM INFORMATION_SCHEMA.COLUMNS
-            WHERE TABLE_NAME = 'Accounts'
+            WHERE TABLE_NAME = N'Tài khoản'
             ORDER BY ORDINAL_POSITION";
 
         using var cmd = new SqlCommand(query, conn);
@@ -78,7 +78,7 @@ public static class DatabaseDiagnostics
             return;
         }
 
-        Console.WriteLine("   Columns in [Accounts]:");
+        Console.WriteLine("   Columns in [Tài khoản]:");
         foreach (var (name, type, nullable) in columns)
         {
             string nullStr = nullable ? "NULL" : "NOT NULL";
@@ -103,9 +103,9 @@ public static class DatabaseDiagnostics
 
         var queries = new[]
         {
-            ("Accounts", "SELECT COUNT(*) FROM Accounts"),
-            ("Users", "SELECT COUNT(*) FROM Users"),
-            ("Roles", "SELECT COUNT(*) FROM Roles")
+            ("Accounts", "SELECT COUNT(*) FROM [Tài khoản]"),
+            ("Users", "SELECT COUNT(*) FROM [Người dùng]"),
+            ("Roles", "SELECT COUNT(*) FROM [Vai Trò]")
         };
 
         foreach (var (tableName, query) in queries)
@@ -124,31 +124,31 @@ public static class DatabaseDiagnostics
 
         var query = @"
             SELECT COUNT(*) as NullPasswordCount
-            FROM Accounts
-            WHERE PasswordHash IS NULL OR PasswordHash = ''";
+            FROM [Tài khoản]
+            WHERE [Mật khẩu băm] IS NULL OR [Mật khẩu băm] = ''";
 
-        using var cmd = new SqlCommand(query, conn);
-        int nullCount = (int)cmd.ExecuteScalar();
+            using var cmd = new SqlCommand(query, conn);
+            int nullCount = (int)cmd.ExecuteScalar();
 
-        if (nullCount > 0)
-        {
-            Console.WriteLine($"   ❌ Found {nullCount} accounts with NULL/empty PasswordHash!");
-            Console.WriteLine("      These accounts CANNOT log in.\n");
+            if (nullCount > 0)
+            {
+                Console.WriteLine($"   ❌ Found {nullCount} accounts with NULL/empty PasswordHash!");
+                Console.WriteLine("      These accounts CANNOT log in.\n");
+            }
+            else
+            {
+                Console.WriteLine("   ✅ All accounts have PasswordHash values\n");
+            }
         }
-        else
-        {
-            Console.WriteLine("   ✅ All accounts have PasswordHash values\n");
-        }
-    }
 
     private static void CheckBCryptPasswords(SqlConnection conn)
     {
         Console.WriteLine("4. Checking Password Hash Format...");
 
         var query = @"
-            SELECT Username, PasswordHash
-            FROM Accounts
-            ORDER BY Username";
+            SELECT [Tên đăng nhập], [Mật khẩu băm]
+            FROM [Tài khoản]
+            ORDER BY [Tên đăng nhập]";
 
         using var cmd = new SqlCommand(query, conn);
         using var reader = cmd.ExecuteReader();
@@ -192,11 +192,11 @@ public static class DatabaseDiagnostics
 
         var query = @"
             SELECT 
-                COUNT(DISTINCT a.Username) as AccountCount,
-                COUNT(DISTINCT u.Username) as UserCount,
-                COUNT(CASE WHEN u.Username IS NOT NULL THEN 1 END) as MatchedUsers
-            FROM Accounts a
-            LEFT JOIN Users u ON a.Username = u.Username";
+                COUNT(DISTINCT a.[Tên đăng nhập]) as AccountCount,
+                COUNT(DISTINCT u.[Tên đăng nhập]) as UserCount,
+                COUNT(CASE WHEN u.[Tên đăng nhập] IS NOT NULL THEN 1 END) as MatchedUsers
+            FROM [Tài khoản] a
+            LEFT JOIN [Người dùng] u ON a.[Tên đăng nhập] = u.[Tên đăng nhập]";
 
         using var cmd = new SqlCommand(query, conn);
         using var reader = cmd.ExecuteReader();
@@ -229,14 +229,14 @@ public static class DatabaseDiagnostics
 
         var query = @"
             SELECT TOP 1 
-                a.Username,
-                a.PasswordHash,
-                a.Status,
-                u.FullName,
-                r.RoleName
-            FROM Accounts a
-            LEFT JOIN Users u ON a.Username = u.Username
-            LEFT JOIN Roles r ON a.RoleID = r.RoleID";
+                a.[Tên đăng nhập],
+                a.[Mật khẩu băm],
+                a.[Trạng thái],
+                u.[Họ tên],
+                r.[Tên vai trò]
+            FROM [Tài khoản] a
+            LEFT JOIN [Người dùng] u ON a.[Tên đăng nhập] = u.[Tên đăng nhập]
+            LEFT JOIN [Vai Trò] r ON a.[Vai trò ID] = r.[Vai Trò ID]";
 
         using var cmd = new SqlCommand(query, conn);
         using var reader = cmd.ExecuteReader();
@@ -274,7 +274,7 @@ public static class DatabaseDiagnostics
             conn.Open();
 
             // Quick health check
-            var query = "SELECT COUNT(*) FROM Accounts WHERE PasswordHash IS NULL OR PasswordHash = ''";
+            var query = "SELECT COUNT(*) FROM [Tài khoản] WHERE [Mật khẩu băm] IS NULL OR [Mật khẩu băm] = ''";
             using var cmd = new SqlCommand(query, conn);
             int nullPasswordCount = (int)cmd.ExecuteScalar();
 
@@ -286,11 +286,11 @@ public static class DatabaseDiagnostics
 
             // Check for plain-text passwords
             query = @"
-                SELECT COUNT(*) FROM Accounts 
-                WHERE PasswordHash NOT LIKE '$2a$%' 
-                AND PasswordHash NOT LIKE '$2b$%'
-                AND PasswordHash NOT LIKE '$2y$%'
-                AND PasswordHash IS NOT NULL";
+                SELECT COUNT(*) FROM [Tài khoản] 
+                WHERE [Mật khẩu băm] NOT LIKE '$2a$%' 
+                AND [Mật khẩu băm] NOT LIKE '$2b$%'
+                AND [Mật khẩu băm] NOT LIKE '$2y$%'
+                AND [Mật khẩu băm] IS NOT NULL";
 
             using var cmd2 = new SqlCommand(query, conn);
             int plainTextCount = (int)cmd2.ExecuteScalar();

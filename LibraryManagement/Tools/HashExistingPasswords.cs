@@ -26,7 +26,7 @@ public static class HashExistingPasswords
         using var conn = new SqlConnection(connectionString);
         conn.Open();
 
-        using var readCmd = new SqlCommand("SELECT Username, Password FROM Accounts", conn);
+        using var readCmd = new SqlCommand("SELECT [Tên đăng nhập], [Mật khẩu băm] FROM [Tài khoản]", conn);
         using var reader = readCmd.ExecuteReader();
 
         var accounts = new List<(string Username, string Password)>();
@@ -50,7 +50,7 @@ public static class HashExistingPasswords
             string hashed = BCrypt.Net.BCrypt.HashPassword(password);
 
             using var updateCmd = new SqlCommand(
-                "UPDATE Accounts SET Password = REMOVED WHERE Username = @Username", conn);
+                "UPDATE [Tài khoản] SET [Mật khẩu băm] = REMOVED WHERE [Tên đăng nhập] = @Username", conn);
             updateCmd.Parameters.AddWithValue("REMOVED", hashed);
             updateCmd.Parameters.AddWithValue("@Username", username);
             updateCmd.ExecuteNonQuery();

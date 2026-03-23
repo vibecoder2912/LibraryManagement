@@ -28,6 +28,7 @@ public class LoginResponse
     public bool Success { get; set; }
     public string Message { get; set; } = string.Empty;
     public string? Token { get; set; }
+    public string? RefreshToken { get; set; }
     public UserDto? User { get; set; }
 }
 
@@ -73,4 +74,21 @@ public class UserDto
     public string? Phone { get; set; }
     public string? UserType { get; set; }
     public string? RoleName { get; set; }
+}
+
+public class RefreshTokenRequest
+{
+    [Required(ErrorMessage = "Refresh token is required")]
+    public string RefreshToken { get; set; } = string.Empty;
+
+    [Required(ErrorMessage = "JWT token is required")]
+    public string Token { get; set; } = string.Empty;
+}
+
+public class RefreshTokenResponse
+{
+    public bool Success { get; set; }
+    public string Message { get; set; } = string.Empty;
+    public string? Token { get; set; }
+    public string? RefreshToken { get; set; }
 }

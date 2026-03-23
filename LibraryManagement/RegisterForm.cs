@@ -87,28 +87,28 @@ namespace LibraryManagement
             // 2. Validate inputs
             if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password) || string.IsNullOrWhiteSpace(email))
             {
-                MessageBox.Show("Please fill all required fields (Username, Password, Email).", "Input Error", 
+                MessageBox.Show("Vui lòng điền tất cả các trường bắt buộc (Tên đăng nhập, Mật khẩu, Email).", "Lỗi nhập liệu", 
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             if (password != confirmPassword)
             {
-                MessageBox.Show("Passwords do not match.", "Input Error", 
+                MessageBox.Show("Mật khẩu không khớp.", "Lỗi nhập liệu", 
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             if (password.Length < 6)
             {
-                MessageBox.Show("Password must be at least 6 characters.", "Input Error", 
+                MessageBox.Show("Mật khẩu phải có ít nhất 6 ký tự.", "Lỗi nhập liệu", 
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             if (string.IsNullOrEmpty(role))
             {
-                MessageBox.Show("Please select a role.", "Input Error", 
+                MessageBox.Show("Vui lòng chọn vai trò.", "Lỗi nhập liệu", 
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
@@ -129,7 +129,7 @@ namespace LibraryManagement
                 if (registerBtn != null)
                 {
                     registerBtn.Enabled = false;
-                    registerBtn.Text = "Registering...";
+                    registerBtn.Text = "Đang đăng ký...";
                 }
 
                 Console.WriteLine($"\n{'='*60}");
@@ -148,20 +148,20 @@ namespace LibraryManagement
                 if (!result.Success)
                 {
                     // SHOW DETAILED ERROR TO USER
-                    var errorMsg = $"Registration Failed\n\n" +
-                                   $"Error:\n{result.Message}\n\n" +
-                                   $"Possible causes:\n" +
-                                   $"1. Username already exists\n" +
-                                   $"2. Invalid email format\n" +
-                                   $"3. Network connectivity issue\n" +
-                                   $"4. Server error - check logs";
+                    var errorMsg = $"Đăng ký thất bại\n\n" +
+                                   $"Lỗi:\n{result.Message}\n\n" +
+                                   $"Các nguyên nhân có thể:\n" +
+                                   $"1. Tên đăng nhập đã tồn tại\n" +
+                                   $"2. Định dạng email không hợp lệ\n" +
+                                   $"3. Lỗi kết nối mạng\n" +
+                                   $"4. Lỗi máy chủ - kiểm tra nhật ký";
 
-                    MessageBox.Show(errorMsg, "Registration Failed", 
+                    MessageBox.Show(errorMsg, "Đăng ký thất bại", 
                         MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 
-                MessageBox.Show("Registration successful! Please login with your credentials.", "Success", 
+                MessageBox.Show("Đăng ký thành công! Vui lòng đăng nhập bằng thông tin của bạn.", "Thành công", 
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 OnRegistrationSuccess(username);
             }
@@ -169,9 +169,9 @@ namespace LibraryManagement
             {
                 Console.WriteLine($"[REGISTER] ❌ EXCEPTION: {ex.Message}");
                 Console.WriteLine($"[REGISTER] ❌ STACK TRACE: {ex.StackTrace}");
-                MessageBox.Show($"Registration Error:\n\n{ex.Message}\n\n" +
-                               $"Please check your network connection and try again.",
-                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"Lỗi đăng ký:\n\n{ex.Message}\n\n" +
+                               $"Vui lòng kiểm tra kết nối mạng của bạn và thử lại.",
+                    "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             finally
             {

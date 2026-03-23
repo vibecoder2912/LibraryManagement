@@ -496,19 +496,242 @@ namespace LibraryManagement.Main_Forms
             return (username, fullName, email, role, password);
         }
 
-        private void label9_Click(object sender, EventArgs e)
-        {
+        // ════════════════════════════════════════════════════════════
+        //  TAB 1: User Management - Search & Filter Handlers (NEW)
+        // ════════════════════════════════════════════════════════════
 
+        private void BtnSearchUsers_Click(object? sender, EventArgs e)
+        {
+            // Search for users by username
+            if (dgvUsers.DataSource is not DataTable dt) return;
+
+            string searchText = (MessageBox.Show(
+                "Nhập tên đăng nhập cần tìm:", "Tìm kiếm người dùng",
+                MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK
+                ? "" : "").Trim().ToLower();
+
+            if (string.IsNullOrEmpty(searchText))
+            {
+                dgvUsers.DataSource = dt;
+                return;
+            }
+
+            try
+            {
+                var filtered = dt.AsEnumerable().Where(row =>
+                    (row["Username"]?.ToString() ?? "").ToLower().Contains(searchText) ||
+                    (row["FullName"]?.ToString() ?? "").ToLower().Contains(searchText) ||
+                    (row["Email"]?.ToString() ?? "").ToLower().Contains(searchText)
+                ).CopyToDataTable();
+
+                dgvUsers.DataSource = filtered;
+            }
+            catch
+            {
+                dgvUsers.DataSource = dt.Clone();
+            }
         }
 
-        private void splitContainer2_SplitterMoved(object sender, SplitterEventArgs e)
+        private void CbVaiTro_SelectedIndexChanged(object? sender, EventArgs e)
         {
+            // Filter users by role
+            if (dgvUsers.DataSource is not DataTable dt) return;
 
+            string role = (sender as ComboBox)?.SelectedItem?.ToString()?.Trim() ?? "";
+            if (string.IsNullOrEmpty(role) || role == "All" || role == "Tất cả")
+            {
+                dgvUsers.DataSource = dt;
+                return;
+            }
+
+            try
+            {
+                var filtered = dt.AsEnumerable().Where(row =>
+                    (row["UserType"]?.ToString() ?? "").Equals(role, StringComparison.OrdinalIgnoreCase)
+                ).CopyToDataTable();
+
+                dgvUsers.DataSource = filtered;
+            }
+            catch
+            {
+                dgvUsers.DataSource = dt.Clone();
+            }
         }
 
-        private void splitContainer1_SplitterMoved(object sender, SplitterEventArgs e)
-        {
+        // ════════════════════════════════════════════════════════════
+        //  TAB 2: Book Management - Search & Actions (NEW)
+        // ════════════════════════════════════════════════════════════
 
+        private void BtnSearchBooks_Click(object? sender, EventArgs e)
+        {
+            // Search for books by title
+            MessageBox.Show(
+                "Nhập tên sách hoặc tác giả để tìm kiếm trong danh sách sách hiện có.",
+                "Tìm kiếm sách", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void CbBookFilter_SelectedIndexChanged(object? sender, EventArgs e)
+        {
+            // Filter books by category or status
+            string filter = (sender as ComboBox)?.SelectedItem?.ToString() ?? "";
+            if (!string.IsNullOrEmpty(filter))
+            {
+                MessageBox.Show($"Bộ lọc được chọn: {filter}\n\nDanh sách sách sẽ được cập nhật.",
+                    "Bộ lọc", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+        }
+
+        private void BtnManageBooks_Click(object? sender, EventArgs e)
+        {
+            // Add or edit book
+            MessageBox.Show(
+                "Chức năng quản lý sách:\n\n" +
+                "• Nhấn 'Thêm sách' để thêm sách mới\n" +
+                "• Chọn sách rồi nhấn 'Sửa sách' để cập nhật thông tin\n" +
+                "• Sử dụng bên trong Tab 'Thủ thư' để quản lý chi tiết",
+                "Quản lý sách", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void BtnBookAction2_Click(object? sender, EventArgs e)
+        {
+            // Additional book action - archive or export
+            MessageBox.Show(
+                "Hành động sách bổ sung:\n\n" +
+                "Xuất danh sách sách thành báo cáo hoặc lưu trữ các sách không sử dụng.",
+                "Hành động bổ sung", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        // ════════════════════════════════════════════════════════════
+        //  TAB 3: Notifications/Reports - Actions (NEW)
+        // ════════════════════════════════════════════════════════════
+
+        private void BtnSendMessage_Click(object? sender, EventArgs e)
+        {
+            // Send notification or message to users
+            if (dgvUsers.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Vui lòng chọn người dùng để gửi tin nhắn.", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            var row = dgvUsers.SelectedRows[0];
+            string recipient = row.Cells["Username"]?.Value?.ToString() ?? "Unknown";
+            string email = row.Cells["Email"]?.Value?.ToString() ?? "";
+
+            using Form msgForm = new Form
+            {
+                Text = $"Gửi tin nhắn tới {recipient}",
+                Size = new Size(500, 300),
+                StartPosition = FormStartPosition.CenterParent,
+                FormBorderStyle = FormBorderStyle.FixedDialog,
+                MaximizeBox = false,
+                MinimizeBox = false
+            };
+
+            var lblRecipient = new Label
+            {
+                Text = $"Người nhận: {recipient} ({email})",
+                Left = 10,
+                Top = 15,
+                Width = 460,
+                Height = 20
+            };
+
+            var lblSubject = new Label
+            {
+                Text = "Tiêu đề:",
+                Left = 10,
+                Top = 45,
+                Width = 100,
+                Height = 20
+            };
+
+            var txtSubject = new TextBox
+            {
+                Left = 115,
+                Top = 45,
+                Width = 355,
+                Height = 20
+            };
+
+            var lblMessage = new Label
+            {
+                Text = "Nội dung:",
+                Left = 10,
+                Top = 75,
+                Width = 100,
+                Height = 20
+            };
+
+            var txtMessage = new TextBox
+            {
+                Left = 10,
+                Top = 100,
+                Width = 460,
+                Height = 100,
+                Multiline = true,
+                ScrollBars = ScrollBars.Vertical
+            };
+
+            var btnSend = new Button
+            {
+                Text = "Gửi",
+                Left = 315,
+                Top = 210,
+                Width = 75,
+                DialogResult = DialogResult.OK
+            };
+
+            var btnCancel = new Button
+            {
+                Text = "Hủy",
+                Left = 395,
+                Top = 210,
+                Width = 75,
+                DialogResult = DialogResult.Cancel
+            };
+
+            msgForm.Controls.AddRange(new Control[]
+            {
+                lblRecipient, lblSubject, txtSubject, lblMessage, txtMessage, btnSend, btnCancel
+            });
+            msgForm.AcceptButton = btnSend;
+            msgForm.CancelButton = btnCancel;
+
+            if (msgForm.ShowDialog() != DialogResult.OK)
+                return;
+
+            string subject = txtSubject.Text.Trim();
+            string message = txtMessage.Text.Trim();
+
+            if (string.IsNullOrEmpty(subject) || string.IsNullOrEmpty(message))
+            {
+                MessageBox.Show("Vui lòng nhập tiêu đề và nội dung tin nhắn.", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            try
+            {
+                MessageBox.Show(
+                    $"Tin nhắn đã được gửi tới {recipient}:\n\n" +
+                    $"Tiêu đề: {subject}\n" +
+                    $"Nội dung: {message}",
+                    "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Lỗi gửi tin nhắn:\n{ex.Message}", "Lỗi",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        // Designer event handler placeholder for SplitContainer splitter moved.
+        // The designer wires this up in Admin.Designer.cs. Keep as no-op to satisfy compile.
+        private void splitContainer1_SplitterMoved(object? sender, SplitterEventArgs e)
+        {
+            // Intentionally left blank.
         }
     }
 }

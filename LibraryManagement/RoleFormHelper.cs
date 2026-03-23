@@ -220,12 +220,23 @@ namespace LibraryManagement
                     return;
                 }
 
-                if (result.Data != null)
+                if (result.Data != null && result.Data.Count > 0)
                 {
                     var dt = new System.Data.DataTable();
-                    // Populate DataTable from API response
-                    // This would be populated based on BookDto structure
+                    dt.Columns.Add("BookID", typeof(int));
+                    dt.Columns.Add("Title", typeof(string));
+                    dt.Columns.Add("Author", typeof(string));
+                    dt.Columns.Add("Category", typeof(string));
+                    dt.Columns.Add("TotalQuantity", typeof(int));
+                    dt.Columns.Add("AvailableQuantity", typeof(int));
+
+                    foreach (var book in result.Data)
+                    {
+                        dt.Rows.Add(book.BookID, book.Title, book.Author, book.Category, book.TotalQuantity, book.AvailableQuantity);
+                    }
+
                     grid.DataSource = dt;
+                    _logger.Log($"[LoadAvailableBooks] Loaded {result.Data.Count} available books");
                 }
             }
             catch (Exception ex)
@@ -253,17 +264,265 @@ namespace LibraryManagement
                     return;
                 }
 
-                if (result.Data != null)
+                if (result.Data != null && result.Data.Count > 0)
                 {
                     var dt = new System.Data.DataTable();
-                    // Populate DataTable from API response
+                    dt.Columns.Add("RequestID", typeof(int));
+                    dt.Columns.Add("BookID", typeof(int));
+                    dt.Columns.Add("Title", typeof(string));
+                    dt.Columns.Add("Author", typeof(string));
+                    dt.Columns.Add("Category", typeof(string));
+                    dt.Columns.Add("BorrowDate", typeof(DateTime));
+                    dt.Columns.Add("ReturnDate", typeof(DateTime));
+                    dt.Columns.Add("Status", typeof(string));
+                    dt.Columns.Add("DaysRemaining", typeof(int));
+                    dt.Columns.Add("OverdueDays", typeof(int));
+
+                    foreach (var request in result.Data)
+                    {
+                        dt.Rows.Add(
+                            request.RequestID,
+                            request.BookID ?? 0,
+                            request.BookTitle,
+                            request.BookAuthor,
+                            request.BookCategory,
+                            request.RequestDate,
+                            request.DueDate ?? DateTime.MinValue,
+                            request.Status,
+                            request.DaysRemaining ?? 0,
+                            request.OverdueDays ?? 0
+                        );
+                    }
+
                     grid.DataSource = dt;
+                    _logger.Log($"[LoadBorrowedBooks] Loaded {result.Data.Count} borrowed books for user {userId}");
                 }
             }
             catch (Exception ex)
             {
                 _logger.LogError("[LoadBorrowedBooks] Error loading borrowed books", ex);
                 MessageBox.Show($"Error loading borrowed books:\n{ex.Message}", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        /// <summary>
+        /// Load all books (including borrowed) from API into DataGridView for Librarian
+        /// </summary>
+        public static async void LoadAllBooks(DataGridView grid)
+        {
+            try
+            {
+                grid.DataSource = null;
+                var result = await _apiClient.GetBooksAsync(onlyAvailable: false);
+
+                if (!result.Success)
+                {
+                    MessageBox.Show($"Error loading books:\n{result.Message}", "Error",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                if (result.Data != null && result.Data.Count > 0)
+                {
+                    var dt = new System.Data.DataTable();
+                    dt.Columns.Add("BookID", typeof(int));
+                    dt.Columns.Add("Title", typeof(string));
+                    dt.Columns.Add("Author", typeof(string));
+                    dt.Columns.Add("Category", typeof(string));
+                    dt.Columns.Add("TotalQuantity", typeof(int));
+                    dt.Columns.Add("AvailableQuantity", typeof(int));
+
+                    foreach (var book in result.Data)
+                    {
+                        dt.Rows.Add(book.BookID, book.Title, book.Author, book.Category, book.TotalQuantity, book.AvailableQuantity);
+                    }
+
+                    grid.DataSource = dt;
+                    _logger.Log($"[LoadAllBooks] Loaded {result.Data.Count} books");
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("[LoadAllBooks] Error loading books", ex);
+                MessageBox.Show($"Error loading books:\n{ex.Message}", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        /// <summary>
+        /// Load pending requests from API into DataGridView for Librarian
+        /// </summary>
+        public static async void LoadPendingRequests(DataGridView grid)
+        {
+            try
+            {
+                grid.DataSource = null;
+                var result = await _apiClient.GetPendingRequestsAsync();
+
+                if (!result.Success)
+                {
+                    MessageBox.Show($"Error loading pending requests:\n{result.Message}", "Error",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                if (result.Data != null && result.Data.Count > 0)
+                {
+                    var dt = new System.Data.DataTable();
+                    dt.Columns.Add("RequestID", typeof(int));
+                    dt.Columns.Add("SenderName", typeof(string));
+                    dt.Columns.Add("Title", typeof(string));
+                    dt.Columns.Add("Author", typeof(string));
+                    dt.Columns.Add("RequestType", typeof(string));
+                    dt.Columns.Add("RequestDate", typeof(DateTime));
+                    dt.Columns.Add("Status", typeof(string));
+                    dt.Columns.Add("RequestedQuantity", typeof(int));
+
+                    foreach (var request in result.Data)
+                    {
+                        dt.Rows.Add(
+                            request.RequestID,
+                            request.SenderName,
+                            request.BookTitle,
+                            request.BookAuthor,
+                            request.RequestType,
+                            request.RequestDate,
+                            request.Status,
+                            request.RequestedQuantity ?? 1
+                        );
+                    }
+
+                    grid.DataSource = dt;
+                    _logger.Log($"[LoadPendingRequests] Loaded {result.Data.Count} pending requests");
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("[LoadPendingRequests] Error loading pending requests", ex);
+                MessageBox.Show($"Error loading pending requests:\n{ex.Message}", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        /// <summary>
+        /// Load all currently borrowed books from API into DataGridView for Librarian
+        /// </summary>
+        public static async void LoadAllBorrowingBooks(DataGridView grid)
+        {
+            try
+            {
+                grid.DataSource = null;
+                var result = await _apiClient.GetMyRequestsAsync(status: 1); // Status 1 = Active/Borrowed
+
+                if (!result.Success)
+                {
+                    MessageBox.Show($"Error loading borrowing books:\n{result.Message}", "Error",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                if (result.Data != null && result.Data.Count > 0)
+                {
+                    var dt = new System.Data.DataTable();
+                    dt.Columns.Add("RequestID", typeof(int));
+                    dt.Columns.Add("SenderName", typeof(string));
+                    dt.Columns.Add("Title", typeof(string));
+                    dt.Columns.Add("Author", typeof(string));
+                    dt.Columns.Add("BorrowDate", typeof(DateTime));
+                    dt.Columns.Add("DueDate", typeof(DateTime));
+                    dt.Columns.Add("Status", typeof(string));
+                    dt.Columns.Add("DaysRemaining", typeof(int));
+
+                    foreach (var request in result.Data)
+                    {
+                        dt.Rows.Add(
+                            request.RequestID,
+                            request.SenderName,
+                            request.BookTitle,
+                            request.BookAuthor,
+                            request.RequestDate,
+                            request.DueDate ?? DateTime.MinValue,
+                            request.Status,
+                            request.DaysRemaining ?? 0
+                        );
+                    }
+
+                    grid.DataSource = dt;
+                    _logger.Log($"[LoadAllBorrowingBooks] Loaded {result.Data.Count} borrowing books");
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("[LoadAllBorrowingBooks] Error loading borrowing books", ex);
+                MessageBox.Show($"Error loading borrowing books:\n{ex.Message}", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        /// <summary>
+        /// Load request history from API into DataGridView for Librarian
+        /// </summary>
+        public static async void LoadRequestHistory(DataGridView grid)
+        {
+            try
+            {
+                grid.DataSource = null;
+                // Load all requests with status 2 (completed/returned) and 3 (rejected)
+                var resultCompleted = await _apiClient.GetMyRequestsAsync(status: 2);
+                var resultRejected = await _apiClient.GetMyRequestsAsync(status: 3);
+
+                var dt = new System.Data.DataTable();
+                dt.Columns.Add("RequestID", typeof(int));
+                dt.Columns.Add("SenderName", typeof(string));
+                dt.Columns.Add("Title", typeof(string));
+                dt.Columns.Add("RequestType", typeof(string));
+                dt.Columns.Add("RequestDate", typeof(DateTime));
+                dt.Columns.Add("ApprovalDate", typeof(DateTime));
+                dt.Columns.Add("Status", typeof(string));
+
+                if (resultCompleted.Success && resultCompleted.Data != null)
+                {
+                    foreach (var request in resultCompleted.Data)
+                    {
+                        dt.Rows.Add(
+                            request.RequestID,
+                            request.SenderName,
+                            request.BookTitle,
+                            request.RequestType,
+                            request.RequestDate,
+                            request.ApprovalDate ?? DateTime.MinValue,
+                            request.Status
+                        );
+                    }
+                }
+
+                if (resultRejected.Success && resultRejected.Data != null)
+                {
+                    foreach (var request in resultRejected.Data)
+                    {
+                        dt.Rows.Add(
+                            request.RequestID,
+                            request.SenderName,
+                            request.BookTitle,
+                            request.RequestType,
+                            request.RequestDate,
+                            request.ApprovalDate ?? DateTime.MinValue,
+                            request.Status
+                        );
+                    }
+                }
+
+                if (dt.Rows.Count > 0)
+                {
+                    grid.DataSource = dt;
+                    _logger.Log($"[LoadRequestHistory] Loaded {dt.Rows.Count} history records");
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("[LoadRequestHistory] Error loading history", ex);
+                MessageBox.Show($"Error loading history:\n{ex.Message}", "Error",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }

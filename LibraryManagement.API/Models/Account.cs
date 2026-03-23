@@ -12,4 +12,5 @@ public class Account
     // Navigation properties
     public Role? Role { get; set; }
     public User? User { get; set; }
+    public ICollection<RefreshToken> RefreshTokens { get; set; } = new List<RefreshToken>();
 }

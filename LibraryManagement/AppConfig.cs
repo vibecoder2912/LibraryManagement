@@ -6,6 +6,7 @@ public static class AppConfig
 {
     private static readonly IConfiguration _configuration;
     private static string? _jwtToken;
+    private static string? _refreshToken;
     private static int _currentUserId;
     private static string? _currentUsername;
     private static string? _currentRoleName;
@@ -118,6 +119,12 @@ public static class AppConfig
         set => _jwtToken = value;
     }
 
+    public static string? RefreshToken
+    {
+        get => _refreshToken;
+        set => _refreshToken = value;
+    }
+
     public static int CurrentUserId
     {
         get => _currentUserId;
@@ -141,6 +148,7 @@ public static class AppConfig
     public static void ClearAuthentication()
     {
         _jwtToken = null;
+        _refreshToken = null;
         _currentUserId = 0;
         _currentUsername = null;
         _currentRoleName = null;
