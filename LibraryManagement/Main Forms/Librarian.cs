@@ -136,25 +136,25 @@ namespace LibraryManagement.Main_Forms
 
             var row = dgvyccd.SelectedRows[0];
             int requestId = 0;
-            string requestType = "";
 
+            // Safe extraction with fallback logic
             if (dgvyccd.Columns.Contains("Mã yêu cầu"))
-                requestId = Convert.ToInt32(row.Cells["Mã yêu cầu"].Value);
-            if (dgvyccd.Columns.Contains("Loại yêu cầu"))
-                requestType = row.Cells["Loại yêu cầu"].Value?.ToString() ?? "";
-            else if (dgvyccd.Columns.Contains("RequestType"))
-                requestType = row.Cells["RequestType"].Value?.ToString() ?? "";
+            {
+                var cellValue = row.Cells["Mã yêu cầu"].Value;
+                if (cellValue != null && int.TryParse(cellValue.ToString(), out int id))
+                    requestId = id;
+            }
 
             if (requestId == 0)
             {
-                MessageBox.Show("Không tìm thấy mã yêu cầu.", "Lỗi",
+                MessageBox.Show("Không tìm thấy mã yêu cầu hợp lệ.", "Lỗi",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
             try
             {
-                var apiClient = new LibraryManagement.Services.ApiClient();
+                var apiClient = new ApiClient();
                 var result = await apiClient.ApproveRequestAsync(requestId);
 
                 if (!result.Success)
@@ -194,12 +194,17 @@ namespace LibraryManagement.Main_Forms
             var row = dgvyccd.SelectedRows[0];
             int requestId = 0;
 
+            // Safe extraction with fallback logic
             if (dgvyccd.Columns.Contains("Mã yêu cầu"))
-                requestId = Convert.ToInt32(row.Cells["Mã yêu cầu"].Value);
+            {
+                var cellValue = row.Cells["Mã yêu cầu"].Value;
+                if (cellValue != null && int.TryParse(cellValue.ToString(), out int id))
+                    requestId = id;
+            }
 
             if (requestId == 0)
             {
-                MessageBox.Show("Không tìm thấy mã yêu cầu.", "Lỗi",
+                MessageBox.Show("Không tìm thấy mã yêu cầu hợp lệ.", "Lỗi",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }

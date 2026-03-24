@@ -5,9 +5,9 @@ namespace LibraryManagement
 {
     public partial class FormRequestNewBook : Form
     {
-        public string BookTitle { get; private set; }
-        public string BookAuthor { get; private set; }
-        public string BookCategory { get; private set; }
+        public string BookTitle { get; private set; } = string.Empty;
+        public string BookAuthor { get; private set; } = string.Empty;
+        public string BookCategory { get; private set; } = string.Empty;
         public int RequestedQuantity { get; private set; }
         public DateTime RequestDate { get; private set; }
 

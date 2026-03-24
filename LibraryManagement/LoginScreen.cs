@@ -122,7 +122,7 @@ namespace LibraryManagement
                 AppConfig.RefreshToken = loginResponse.RefreshToken;
                 AppConfig.CurrentUserId = loginResponse.User.UserID;
                 AppConfig.CurrentUsername = loginResponse.User.Username;
-                AppConfig.CurrentRoleName = loginResponse.User.RoleName;
+                AppConfig.CurrentRoleName = loginResponse.User.RoleName ?? "Unknown";
 
                 Console.WriteLine($"[LOGIN] ✅ Login successful!");
                 Console.WriteLine($"[LOGIN] User ID: {loginResponse.User.UserID}, Role: {loginResponse.User.RoleName}");
@@ -133,7 +133,7 @@ namespace LibraryManagement
 
                 // Hide login form and show role-specific form
                 this.Hide();
-                Form mainForm = loginResponse.User.RoleName switch
+                Form mainForm = (loginResponse.User.RoleName ?? "Unknown") switch
                 {
                     "Student" => new Student(username),
                     "Lecturer" => new Lecturer(username),

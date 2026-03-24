@@ -291,7 +291,7 @@ namespace LibraryManagement
                 MessageBox.Show(result.Message ?? "Yêu cầu gia hạn đã được gửi thành công!",
                     "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                RoleFormHelper.LoadBorrowedBooks(dgvborrowed, _userId);
+                await RoleFormHelper.LoadBorrowedBooks(dgvborrowed, _userId);
 
             }
             catch (Exception ex)
@@ -467,7 +467,7 @@ namespace LibraryManagement
 
                 MessageBox.Show("Yêu cầu gia hạn đã được gửi thành công!", "Thành công",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
-                RoleFormHelper.LoadBorrowedBooks(dgvborrowed, _userId);
+                await RoleFormHelper.LoadBorrowedBooks(dgvborrowed, _userId);
             }
             catch (Exception ex)
             {
@@ -540,7 +540,8 @@ namespace LibraryManagement
         private async void BtnRequest_Click(object? sender, EventArgs e)
         {
             // Allow lecturer to submit book requests (add new books, request specific books)
-            string requestType = (cbrequest?.SelectedItem?.ToString() ?? "").Trim();
+            // Note: comboBox3 is in Tab 4 (Yêu cầu sách tab), contains "Thêm sách" or "Tái bản"
+            string requestType = (comboBox3?.SelectedItem?.ToString() ?? "").Trim();
             
             if (string.IsNullOrEmpty(requestType))
             {
@@ -553,9 +554,11 @@ namespace LibraryManagement
             {
                 switch (requestType)
                 {
+                    case "Thêm sách":
                     case "ThemSachMoi":
                         await SubmitNewBookRequestAsync();
                         break;
+                    case "Tái bản":
                     case "TaiBan":
                         await SubmitReimprintRequestAsync();
                         break;
@@ -645,7 +648,7 @@ namespace LibraryManagement
                 }
 
                 // Refresh data
-                RoleFormHelper.LoadAvailableBooks(dgvAvailable);
+                await RoleFormHelper.LoadAvailableBooks(dgvAvailable);
             }
             catch (Exception ex)
             {
@@ -696,9 +699,9 @@ namespace LibraryManagement
                     "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 
                 // Clear input fields
-                txtTitle.Text = "";
-                txtAuthor.Text = "";
-                txtCategory.Text = "";
+                if (txtTitle != null) txtTitle.Text = "";
+                if (txtAuthor != null) txtAuthor.Text = "";
+                if (txtCategory != null) txtCategory.Text = "";
             }
             catch (Exception ex)
             {
@@ -736,7 +739,7 @@ namespace LibraryManagement
                     "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 
                 // Clear input fields
-                txtTitle.Text = "";
+                if (txtTitle != null) txtTitle.Text = "";
             }
             catch (Exception ex)
             {

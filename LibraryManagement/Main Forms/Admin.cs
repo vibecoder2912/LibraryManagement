@@ -18,6 +18,10 @@ namespace LibraryManagement.Main_Forms
             InitializeComponent();
             _username = username;
             this.Load += Admin_Load;
+            
+            // Wire button events
+            btndelete.Click += BtnDeleteUser_Click;
+            btnchange.Click += BtnEditUser_Click;
         }
 
         // Keep default constructor for Designer
@@ -33,6 +37,13 @@ namespace LibraryManagement.Main_Forms
             {
                 dgvAvailable.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
                 dgvAvailable.SelectionChanged += (s, e) => OnUserRowSelected();
+            }
+
+            // Wire selection events for other DataGridView controls if they exist
+            if (dataGridView1 != null)
+            {
+                dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+                dataGridView1.SelectionChanged += (s, e) => OnUserRowSelected();
             }
         }
 

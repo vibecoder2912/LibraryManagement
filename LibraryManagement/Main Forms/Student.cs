@@ -357,7 +357,7 @@ namespace LibraryManagement
                 MessageBox.Show(apiResult.Message ?? "Yêu cầu gia hạn đã được gửi!", "Thành công",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                RoleFormHelper.LoadBorrowedBooks(dgvborrowed, _userId);
+                await RoleFormHelper.LoadBorrowedBooks(dgvborrowed, _userId);
             }
             catch (Exception ex)
             {
