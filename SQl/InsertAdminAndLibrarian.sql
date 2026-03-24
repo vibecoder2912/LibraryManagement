@@ -22,8 +22,8 @@ WHERE [Tên vai trò] IN (N'Admin', N'Librarian');
 --
 -- Replace the placeholder values below with the real hash strings.
 
-DECLARE @AdminHash NVARCHAR(MAX) = N'$2a$12$REPLACE_WITH_BCRYPT_HASH_FOR_REMOVED';
-DECLARE @LibrarianHash NVARCHAR(MAX) = N'$2a$12$REPLACE_WITH_BCRYPT_HASH_FOR_REMOVED';
+DECLARE @AdminHash NVARCHAR(MAX) = N'REMOVED';
+DECLARE @LibrarianHash NVARCHAR(MAX) = N'REMOVED';
 
 -- ---------------------------------------------------------------------------
 -- Step 3: Find role IDs
@@ -47,10 +47,10 @@ END
 -- Step 4: Insert Admin account
 -- ---------------------------------------------------------------------------
 INSERT INTO [Tài khoản] ([Tên đăng nhập], [Mật khẩu băm], [Vai trò ID], [Trạng thái])
-VALUES (N'admin', @AdminHash, @AdminRoleId, N'Hoạt động');
+VALUES (N'admin1', @AdminHash, @AdminRoleId, N'Hoạt động');
 
 INSERT INTO [Người dùng] ([Tên đăng nhập], [Họ tên], [Email], [SĐT], [Loại người dùng])
-VALUES (N'admin', N'admin', N'admin@gmail.com', NULL, N'Admin');
+VALUES (N'admin1', N'admin', N'admin@gmail.com', NULL, N'Admin');
 
 -- ---------------------------------------------------------------------------
 -- Step 5: Insert Librarian account (optional)

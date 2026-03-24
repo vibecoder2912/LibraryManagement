@@ -237,6 +237,7 @@
             logouttsmi.Name = "logouttsmi";
             logouttsmi.Size = new Size(181, 26);
             logouttsmi.Text = "Ðang xuâ´t";
+            logouttsmi.Click += logouttsmi_Click;
             // 
             // menuStrip1
             // 

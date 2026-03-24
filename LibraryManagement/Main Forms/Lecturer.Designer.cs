@@ -136,13 +136,13 @@ namespace LibraryManagement
             textBox17 = new TextBox();
             label32 = new Label();
             label33 = new Label();
-            textBox19 = new TextBox();
             label34 = new Label();
             textBox20 = new TextBox();
             label35 = new Label();
             textBox21 = new TextBox();
             label36 = new Label();
             comboBox3 = new ComboBox();
+            comboBox5 = new ComboBox();
             menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)bindingSource1).BeginInit();
             tabControl1.SuspendLayout();
@@ -1359,13 +1359,13 @@ namespace LibraryManagement
             tableLayoutPanel8.Controls.Add(textBox17, 1, 4);
             tableLayoutPanel8.Controls.Add(label32, 0, 4);
             tableLayoutPanel8.Controls.Add(label33, 0, 3);
-            tableLayoutPanel8.Controls.Add(textBox19, 1, 2);
             tableLayoutPanel8.Controls.Add(label34, 0, 2);
             tableLayoutPanel8.Controls.Add(textBox20, 1, 1);
             tableLayoutPanel8.Controls.Add(label35, 0, 1);
             tableLayoutPanel8.Controls.Add(textBox21, 1, 0);
             tableLayoutPanel8.Controls.Add(label36, 0, 0);
             tableLayoutPanel8.Controls.Add(comboBox3, 1, 3);
+            tableLayoutPanel8.Controls.Add(comboBox5, 1, 2);
             tableLayoutPanel8.Dock = DockStyle.Fill;
             tableLayoutPanel8.Location = new Point(3, 3);
             tableLayoutPanel8.Margin = new Padding(3, 4, 3, 4);
@@ -1418,6 +1418,7 @@ namespace LibraryManagement
             textBox17.Location = new Point(160, 328);
             textBox17.Margin = new Padding(3, 4, 3, 4);
             textBox17.Name = "textBox17";
+            textBox17.ReadOnly = true;
             textBox17.Size = new Size(914, 27);
             textBox17.TabIndex = 11;
             // 
@@ -1440,15 +1441,6 @@ namespace LibraryManagement
             label33.Size = new Size(151, 81);
             label33.TabIndex = 8;
             label33.Text = "Loại yêu cầu";
-            // 
-            // textBox19
-            // 
-            textBox19.Dock = DockStyle.Fill;
-            textBox19.Location = new Point(160, 166);
-            textBox19.Margin = new Padding(3, 4, 3, 4);
-            textBox19.Name = "textBox19";
-            textBox19.Size = new Size(914, 27);
-            textBox19.TabIndex = 7;
             // 
             // label34
             // 
@@ -1509,6 +1501,15 @@ namespace LibraryManagement
             comboBox3.Size = new Size(914, 28);
             comboBox3.TabIndex = 22;
             comboBox3.SelectedIndexChanged += ComboBox3_SelectedIndexChanged;
+            // 
+            // comboBox5
+            // 
+            comboBox5.Dock = DockStyle.Fill;
+            comboBox5.FormattingEnabled = true;
+            comboBox5.Location = new Point(160, 165);
+            comboBox5.Name = "comboBox5";
+            comboBox5.Size = new Size(914, 28);
+            comboBox5.TabIndex = 31;
             // 
             // Lecturer
             // 
@@ -1650,7 +1651,6 @@ namespace LibraryManagement
         private TextBox textBox17;
         private Label label32;
         private Label label33;
-        private TextBox textBox19;
         private Label label34;
         private TextBox textBox20;
         private Label label35;
@@ -1694,5 +1694,6 @@ namespace LibraryManagement
         private DataGridView dgvAvailable;
         private DataGridView dgvborrowed;
         private DataGridView dgvhistory;
+        private ComboBox comboBox5;
     }
 }

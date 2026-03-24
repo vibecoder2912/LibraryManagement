@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Admin));
             tabControl2 = new TabControl();
             tabPage3 = new TabPage();
             splitContainer1 = new SplitContainer();
@@ -695,6 +696,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(861, 652);
             Controls.Add(tabControl2);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Margin = new Padding(3, 4, 3, 4);
             Name = "Admin";
             Text = "Admin";

@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Data;
+using System.Linq;
 using System.Windows.Forms;
 using LibraryManagement.Services;
 
@@ -15,28 +17,30 @@ namespace LibraryManagement
         private static readonly DiagnosticLogger _logger = new("RoleFormHelper.log");
 
         /// <summary>
-        /// Handle user logout - clear authentication and close form
+        /// Handle user logout - clear authentication and close role form
+        /// LoginScreen will automatically show again via FormClosed event handler
         /// </summary>
         public static void Logout(Form form)
         {
             try
             {
                 var confirm = MessageBox.Show(
-                    "Are you sure you want to logout?",
-                    "Confirm Logout",
+                    "Bạn có chắc chắn muốn đăng xuất?",
+                    "Xác nhận đăng xuất",
                     MessageBoxButtons.YesNo,
                     MessageBoxIcon.Question);
 
                 if (confirm != DialogResult.Yes) return;
 
                 _logger.Log("[LOGOUT] User logging out");
-                AppConfig.ClearAuthentication();
+                
+                // Close current role form - FormClosed handler will show LoginScreen again
                 form.Close();
             }
             catch (Exception ex)
             {
                 _logger.LogError("[LOGOUT] Error during logout", ex);
-                MessageBox.Show($"Logout error: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"Lỗi đăng xuất: {ex.Message}", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -412,6 +416,7 @@ namespace LibraryManagement
                     dt.Columns.Add("Tên người gửi", typeof(string));
                     dt.Columns.Add("Tiêu đề", typeof(string));
                     dt.Columns.Add("Tác giả", typeof(string));
+                    dt.Columns.Add("Danh mục", typeof(string));
                     dt.Columns.Add("Loại yêu cầu", typeof(string));
                     dt.Columns.Add("Ngày yêu cầu", typeof(DateTime));
                     dt.Columns.Add("Trạng thái", typeof(string));
@@ -424,6 +429,7 @@ namespace LibraryManagement
                             request.SenderName,
                             request.BookTitle,
                             request.BookAuthor,
+                            request.BookCategory ?? "N/A",  // Add category (may be null from API)
                             request.RequestType,
                             request.RequestDate,
                             request.Status,
@@ -562,6 +568,188 @@ namespace LibraryManagement
                 _logger.LogError("[LoadRequestHistory] Error loading history", ex);
                 MessageBox.Show($"Error loading history:\n{ex.Message}", "Error",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        /// <summary>
+        /// Apply combined filters using original DataTable as source (prevents filter compounding)
+        /// Only shows rows that match ALL selected criteria
+        /// Pass empty string or "All" to skip that criterion
+        /// </summary>
+        public static void ApplyCombinedFilterFromSource(DataGridView grid, System.Data.DataTable originalData, 
+            Dictionary<string, string> filterCriteria)
+        {
+            try
+            {
+                if (originalData == null || originalData.Rows.Count == 0)
+                {
+                    grid.DataSource = originalData;
+                    return;
+                }
+
+                // If no criteria or all empty, show all data from source
+                var activeCriteria = filterCriteria
+                    .Where(x => !string.IsNullOrEmpty(x.Value) && x.Value.ToLower() != "all")
+                    .ToList();
+
+                if (activeCriteria.Count == 0)
+                {
+                    grid.DataSource = originalData.Copy();
+                    return;
+                }
+
+                // Build AND filter expression: all criteria must be true (using original data)
+                var filtered = (IEnumerable<DataRow>)originalData.AsEnumerable();
+
+                foreach (var criterion in activeCriteria)
+                {
+                    var fieldName = criterion.Key;
+                    var selectedValue = criterion.Value;
+
+                    // Check if column exists
+                    if (!originalData.Columns.Contains(fieldName))
+                    {
+                        _logger.Log($"[ApplyCombinedFilterFromSource] Column '{fieldName}' not found in source DataTable");
+                        continue;
+                    }
+
+                    filtered = filtered.Where(row =>
+                        (row[fieldName]?.ToString() ?? "").Equals(selectedValue, StringComparison.OrdinalIgnoreCase)
+                    );
+                }
+
+                if (filtered.Any())
+                {
+                    grid.DataSource = filtered.CopyToDataTable();
+                    _logger.Log($"[ApplyCombinedFilterFromSource] Filtered to {filtered.Count()} rows");
+                }
+                else
+                {
+                    // No results found, show empty grid
+                    grid.DataSource = originalData.Clone();
+                    _logger.Log("[ApplyCombinedFilterFromSource] No rows matched the filter criteria");
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("[ApplyCombinedFilterFromSource] Error applying combined filter", ex);
+            }
+        }
+
+        /// <summary>
+        /// Apply combined filters to DataGridView with AND logic
+        /// Only shows rows that match ALL selected criteria
+        /// Pass "All" as value to skip that criterion
+        /// WARNING: Uses grid.DataSource directly - can compound filters. Use ApplyCombinedFilterFromSource instead.
+        /// </summary>
+        public static void ApplyCombinedFilter(DataGridView grid, Dictionary<string, string> filterCriteria)
+        {
+            try
+            {
+                if (grid.DataSource is not System.Data.DataTable dt) return;
+
+                // If no criteria or all empty, show all data
+                var activeCriteria = filterCriteria
+                    .Where(x => !string.IsNullOrEmpty(x.Value) && x.Value.ToLower() != "all")
+                    .ToList();
+
+                if (activeCriteria.Count == 0)
+                {
+                    grid.DataSource = dt;
+                    return;
+                }
+
+                // Build AND filter expression: all criteria must be true
+                var filtered = (IEnumerable<DataRow>)dt.AsEnumerable();
+
+                foreach (var criterion in activeCriteria)
+                {
+                    var fieldName = criterion.Key;
+                    var selectedValue = criterion.Value;
+
+                    // Check if column exists
+                    if (!dt.Columns.Contains(fieldName))
+                    {
+                        _logger.Log($"[ApplyCombinedFilter] Column '{fieldName}' not found in DataTable");
+                        continue;
+                    }
+
+                    filtered = filtered.Where(row =>
+                        (row[fieldName]?.ToString() ?? "").Equals(selectedValue, StringComparison.OrdinalIgnoreCase)
+                    );
+                }
+
+                if (filtered.Any())
+                {
+                    grid.DataSource = filtered.CopyToDataTable();
+                }
+                else
+                {
+                    // No results found, show empty grid
+                    grid.DataSource = dt.Clone();
+                    _logger.Log("[ApplyCombinedFilter] No rows matched the filter criteria");
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("[ApplyCombinedFilter] Error applying combined filter", ex);
+            }
+        }
+
+        /// <summary>
+        /// Get unique values from a DataTable column (for populating ComboBoxes)
+        /// </summary>
+        public static List<string> GetUniqueValues(DataGridView grid, string columnName)
+        {
+            try
+            {
+                if (grid.DataSource is not System.Data.DataTable dt) return new List<string>();
+
+                if (!dt.Columns.Contains(columnName))
+                {
+                    _logger.Log($"[GetUniqueValues] Column '{columnName}' not found");
+                    return new List<string>();
+                }
+
+                var rows = dt.AsEnumerable();
+                var uniqueValues = rows
+                    .Select(row => row[columnName]?.ToString() ?? "")
+                    .Where(val => !string.IsNullOrEmpty(val))
+                    .Distinct(StringComparer.OrdinalIgnoreCase)
+                    .OrderBy(val => val)
+                    .ToList();
+
+                return uniqueValues;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("[GetUniqueValues] Error getting unique values", ex);
+                return new List<string>();
+            }
+        }
+
+        /// <summary>
+        /// Populate ComboBox with unique values from DataGridView column + "All" option
+        /// </summary>
+        public static void PopulateComboBoxFromGrid(ComboBox comboBox, DataGridView grid, string columnName)
+        {
+            try
+            {
+                comboBox.Items.Clear();
+                comboBox.Items.Add("All");
+
+                var uniqueValues = GetUniqueValues(grid, columnName);
+                foreach (var value in uniqueValues)
+                {
+                    comboBox.Items.Add(value);
+                }
+
+                comboBox.SelectedIndex = 0; // Select "All" by default
+                _logger.Log($"[PopulateComboBoxFromGrid] Populated {comboBox.Name} with {uniqueValues.Count + 1} items");
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("[PopulateComboBoxFromGrid] Error populating ComboBox", ex);
             }
         }
     }

@@ -1,4 +1,5 @@
 ﻿using LibraryManagement.Main_Forms;
+using LibraryManagement.Services;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -11,9 +12,19 @@ namespace LibraryManagement
 {
     public partial class LoginScreen : Form
     {
+        // Static reference to the main LoginScreen to prevent app exit on logout
+        private static LoginScreen? _mainInstance = null;
+        private DiagnosticLogger _logger = new("LoginScreen.log");
+        
         public LoginScreen()
         {
             InitializeComponent();
+            
+            // Set this as the main instance for logout navigation
+            if (_mainInstance == null)
+            {
+                _mainInstance = this;
+            }
 
             // === DIAGNOSTIC: Log startup configuration ===
             Console.WriteLine($"\n{'='*70}");
@@ -132,8 +143,19 @@ namespace LibraryManagement
                 };
                 mainForm.FormClosed += (s, args) =>
                 {
+                    // When role form closes, don't close LoginScreen - instead show it again for next login
                     AppConfig.ClearAuthentication();
-                    this.Close();
+                    
+                    // Clear login fields
+                    usernametb.Clear();
+                    passtb.Clear();
+                    
+                    // Show LoginScreen again
+                    this.Show();
+                    this.BringToFront();
+                    usernametb.Focus();
+                    
+                    _logger.Log("[LoginScreen] Role form closed - showing login form again");
                 };
                 mainForm.Show();
             }

@@ -16,6 +16,12 @@ namespace LibraryManagement.Main_Forms
         private readonly string _username;
         private int _userId;
 
+        // Cache original DataTables for filtering
+        private DataTable? _originalPendingRequests = null;
+        private DataTable? _originalBooks = null;
+        private DataTable? _originalBorrowingRecords = null;
+        private DataTable? _originalHistory = null;
+
         // Control name mappings from Designer to code
         private DataGridView dgvyccd => dataGridView1;
         private DataGridView dgvBooks => dgvbook;
@@ -32,11 +38,13 @@ namespace LibraryManagement.Main_Forms
             btnReject.Click += BtnTuChoi_Click;
             logouttsmi.Click += (s, e) => RoleFormHelper.Logout(this);
 
+            // Set grid selection modes (ideally these should be set in Designer)
             dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvbook.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dataGridView2.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvhistory.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
 
+            // Wire up grid selection events to populate detail pane
             dataGridView1.SelectionChanged += (s, e) =>
                 RoleFormHelper.PopulateDetailFromGrid(dataGridView1, txtrole, txtbookid, txtbookname, txtAuthor, txtCategory, txtRequestDate, txtSoluong);
             dgvbook.SelectionChanged += (s, e) =>
@@ -46,13 +54,14 @@ namespace LibraryManagement.Main_Forms
             dgvhistory.SelectionChanged += (s, e) =>
                 RoleFormHelper.PopulateDetailFromGrid(dgvhistory, txtrole, txtbookid, txtbookname, txtAuthor, txtCategory, txtRequestDate, txtSoluong);
 
+            // Add search/filter UI to each tab
             RoleFormHelper.AddSearchBar(tabPage1, dataGridView1);
             RoleFormHelper.AddSearchBar(tabPage2, dgvbook);
             RoleFormHelper.AddSearchBar(tabPage3, dataGridView2);
             RoleFormHelper.AddSearchBar(tabPage4, dgvhistory);
         }
 
-        private void Librarian_Load(object? sender, EventArgs e)
+        private async void Librarian_Load(object? sender, EventArgs e)
         {
             try
             {
@@ -61,16 +70,56 @@ namespace LibraryManagement.Main_Forms
 
                 this.Text = $"Thủ thư - {_username}";
 
-                LoadPendingRequests();
-                LoadBooks();
-                LoadBorrowingBooks();
-                LoadHistory();
+                // Load data and cache for filtering (properly await async calls)
+                await LoadPendingRequests();
+                await LoadBooks();
+                await LoadBorrowingBooks();
+                await LoadHistory();
+
+                // Populate comboboxes now that data is loaded
+                PopulateTab1Filters();
+                PopulateTab2Filters();
+                PopulateTab3Filters();
+                PopulateTab4Filters();
             }
             catch (Exception ex)
             {
                 MessageBox.Show($"Lỗi khi tải dữ liệu:\n{ex.Message}", "Lỗi",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        // ════════════════════════════════════════════════════════════
+        //  COMBOBOX POPULATION METHODS
+        // ════════════════════════════════════════════════════════════
+
+        private void PopulateTab1Filters()
+        {
+            // Populate request type and category comboboxes for Tab 1 (Pending Requests)
+            RoleFormHelper.PopulateComboBoxFromGrid(cbrequest, dgvyccd, "Loại yêu cầu");
+            RoleFormHelper.PopulateComboBoxFromGrid(cbrole, dgvyccd, "Danh mục");
+        }
+
+        private void PopulateTab2Filters()
+        {
+            // Populate category and author comboboxes for Tab 2 (Books Management)
+            RoleFormHelper.PopulateComboBoxFromGrid(comboBox5, dgvbook, "Danh mục");
+            RoleFormHelper.PopulateComboBoxFromGrid(comboBox6, dgvbook, "Tác giả");
+        }
+
+        private void PopulateTab3Filters()
+        {
+            // Populate category and author comboboxes for Tab 3 (Borrowing Records)
+            RoleFormHelper.PopulateComboBoxFromGrid(comboBox3, dgvBorrowing, "Danh mục");
+            RoleFormHelper.PopulateComboBoxFromGrid(comboBox4, dgvBorrowing, "Tác giả");
+        }
+
+        private void PopulateTab4Filters()
+        {
+            // Populate category and author comboboxes for Tab 4 (History)
+            if (dgvhistory?.DataSource is not DataTable) return;
+            RoleFormHelper.PopulateComboBoxFromGrid(comboBox1, dgvhistory, "Danh mục");
+            RoleFormHelper.PopulateComboBoxFromGrid(comboBox2, dgvhistory, "Tác giả");
         }
 
         // ════════════════════════════════════════════════════════════
@@ -313,6 +362,15 @@ namespace LibraryManagement.Main_Forms
             try
             {
                 await RoleFormHelper.LoadPendingRequests(dgvyccd);
+                // Cache original pending requests data for filtering
+                _originalPendingRequests = (dgvyccd.DataSource as DataTable)?.Copy();
+
+                // Populate filter comboboxes after loading data
+                if (dgvyccd.DataSource is DataTable dt && dt.Rows.Count > 0)
+                {
+                    RoleFormHelper.PopulateComboBoxFromGrid(cbrequest, dgvyccd, "Loại yêu cầu");
+                    RoleFormHelper.PopulateComboBoxFromGrid(cbrole, dgvyccd, "Danh mục");
+                }
             }
             catch (Exception ex)
             {
@@ -329,6 +387,8 @@ namespace LibraryManagement.Main_Forms
             try
             {
                 await RoleFormHelper.LoadAllBooks(dgvBooks);
+                // Cache original books data for filtering
+                _originalBooks = (dgvBooks.DataSource as DataTable)?.Copy();
             }
             catch (Exception ex)
             {
@@ -345,6 +405,8 @@ namespace LibraryManagement.Main_Forms
             try
             {
                 await RoleFormHelper.LoadAllBorrowingBooks(dgvBorrowing);
+                // Cache original borrowing records data for filtering
+                _originalBorrowingRecords = (dgvBorrowing.DataSource as DataTable)?.Copy();
             }
             catch (Exception ex)
             {
@@ -361,6 +423,8 @@ namespace LibraryManagement.Main_Forms
             try
             {
                 await RoleFormHelper.LoadRequestHistory(dgvHistory);
+                // Cache original history data for filtering
+                _originalHistory = (dgvHistory.DataSource as DataTable)?.Copy();
             }
             catch (Exception ex)
             {
@@ -489,11 +553,11 @@ namespace LibraryManagement.Main_Forms
 
         private void CbRole_SelectedIndexChanged(object? sender, EventArgs e)
         {
-            // Filter pending requests by user role
+            // Filter pending requests by book category
             if (dgvyccd.DataSource is not DataTable dt) return;
 
-            string role = (cbrole?.SelectedItem?.ToString()?.Trim() ?? "");
-            if (string.IsNullOrEmpty(role) || role == "All")
+            string category = (cbrole?.SelectedItem?.ToString()?.Trim() ?? "");
+            if (string.IsNullOrEmpty(category) || category == "All")
             {
                 dgvyccd.DataSource = dt;
                 return;
@@ -502,7 +566,7 @@ namespace LibraryManagement.Main_Forms
             try
             {
                 var filtered = dt.AsEnumerable().Where(row =>
-                    (row["Loại yêu cầu"]?.ToString() ?? "").Equals(role, StringComparison.OrdinalIgnoreCase)
+                    (row["Danh mục"]?.ToString() ?? "").Equals(category, StringComparison.OrdinalIgnoreCase)
                 ).CopyToDataTable();
 
                 dgvyccd.DataSource = filtered;
@@ -585,54 +649,26 @@ namespace LibraryManagement.Main_Forms
 
         private void ComboBox5_SelectedIndexChanged(object? sender, EventArgs e)
         {
-            // Filter books by category in Tab 2
-            if (dgvBooks.DataSource is not DataTable dt) return;
-
-            string category = (comboBox5?.SelectedItem?.ToString() ?? "").Trim();
-            if (string.IsNullOrEmpty(category) || category == "All")
+            if (_originalBooks == null) return;
+            // Apply combined filter: category AND author (with AND logic) for books - using original cached data
+            var filterCriteria = new Dictionary<string, string>
             {
-                dgvBooks.DataSource = dt;
-                return;
-            }
-
-            try
-            {
-                var filtered = dt.AsEnumerable().Where(row =>
-                    (row["Danh mục"]?.ToString() ?? "").Equals(category, StringComparison.OrdinalIgnoreCase)
-                ).CopyToDataTable();
-
-                dgvBooks.DataSource = filtered;
-            }
-            catch
-            {
-                dgvBooks.DataSource = dt.Clone();
-            }
+                { "Danh mục", comboBox5.SelectedItem?.ToString() ?? "" },
+                { "Tác giả", comboBox6.SelectedItem?.ToString() ?? "" }
+            };
+            RoleFormHelper.ApplyCombinedFilterFromSource(dgvBooks, _originalBooks, filterCriteria);
         }
 
         private void ComboBox6_SelectedIndexChanged(object? sender, EventArgs e)
         {
-            // Filter books by author in Tab 2
-            if (dgvBooks.DataSource is not DataTable dt) return;
-
-            string author = (comboBox6?.SelectedItem?.ToString() ?? "").Trim();
-            if (string.IsNullOrEmpty(author) || author == "All")
+            if (_originalBooks == null) return;
+            // Apply combined filter: category AND author (with AND logic) for books - using original cached data
+            var filterCriteria = new Dictionary<string, string>
             {
-                dgvBooks.DataSource = dt;
-                return;
-            }
-
-            try
-            {
-                var filtered = dt.AsEnumerable().Where(row =>
-                    (row["Tác giả"]?.ToString() ?? "").ToLower().Contains(author.ToLower())
-                ).CopyToDataTable();
-
-                dgvBooks.DataSource = filtered;
-            }
-            catch
-            {
-                dgvBooks.DataSource = dt.Clone();
-            }
+                { "Danh mục", comboBox5.SelectedItem?.ToString() ?? "" },
+                { "Tác giả", comboBox6.SelectedItem?.ToString() ?? "" }
+            };
+            RoleFormHelper.ApplyCombinedFilterFromSource(dgvBooks, _originalBooks, filterCriteria);
         }
 
         // ════════════════════════════════════════════════════════════
@@ -668,55 +704,26 @@ namespace LibraryManagement.Main_Forms
 
         private void ComboBox3_SelectedIndexChanged(object? sender, EventArgs e)
         {
-            // Filter borrowing records by category or status
-            if (dgvBorrowing.DataSource is not DataTable dt) return;
-
-            string status = (comboBox3?.SelectedItem?.ToString() ?? "").Trim();
-            if (string.IsNullOrEmpty(status) || status == "All")
+            if (_originalBorrowingRecords == null) return;
+            // Apply combined filter: category AND author (with AND logic) for borrowing records - using original cached data
+            var filterCriteria = new Dictionary<string, string>
             {
-                dgvBorrowing.DataSource = dt;
-                return;
-            }
-
-            try
-            {
-                var filtered = dt.AsEnumerable().Where(row =>
-                    (row["Trạng thái"]?.ToString() ?? "").Equals(status, StringComparison.OrdinalIgnoreCase) ||
-                    (row["Danh mục"]?.ToString() ?? "").Equals(status, StringComparison.OrdinalIgnoreCase)
-                ).CopyToDataTable();
-
-                dgvBorrowing.DataSource = filtered;
-            }
-            catch
-            {
-                dgvBorrowing.DataSource = dt.Clone();
-            }
+                { "Danh mục", comboBox3.SelectedItem?.ToString() ?? "" },
+                { "Tác giả", comboBox4.SelectedItem?.ToString() ?? "" }
+            };
+            RoleFormHelper.ApplyCombinedFilterFromSource(dgvBorrowing, _originalBorrowingRecords, filterCriteria);
         }
 
         private void ComboBox4_SelectedIndexChanged(object? sender, EventArgs e)
         {
-            // Filter borrowing records by author or another attribute
-            if (dgvBorrowing.DataSource is not DataTable dt) return;
-
-            string author = (comboBox4?.SelectedItem?.ToString() ?? "").Trim();
-            if (string.IsNullOrEmpty(author) || author == "All")
+            if (_originalBorrowingRecords == null) return;
+            // Apply combined filter: category AND author (with AND logic) for borrowing records - using original cached data
+            var filterCriteria = new Dictionary<string, string>
             {
-                dgvBorrowing.DataSource = dt;
-                return;
-            }
-
-            try
-            {
-                var filtered = dt.AsEnumerable().Where(row =>
-                    (row["Tác giả"]?.ToString() ?? "").ToLower().Contains(author.ToLower())
-                ).CopyToDataTable();
-
-                dgvBorrowing.DataSource = filtered;
-            }
-            catch
-            {
-                dgvBorrowing.DataSource = dt.Clone();
-            }
+                { "Danh mục", comboBox3.SelectedItem?.ToString() ?? "" },
+                { "Tác giả", comboBox4.SelectedItem?.ToString() ?? "" }
+            };
+            RoleFormHelper.ApplyCombinedFilterFromSource(dgvBorrowing, _originalBorrowingRecords, filterCriteria);
         }
 
         // ════════════════════════════════════════════════════════════
@@ -766,6 +773,11 @@ namespace LibraryManagement.Main_Forms
                 $"Báo cáo lịch sử:\n\n" +
                 $"Tổng số giao dịch: {totalRecords}",
                 "Báo cáo lịch sử", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void logouttsmi_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

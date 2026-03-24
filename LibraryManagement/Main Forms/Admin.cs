@@ -13,160 +13,26 @@ namespace LibraryManagement.Main_Forms
     {
         private readonly string _username;
 
-        // Dashboard labels
-        private Label lblTotalBooks = null!;
-        private Label lblTotalUsers = null!;
-        private Label lblBorrowedBooks = null!;
-        private Label lblPendingRequests = null!;
-
-        // User management
-        private DataGridView dgvUsers = null!;
-        private TabControl tabControl = null!;
-
         public Admin(string username)
         {
             InitializeComponent();
             _username = username;
-            BuildUI();
             this.Load += Admin_Load;
         }
 
         // Keep default constructor for Designer
         public Admin() : this("admin") { }
 
-        private void BuildUI()
-        {
-            this.Text = $"Quản trị viên - {_username}";
-            this.ClientSize = new Size(900, 600);
-
-            var menuStrip = new MenuStrip();
-            var tsmiLogout = new ToolStripMenuItem("Đăng xuất");
-            tsmiLogout.Click += (s, e) => RoleFormHelper.Logout(this);
-            menuStrip.Items.Add(tsmiLogout);
-            this.MainMenuStrip = menuStrip;
-            this.Controls.Add(menuStrip);
-
-            tabControl = new TabControl { Dock = DockStyle.Fill };
-
-            // Tab 1: Dashboard
-            var tabDashboard = new TabPage("Tổng quan");
-            var dashPanel = new TableLayoutPanel
-            {
-                Dock = DockStyle.Top,
-                Height = 120,
-                ColumnCount = 4,
-                RowCount = 2
-            };
-            dashPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25));
-            dashPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25));
-            dashPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25));
-            dashPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25));
-
-            dashPanel.Controls.Add(MakeHeaderLabel("Tổng số sách"), 0, 0);
-            dashPanel.Controls.Add(MakeHeaderLabel("Tổng người dùng"), 1, 0);
-            dashPanel.Controls.Add(MakeHeaderLabel("Sách đang mượn"), 2, 0);
-            dashPanel.Controls.Add(MakeHeaderLabel("Yêu cầu chờ"), 3, 0);
-
-            lblTotalBooks = MakeValueLabel();
-            lblTotalUsers = MakeValueLabel();
-            lblBorrowedBooks = MakeValueLabel();
-            lblPendingRequests = MakeValueLabel();
-
-            dashPanel.Controls.Add(lblTotalBooks, 0, 1);
-            dashPanel.Controls.Add(lblTotalUsers, 1, 1);
-            dashPanel.Controls.Add(lblBorrowedBooks, 2, 1);
-            dashPanel.Controls.Add(lblPendingRequests, 3, 1);
-
-            var btnRefreshDash = new Button { Text = "Làm mới", Dock = DockStyle.Bottom, Height = 30 };
-            btnRefreshDash.Click += async (s, e) => await LoadDashboardAsync();
-
-            tabDashboard.Controls.Add(dashPanel);
-            tabDashboard.Controls.Add(btnRefreshDash);
-
-            // Tab 2: User Management
-            var tabUsers = new TabPage("Quản lý người dùng");
-            dgvUsers = new DataGridView
-            {
-                Dock = DockStyle.Fill,
-                ReadOnly = true,
-                AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
-                SelectionMode = DataGridViewSelectionMode.FullRowSelect
-            };
-
-            var userBtnPanel = new FlowLayoutPanel { Dock = DockStyle.Bottom, Height = 40 };
-            var btnAddUser = new Button { Text = "Thêm người dùng", Width = 130 };
-            var btnEditUser = new Button { Text = "Sửa người dùng", Width = 130 };
-            var btnDeleteUser = new Button { Text = "Xóa người dùng", Width = 130 };
-            var btnResetPw = new Button { Text = "Đặt lại mật khẩu", Width = 130 };
-            var btnRefreshUsers = new Button { Text = "Làm mới", Width = 80 };
-
-            btnAddUser.Click += BtnAddUser_Click;
-            btnEditUser.Click += BtnEditUser_Click;
-            btnDeleteUser.Click += BtnDeleteUser_Click;
-            btnResetPw.Click += BtnResetPassword_Click;
-            btnRefreshUsers.Click += async (s, e) => await LoadUsersAsync();
-
-            userBtnPanel.Controls.AddRange(new Control[] { btnAddUser, btnEditUser, btnDeleteUser, btnResetPw, btnRefreshUsers });
-
-            tabUsers.Controls.Add(dgvUsers);
-            tabUsers.Controls.Add(userBtnPanel);
-            RoleFormHelper.AddSearchBar(tabUsers, dgvUsers);
-
-            tabControl.TabPages.Add(tabDashboard);
-            tabControl.TabPages.Add(tabUsers);
-
-            this.Controls.Add(tabControl);
-        }
-
-        private static Label MakeHeaderLabel(string text) => new Label
-        {
-            Text = text,
-            Dock = DockStyle.Fill,
-            TextAlign = ContentAlignment.BottomCenter,
-            Font = new Font("Segoe UI", 10, FontStyle.Bold)
-        };
-
-        private static Label MakeValueLabel() => new Label
-        {
-            Text = "—",
-            Dock = DockStyle.Fill,
-            TextAlign = ContentAlignment.TopCenter,
-            Font = new Font("Segoe UI", 18, FontStyle.Bold),
-            ForeColor = Color.DarkBlue
-        };
-
         private async void Admin_Load(object? sender, EventArgs e)
         {
-            await LoadDashboardAsync();
+            this.Text = $"Quản trị viên - {_username}";
             await LoadUsersAsync();
-        }
-
-        private async Task LoadDashboardAsync()
-        {
-            try
+            
+            // Wire row selection event for user details
+            if (dgvAvailable != null)
             {
-                var apiClient = new ApiClient();
-                var result = await apiClient.GetDashboardStatisticsAsync();
-
-                if (!result.Success)
-                {
-                    MessageBox.Show($"Lỗi tải tổng quan:\n{result.Message}", "Lỗi",
-                        MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
-                }
-
-                if (result.Data != null)
-                {
-                    lblTotalBooks.Text = result.Data.TotalBooks.ToString();
-                    lblTotalUsers.Text = result.Data.TotalUsers.ToString();
-                    lblBorrowedBooks.Text = result.Data.BorrowedBooks.ToString();
-                    lblPendingRequests.Text = result.Data.PendingRequests.ToString();
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Lỗi tải tổng quan:\n{ex.Message}", "Lỗi",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                dgvAvailable.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+                dgvAvailable.SelectionChanged += (s, e) => OnUserRowSelected();
             }
         }
 
@@ -198,7 +64,7 @@ namespace LibraryManagement.Main_Forms
                         dt.Rows.Add(user.UserID, user.Username, user.FullName, user.UserType, user.Email);
                     }
 
-                    dgvUsers.DataSource = dt;
+                    dgvAvailable.DataSource = dt;
                 }
             }
             catch (Exception ex)
@@ -208,11 +74,27 @@ namespace LibraryManagement.Main_Forms
             }
         }
 
+        private void OnUserRowSelected()
+        {
+            if (dgvAvailable.SelectedRows.Count == 0)
+            {
+                txtuserId.Clear();
+                txtusername.Clear();
+                cbrole.SelectedIndex = -1;
+                return;
+            }
+
+            var row = dgvAvailable.SelectedRows[0];
+            txtuserId.Text = row.Cells["Mã"].Value?.ToString() ?? "";
+            txtusername.Text = row.Cells["Tên đăng nhập"].Value?.ToString() ?? "";
+            cbrole.Text = row.Cells["Vai trò"].Value?.ToString() ?? "";
+        }
+
         private async void BtnDeleteUser_Click(object? sender, EventArgs e)
         {
-            if (dgvUsers.SelectedRows.Count == 0) return;
+            if (dgvAvailable.SelectedRows.Count == 0) return;
 
-            var row = dgvUsers.SelectedRows[0];
+            var row = dgvAvailable.SelectedRows[0];
             string username = row.Cells["Tên đăng nhập"].Value?.ToString() ?? "";
             int userId = int.TryParse(row.Cells["Mã"].Value?.ToString(), out int id) ? id : 0;
 
@@ -249,7 +131,6 @@ namespace LibraryManagement.Main_Forms
                 MessageBox.Show("Đã xóa người dùng.", "Thành công",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 await LoadUsersAsync();
-                await LoadDashboardAsync();
             }
             catch (Exception ex)
             {
@@ -260,9 +141,9 @@ namespace LibraryManagement.Main_Forms
 
         private async void BtnResetPassword_Click(object? sender, EventArgs e)
         {
-            if (dgvUsers.SelectedRows.Count == 0) return;
+            if (dgvAvailable.SelectedRows.Count == 0) return;
 
-            var row = dgvUsers.SelectedRows[0];
+            var row = dgvAvailable.SelectedRows[0];
             string username = row.Cells["Tên đăng nhập"].Value?.ToString() ?? "";
             int userId = int.TryParse(row.Cells["Mã"].Value?.ToString(), out int id) ? id : 0;
 
@@ -331,7 +212,6 @@ namespace LibraryManagement.Main_Forms
                 MessageBox.Show("Đã thêm người dùng thành công.", "Thành công",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 await LoadUsersAsync();
-                await LoadDashboardAsync();
             }
             catch (Exception ex)
             {
@@ -345,14 +225,14 @@ namespace LibraryManagement.Main_Forms
         // ════════════════════════════════════════════════════════════
         private async void BtnEditUser_Click(object? sender, EventArgs e)
         {
-            if (dgvUsers.SelectedRows.Count == 0)
+            if (dgvAvailable.SelectedRows.Count == 0)
             {
                 MessageBox.Show("Vui lòng chọn người dùng cần sửa.", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            var row = dgvUsers.SelectedRows[0];
+            var row = dgvAvailable.SelectedRows[0];
             string currentUsername = row.Cells["Tên đăng nhập"].Value?.ToString() ?? "";
             string currentFullName = row.Cells["Họ và tên"].Value?.ToString() ?? "";
             string currentEmail = row.Cells["Email"].Value?.ToString() ?? "";
@@ -492,7 +372,7 @@ namespace LibraryManagement.Main_Forms
         private void BtnSearchUsers_Click(object? sender, EventArgs e)
         {
             // Search for users by username
-            if (dgvUsers.DataSource is not DataTable dt) return;
+            if (dgvAvailable.DataSource is not DataTable dt) return;
 
             string searchText = (MessageBox.Show(
                 "Nhập tên đăng nhập cần tìm:", "Tìm kiếm người dùng",
@@ -501,7 +381,7 @@ namespace LibraryManagement.Main_Forms
 
             if (string.IsNullOrEmpty(searchText))
             {
-                dgvUsers.DataSource = dt;
+                dgvAvailable.DataSource = dt;
                 return;
             }
 
@@ -513,23 +393,23 @@ namespace LibraryManagement.Main_Forms
                     (row["Email"]?.ToString() ?? "").ToLower().Contains(searchText)
                 ).CopyToDataTable();
 
-                dgvUsers.DataSource = filtered;
+                dgvAvailable.DataSource = filtered;
             }
             catch
             {
-                dgvUsers.DataSource = dt.Clone();
+                dgvAvailable.DataSource = dt.Clone();
             }
         }
 
         private void CbVaiTro_SelectedIndexChanged(object? sender, EventArgs e)
         {
             // Filter users by role
-            if (dgvUsers.DataSource is not DataTable dt) return;
+            if (dgvAvailable.DataSource is not DataTable dt) return;
 
             string role = (sender as ComboBox)?.SelectedItem?.ToString()?.Trim() ?? "";
             if (string.IsNullOrEmpty(role) || role == "All" || role == "Tất cả")
             {
-                dgvUsers.DataSource = dt;
+                dgvAvailable.DataSource = dt;
                 return;
             }
 
@@ -539,11 +419,11 @@ namespace LibraryManagement.Main_Forms
                     (row["Vai trò"]?.ToString() ?? "").Equals(role, StringComparison.OrdinalIgnoreCase)
                 ).CopyToDataTable();
 
-                dgvUsers.DataSource = filtered;
+                dgvAvailable.DataSource = filtered;
             }
             catch
             {
-                dgvUsers.DataSource = dt.Clone();
+                dgvAvailable.DataSource = dt.Clone();
             }
         }
 
@@ -597,14 +477,14 @@ namespace LibraryManagement.Main_Forms
         private void BtnSendMessage_Click(object? sender, EventArgs e)
         {
             // Send notification or message to users
-            if (dgvUsers.SelectedRows.Count == 0)
+            if (dgvAvailable.SelectedRows.Count == 0)
             {
                 MessageBox.Show("Vui lòng chọn người dùng để gửi tin nhắn.", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            var row = dgvUsers.SelectedRows[0];
+            var row = dgvAvailable.SelectedRows[0];
             string recipient = row.Cells["Tên đăng nhập"]?.Value?.ToString() ?? "Unknown";
             string email = row.Cells["Email"]?.Value?.ToString() ?? "";
 
@@ -721,6 +601,11 @@ namespace LibraryManagement.Main_Forms
         private void splitContainer1_SplitterMoved(object? sender, SplitterEventArgs e)
         {
             // Intentionally left blank.
+        }
+
+        private void menuToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
