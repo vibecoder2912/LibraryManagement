@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Windows.Forms;
 using Microsoft.Data.SqlClient;
+using LibraryManagement.Services;
 
 namespace LibraryManagement.Main_Forms
 {
@@ -88,8 +89,8 @@ namespace LibraryManagement.Main_Forms
             int requestId = 0;
             string requestType = "";
 
-            if (dgvyccd.Columns.Contains("RequestID"))
-                requestId = Convert.ToInt32(row.Cells["RequestID"].Value);
+            if (dgvyccd.Columns.Contains("Mã yêu cầu"))
+                requestId = Convert.ToInt32(row.Cells["Mã yêu cầu"].Value);
             if (dgvyccd.Columns.Contains("Loại yêu cầu"))
                 requestType = row.Cells["Loại yêu cầu"].Value?.ToString() ?? "";
             else if (dgvyccd.Columns.Contains("RequestType"))
@@ -117,10 +118,10 @@ namespace LibraryManagement.Main_Forms
                 MessageBox.Show(result.Message ?? "Yêu cầu đã được duyệt thành công!", "Thành công",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                LoadPendingRequests();
-                LoadBooks();
-                LoadBorrowingBooks();
-                LoadHistory();
+                await LoadPendingRequests();
+                await LoadBooks();
+                await LoadBorrowingBooks();
+                await LoadHistory();
             }
             catch (Exception ex)
             {
@@ -144,8 +145,8 @@ namespace LibraryManagement.Main_Forms
             var row = dgvyccd.SelectedRows[0];
             int requestId = 0;
 
-            if (dgvyccd.Columns.Contains("RequestID"))
-                requestId = Convert.ToInt32(row.Cells["RequestID"].Value);
+            if (dgvyccd.Columns.Contains("Mã yêu cầu"))
+                requestId = Convert.ToInt32(row.Cells["Mã yêu cầu"].Value);
 
             if (requestId == 0)
             {
@@ -159,7 +160,7 @@ namespace LibraryManagement.Main_Forms
 
             try
             {
-                var apiClient = new LibraryManagement.Services.ApiClient();
+                var apiClient = new ApiClient();
                 var result = await apiClient.RejectRequestAsync(requestId, reason);
 
                 if (!result.Success)
@@ -172,8 +173,8 @@ namespace LibraryManagement.Main_Forms
                 MessageBox.Show(result.Message ?? "Yêu cầu đã được từ chối.", "Thành công",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                LoadPendingRequests();
-                LoadHistory();
+                await LoadPendingRequests();
+                await LoadHistory();
             }
             catch (Exception ex)
             {
@@ -185,25 +186,119 @@ namespace LibraryManagement.Main_Forms
         // ════════════════════════════════════════════════════════════
         //  NÚT THÊM SÁCH (btnAddBook)
         // ════════════════════════════════════════════════════════════
-        private void BtnAddBook_Click(object? sender, EventArgs e)
+        private async void BtnAddBook_Click(object? sender, EventArgs e)
         {
-            MessageBox.Show(
-                "Chức năng quản lý sách sẽ được cập nhật sớm.\n\n" +
-                "Hiện tại, sách được thêm thông qua các yêu cầu từ giảng viên.",
-                "Tính năng sắp có",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            using (var formBookInput = new FormBookInput())
+            {
+                if (formBookInput.ShowDialog() == DialogResult.OK)
+                {
+                    try
+                    {
+                        var apiClient = new ApiClient();
+                        var result = await apiClient.AddBookAsync(
+                            formBookInput.BookTitle,
+                            formBookInput.Author,
+                            formBookInput.Category,
+                            formBookInput.TotalQuantity);
+
+                        if (result.Success)
+                        {
+                            MessageBox.Show(
+                                $"Thêm sách thành công!\n\nTiêu đề: {formBookInput.BookTitle}\nTác giả: {formBookInput.Author}",
+                                "Thành công",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Information);
+
+                            // Refresh the books grid
+                            await LoadBooks();
+                        }
+                        else
+                        {
+                            MessageBox.Show(
+                                $"Lỗi thêm sách:\n{result.Message}",
+                                "Lỗi",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Error);
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show(
+                            $"Lỗi thêm sách:\n{ex.Message}",
+                            "Lỗi",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Error);
+                    }
+                }
+            }
         }
 
         // ════════════════════════════════════════════════════════════
         //  NÚT CẬP NHẬT SÁCH (btnUpdateBook)
         // ════════════════════════════════════════════════════════════
-        private void BtnUpdateBook_Click(object? sender, EventArgs e)
+        private async void BtnUpdateBook_Click(object? sender, EventArgs e)
         {
-            MessageBox.Show(
-                "Chức năng cập nhật sách sẽ được cập nhật sớm.\n\n" +
-                "Hiện tại, sách được quản lý thông qua API.",
-                "Tính năng sắp có",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            if (dgvBooks.SelectedRows.Count == 0)
+            {
+                MessageBox.Show(
+                    "Vui lòng chọn một sách để cập nhật!",
+                    "Thông báo",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return;
+            }
+
+            try
+            {
+                var selectedRow = dgvBooks.SelectedRows[0];
+                int bookId = Convert.ToInt32(selectedRow.Cells[0].Value);
+                string title = selectedRow.Cells[1].Value?.ToString() ?? "";
+                string author = selectedRow.Cells[2].Value?.ToString() ?? "";
+                string category = selectedRow.Cells[3].Value?.ToString() ?? "";
+                int totalQuantity = Convert.ToInt32(selectedRow.Cells[4].Value);
+
+                using (var formBookInput = new FormBookInput(title, author, category, totalQuantity))
+                {
+                    if (formBookInput.ShowDialog() == DialogResult.OK)
+                    {
+                        var apiClient = new ApiClient();
+                        var result = await apiClient.UpdateBookAsync(
+                            bookId,
+                            formBookInput.BookTitle,
+                            formBookInput.Author,
+                            formBookInput.Category,
+                            formBookInput.TotalQuantity);
+
+                        if (result.Success)
+                        {
+                            MessageBox.Show(
+                                $"Cập nhật sách thành công!\n\nTiêu đề: {formBookInput.BookTitle}\nTác giả: {formBookInput.Author}",
+                                "Thành công",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Information);
+
+                            // Refresh the books grid
+                            await LoadBooks();
+                        }
+                        else
+                        {
+                            MessageBox.Show(
+                                $"Lỗi cập nhật sách:\n{result.Message}",
+                                "Lỗi",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Error);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    $"Lỗi cập nhật sách:\n{ex.Message}",
+                    "Lỗi",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
         }
 
         // ════════════════════════════════════════════════════════════
@@ -213,11 +308,11 @@ namespace LibraryManagement.Main_Forms
         /// <summary>
         /// Loads pending requests into dgvyccd (tab "Yêu cầu chờ duyệt").
         /// </summary>
-        private void LoadPendingRequests()
+        private async Task LoadPendingRequests()
         {
             try
             {
-                RoleFormHelper.LoadPendingRequests(dgvyccd);
+                await RoleFormHelper.LoadPendingRequests(dgvyccd);
             }
             catch (Exception ex)
             {
@@ -229,11 +324,11 @@ namespace LibraryManagement.Main_Forms
         /// <summary>
         /// Loads all books into dgvBooks (tab "Sách trong thư viện").
         /// </summary>
-        private void LoadBooks()
+        private async Task LoadBooks()
         {
             try
             {
-                RoleFormHelper.LoadAllBooks(dgvBooks);
+                await RoleFormHelper.LoadAllBooks(dgvBooks);
             }
             catch (Exception ex)
             {
@@ -245,11 +340,11 @@ namespace LibraryManagement.Main_Forms
         /// <summary>
         /// Loads currently borrowed books into dgvBorrowing (tab "Sách đang được mượn").
         /// </summary>
-        private void LoadBorrowingBooks()
+        private async Task LoadBorrowingBooks()
         {
             try
             {
-                RoleFormHelper.LoadAllBorrowingBooks(dgvBorrowing);
+                await RoleFormHelper.LoadAllBorrowingBooks(dgvBorrowing);
             }
             catch (Exception ex)
             {
@@ -261,11 +356,11 @@ namespace LibraryManagement.Main_Forms
         /// <summary>
         /// Loads transaction history into dgvHistory (tab "Lịch sử giao dịch").
         /// </summary>
-        private void LoadHistory()
+        private async Task LoadHistory()
         {
             try
             {
-                RoleFormHelper.LoadRequestHistory(dgvHistory);
+                await RoleFormHelper.LoadRequestHistory(dgvHistory);
             }
             catch (Exception ex)
             {
@@ -352,9 +447,9 @@ namespace LibraryManagement.Main_Forms
             try
             {
                 var filtered = dt.AsEnumerable().Where(row =>
-                    (row["Title"]?.ToString() ?? "").ToLower().Contains(searchText) ||
-                    (row["Username"]?.ToString() ?? "").ToLower().Contains(searchText) ||
-                    (row["RequestID"]?.ToString() ?? "").Contains(searchText)
+                    (row["Tiêu đề"]?.ToString() ?? "").ToLower().Contains(searchText) ||
+                    (row["Tên người gửi"]?.ToString() ?? "").ToLower().Contains(searchText) ||
+                    (row["Mã yêu cầu"]?.ToString() ?? "").Contains(searchText)
                 ).CopyToDataTable();
 
                 dgvyccd.DataSource = filtered;
@@ -381,7 +476,7 @@ namespace LibraryManagement.Main_Forms
             try
             {
                 var filtered = dt.AsEnumerable().Where(row =>
-                    (row["RequestType"]?.ToString() ?? "").Equals(requestType, StringComparison.OrdinalIgnoreCase)
+                    (row["Loại yêu cầu"]?.ToString() ?? "").Equals(requestType, StringComparison.OrdinalIgnoreCase)
                 ).CopyToDataTable();
 
                 dgvyccd.DataSource = filtered;
@@ -407,7 +502,7 @@ namespace LibraryManagement.Main_Forms
             try
             {
                 var filtered = dt.AsEnumerable().Where(row =>
-                    (row["Role"]?.ToString() ?? "").Equals(role, StringComparison.OrdinalIgnoreCase)
+                    (row["Loại yêu cầu"]?.ToString() ?? "").Equals(role, StringComparison.OrdinalIgnoreCase)
                 ).CopyToDataTable();
 
                 dgvyccd.DataSource = filtered;
@@ -445,11 +540,11 @@ namespace LibraryManagement.Main_Forms
             }
 
             var row = dgvBooks.SelectedRows[0];
-            string title = row.Cells["Title"]?.Value?.ToString() ?? "N/A";
-            string author = row.Cells["Author"]?.Value?.ToString() ?? "N/A";
-            string category = row.Cells["Category"]?.Value?.ToString() ?? "N/A";
-            string total = row.Cells["TotalQuantity"]?.Value?.ToString() ?? "0";
-            string available = row.Cells["AvailableQuantity"]?.Value?.ToString() ?? "0";
+            string title = row.Cells["Tiêu đề"]?.Value?.ToString() ?? "N/A";
+            string author = row.Cells["Tác giả"]?.Value?.ToString() ?? "N/A";
+            string category = row.Cells["Danh mục"]?.Value?.ToString() ?? "N/A";
+            string total = row.Cells["Tổng số"]?.Value?.ToString() ?? "0";
+            string available = row.Cells["Còn lại"]?.Value?.ToString() ?? "0";
 
             MessageBox.Show(
                 $"Chi tiết sách:\n\n" +
@@ -476,8 +571,8 @@ namespace LibraryManagement.Main_Forms
             try
             {
                 var filtered = dt.AsEnumerable().Where(row =>
-                    (row["Title"]?.ToString() ?? "").ToLower().Contains(searchText) ||
-                    (row["BookID"]?.ToString() ?? "").Contains(searchText)
+                    (row["Tiêu đề"]?.ToString() ?? "").ToLower().Contains(searchText) ||
+                    (row["Mã sách"]?.ToString() ?? "").Contains(searchText)
                 ).CopyToDataTable();
 
                 dgvBooks.DataSource = filtered;
@@ -503,7 +598,7 @@ namespace LibraryManagement.Main_Forms
             try
             {
                 var filtered = dt.AsEnumerable().Where(row =>
-                    (row["Category"]?.ToString() ?? "").Equals(category, StringComparison.OrdinalIgnoreCase)
+                    (row["Danh mục"]?.ToString() ?? "").Equals(category, StringComparison.OrdinalIgnoreCase)
                 ).CopyToDataTable();
 
                 dgvBooks.DataSource = filtered;
@@ -529,7 +624,7 @@ namespace LibraryManagement.Main_Forms
             try
             {
                 var filtered = dt.AsEnumerable().Where(row =>
-                    (row["Author"]?.ToString() ?? "").ToLower().Contains(author.ToLower())
+                    (row["Tác giả"]?.ToString() ?? "").ToLower().Contains(author.ToLower())
                 ).CopyToDataTable();
 
                 dgvBooks.DataSource = filtered;
@@ -559,8 +654,8 @@ namespace LibraryManagement.Main_Forms
             try
             {
                 var filtered = dt.AsEnumerable().Where(row =>
-                    (row["Title"]?.ToString() ?? "").ToLower().Contains(searchText) ||
-                    (row["Username"]?.ToString() ?? "").ToLower().Contains(searchText)
+                    (row["Tiêu đề"]?.ToString() ?? "").ToLower().Contains(searchText) ||
+                    (row["Tên người gửi"]?.ToString() ?? "").ToLower().Contains(searchText)
                 ).CopyToDataTable();
 
                 dgvBorrowing.DataSource = filtered;
@@ -586,8 +681,8 @@ namespace LibraryManagement.Main_Forms
             try
             {
                 var filtered = dt.AsEnumerable().Where(row =>
-                    (row["Status"]?.ToString() ?? "").Equals(status, StringComparison.OrdinalIgnoreCase) ||
-                    (row["Category"]?.ToString() ?? "").Equals(status, StringComparison.OrdinalIgnoreCase)
+                    (row["Trạng thái"]?.ToString() ?? "").Equals(status, StringComparison.OrdinalIgnoreCase) ||
+                    (row["Danh mục"]?.ToString() ?? "").Equals(status, StringComparison.OrdinalIgnoreCase)
                 ).CopyToDataTable();
 
                 dgvBorrowing.DataSource = filtered;
@@ -613,7 +708,7 @@ namespace LibraryManagement.Main_Forms
             try
             {
                 var filtered = dt.AsEnumerable().Where(row =>
-                    (row["Author"]?.ToString() ?? "").ToLower().Contains(author.ToLower())
+                    (row["Tác giả"]?.ToString() ?? "").ToLower().Contains(author.ToLower())
                 ).CopyToDataTable();
 
                 dgvBorrowing.DataSource = filtered;
@@ -643,9 +738,9 @@ namespace LibraryManagement.Main_Forms
             try
             {
                 var filtered = dt.AsEnumerable().Where(row =>
-                    (row["Title"]?.ToString() ?? "").ToLower().Contains(searchText) ||
-                    (row["Username"]?.ToString() ?? "").ToLower().Contains(searchText) ||
-                    (row["RequestID"]?.ToString() ?? "").Contains(searchText)
+                    (row["Tiêu đề"]?.ToString() ?? "").ToLower().Contains(searchText) ||
+                    (row["Tên người gửi"]?.ToString() ?? "").ToLower().Contains(searchText) ||
+                    (row["Mã yêu cầu"]?.ToString() ?? "").Contains(searchText)
                 ).CopyToDataTable();
 
                 dgvHistory.DataSource = filtered;

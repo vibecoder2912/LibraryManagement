@@ -76,8 +76,8 @@ namespace LibraryManagement
             }
 
             var row = dgvAvailable.SelectedRows[0];
-            int bookId = Convert.ToInt32(row.Cells["BookID"].Value);
-            string bookTitle = row.Cells["Title"]?.Value?.ToString() ?? "";
+            int bookId = Convert.ToInt32(row.Cells["Mã sách"].Value);
+            string bookTitle = row.Cells["Tiêu đề"]?.Value?.ToString() ?? "";
 
             using var form = new FormBorrowInput(bookTitle);
             if (form.ShowDialog() != DialogResult.OK)
@@ -104,14 +104,11 @@ namespace LibraryManagement
                     return;
                 }
 
-                string successMsg = quantity == 1 
-                    ? "Mượn sách thành công (Duyệt tự động)!" 
-                    : "Yêu cầu mượn sách đã gửi. Chờ duyệt từ thủ thư.";
-                MessageBox.Show(successMsg, "Thành công",
+                MessageBox.Show("Yêu cầu mượn sách đã gửi. Chờ duyệt từ thủ thư.", "Thành công",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                RoleFormHelper.LoadAvailableBooks(dgvAvailable);
-                RoleFormHelper.LoadBorrowedBooks(dgvborrowed, _userId);
+                await RoleFormHelper.LoadAvailableBooks(dgvAvailable);
+                await RoleFormHelper.LoadBorrowedBooks(dgvborrowed, _userId);
 
             }
             catch (Exception ex)
@@ -135,10 +132,10 @@ namespace LibraryManagement
             string bookTitle = "";
 
             // Extract RequestID and BookTitle from grid
-            if (dgvborrowed.Columns.Contains("RequestID"))
-                requestId = Convert.ToInt32(row.Cells["RequestID"].Value);
-            if (dgvborrowed.Columns.Contains("Title"))
-                bookTitle = row.Cells["Title"]?.Value?.ToString() ?? "Unknown";
+            if (dgvborrowed.Columns.Contains("Mã yêu cầu"))
+                requestId = Convert.ToInt32(row.Cells["Mã yêu cầu"].Value);
+            if (dgvborrowed.Columns.Contains("Tiêu đề"))
+                bookTitle = row.Cells["Tiêu đề"]?.Value?.ToString() ?? "Unknown";
 
             if (requestId == 0)
             {
@@ -173,8 +170,8 @@ namespace LibraryManagement
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 // Refresh both grids
-                RoleFormHelper.LoadAvailableBooks(dgvAvailable);
-                RoleFormHelper.LoadBorrowedBooks(dgvborrowed, _userId);
+                await RoleFormHelper.LoadAvailableBooks(dgvAvailable);
+                await RoleFormHelper.LoadBorrowedBooks(dgvborrowed, _userId);
 
             }
             catch (Exception ex)
@@ -202,7 +199,7 @@ namespace LibraryManagement
             if (dgvAvailable.DataSource is not DataTable dt) return;
 
             var filtered = dt.AsEnumerable().Where(row =>
-                (row["Title"]?.ToString() ?? "").ToLower().Contains(searchText)
+                (row["Tiêu đề"]?.ToString() ?? "").ToLower().Contains(searchText)
             ).CopyToDataTable();
 
             dgvAvailable.DataSource = filtered;
@@ -214,7 +211,7 @@ namespace LibraryManagement
 
             string selectedCategory = cbcategory.SelectedItem.ToString() ?? "";
             var filtered = dt.AsEnumerable().Where(row =>
-                (row["Category"]?.ToString() ?? "").Equals(selectedCategory, StringComparison.OrdinalIgnoreCase)
+                (row["Danh mục"]?.ToString() ?? "").Equals(selectedCategory, StringComparison.OrdinalIgnoreCase)
             ).CopyToDataTable();
 
             dgvAvailable.DataSource = filtered;
@@ -226,7 +223,7 @@ namespace LibraryManagement
 
             string selectedAuthor = cbauthor.SelectedItem.ToString() ?? "";
             var filtered = dt.AsEnumerable().Where(row =>
-                (row["Author"]?.ToString() ?? "").Equals(selectedAuthor, StringComparison.OrdinalIgnoreCase)
+                (row["Tác giả"]?.ToString() ?? "").Equals(selectedAuthor, StringComparison.OrdinalIgnoreCase)
             ).CopyToDataTable();
 
             dgvAvailable.DataSource = filtered;
@@ -242,7 +239,7 @@ namespace LibraryManagement
             if (dgvborrowed.DataSource is not DataTable dt) return;
 
             var filtered = dt.AsEnumerable().Where(row =>
-                (row["Title"]?.ToString() ?? "").ToLower().Contains(searchText)
+                (row["Tiêu đề"]?.ToString() ?? "").ToLower().Contains(searchText)
             ).CopyToDataTable();
 
             dgvborrowed.DataSource = filtered;
@@ -254,7 +251,7 @@ namespace LibraryManagement
 
             string selectedCategory = cb.SelectedItem.ToString() ?? "";
             var filtered = dt.AsEnumerable().Where(row =>
-                (row["Category"]?.ToString() ?? "").Equals(selectedCategory, StringComparison.OrdinalIgnoreCase)
+                (row["Danh mục"]?.ToString() ?? "").Equals(selectedCategory, StringComparison.OrdinalIgnoreCase)
             ).CopyToDataTable();
 
             dgvborrowed.DataSource = filtered;
@@ -266,7 +263,7 @@ namespace LibraryManagement
 
             string selectedAuthor = cbtacgia2.SelectedItem.ToString() ?? "";
             var filtered = dt.AsEnumerable().Where(row =>
-                (row["Author"]?.ToString() ?? "").Equals(selectedAuthor, StringComparison.OrdinalIgnoreCase)
+                (row["Tác giả"]?.ToString() ?? "").Equals(selectedAuthor, StringComparison.OrdinalIgnoreCase)
             ).CopyToDataTable();
 
             dgvborrowed.DataSource = filtered;
@@ -286,12 +283,12 @@ namespace LibraryManagement
             string bookTitle = "";
             int bookId = 0;
 
-            if (dgvborrowed.Columns.Contains("RequestID"))
-                requestId = Convert.ToInt32(row.Cells["RequestID"].Value);
-            if (dgvborrowed.Columns.Contains("Title"))
-                bookTitle = row.Cells["Title"]?.Value?.ToString() ?? "Unknown";
-            if (dgvborrowed.Columns.Contains("BookID"))
-                bookId = Convert.ToInt32(row.Cells["BookID"]?.Value ?? 0);
+            if (dgvborrowed.Columns.Contains("Mã yêu cầu"))
+                requestId = Convert.ToInt32(row.Cells["Mã yêu cầu"].Value);
+            if (dgvborrowed.Columns.Contains("Tiêu đề"))
+                bookTitle = row.Cells["Tiêu đề"]?.Value?.ToString() ?? "Unknown";
+            if (dgvborrowed.Columns.Contains("Mã sách"))
+                bookId = Convert.ToInt32(row.Cells["Mã sách"]?.Value ?? 0);
 
             if (requestId == 0)
             {
@@ -343,7 +340,7 @@ namespace LibraryManagement
             if (dgvhistory.DataSource is not DataTable dt) return;
 
             var filtered = dt.AsEnumerable().Where(row =>
-                (row["Title"]?.ToString() ?? "").ToLower().Contains(searchText)
+                (row["Tiêu đề"]?.ToString() ?? "").ToLower().Contains(searchText)
             ).CopyToDataTable();
 
             dgvhistory.DataSource = filtered;

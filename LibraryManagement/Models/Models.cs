@@ -113,6 +113,12 @@ public class RequestDto
     public string SenderName { get; set; } = string.Empty;
     public string? BookTitle { get; set; }
     public string? ApproverName { get; set; }
+    public string? BookAuthor { get; set; }
+    public string? BookCategory { get; set; }
+    
+    // Computed properties for overdue tracking
+    public int? DaysRemaining => DueDate.HasValue ? (int)(DueDate.Value.Date - DateTime.Now.Date).TotalDays : null;
+    public int? OverdueDays => DaysRemaining < 0 ? Math.Abs(DaysRemaining.Value) : null;
 }
 
 public class AdminUserDto

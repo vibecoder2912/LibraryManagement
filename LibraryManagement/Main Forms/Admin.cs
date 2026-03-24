@@ -187,10 +187,10 @@ namespace LibraryManagement.Main_Forms
                 if (result.Data != null)
                 {
                     var dt = new DataTable();
-                    dt.Columns.Add("UserID", typeof(int));
-                    dt.Columns.Add("Username", typeof(string));
-                    dt.Columns.Add("FullName", typeof(string));
-                    dt.Columns.Add("UserType", typeof(string));
+                    dt.Columns.Add("Mã", typeof(int));
+                    dt.Columns.Add("Tên đăng nhập", typeof(string));
+                    dt.Columns.Add("Họ và tên", typeof(string));
+                    dt.Columns.Add("Vai trò", typeof(string));
                     dt.Columns.Add("Email", typeof(string));
 
                     foreach (var user in result.Data)
@@ -199,17 +199,6 @@ namespace LibraryManagement.Main_Forms
                     }
 
                     dgvUsers.DataSource = dt;
-
-                    if (dgvUsers.Columns.Contains("UserID"))
-                        dgvUsers.Columns["UserID"]!.HeaderText = "Mã";
-                    if (dgvUsers.Columns.Contains("Username"))
-                        dgvUsers.Columns["Username"]!.HeaderText = "Tên đăng nhập";
-                    if (dgvUsers.Columns.Contains("FullName"))
-                        dgvUsers.Columns["FullName"]!.HeaderText = "Họ và tên";
-                    if (dgvUsers.Columns.Contains("UserType"))
-                        dgvUsers.Columns["UserType"]!.HeaderText = "Vai trò";
-                    if (dgvUsers.Columns.Contains("Email"))
-                        dgvUsers.Columns["Email"]!.HeaderText = "Email";
                 }
             }
             catch (Exception ex)
@@ -224,8 +213,8 @@ namespace LibraryManagement.Main_Forms
             if (dgvUsers.SelectedRows.Count == 0) return;
 
             var row = dgvUsers.SelectedRows[0];
-            string username = row.Cells["Username"].Value?.ToString() ?? "";
-            int userId = int.TryParse(row.Cells["UserID"].Value?.ToString(), out int id) ? id : 0;
+            string username = row.Cells["Tên đăng nhập"].Value?.ToString() ?? "";
+            int userId = int.TryParse(row.Cells["Mã"].Value?.ToString(), out int id) ? id : 0;
 
             if (userId == 0)
             {
@@ -274,8 +263,8 @@ namespace LibraryManagement.Main_Forms
             if (dgvUsers.SelectedRows.Count == 0) return;
 
             var row = dgvUsers.SelectedRows[0];
-            string username = row.Cells["Username"].Value?.ToString() ?? "";
-            int userId = int.TryParse(row.Cells["UserID"].Value?.ToString(), out int id) ? id : 0;
+            string username = row.Cells["Tên đăng nhập"].Value?.ToString() ?? "";
+            int userId = int.TryParse(row.Cells["Mã"].Value?.ToString(), out int id) ? id : 0;
 
             if (userId == 0)
             {
@@ -364,11 +353,11 @@ namespace LibraryManagement.Main_Forms
             }
 
             var row = dgvUsers.SelectedRows[0];
-            string currentUsername = row.Cells["Username"].Value?.ToString() ?? "";
-            string currentFullName = row.Cells["FullName"].Value?.ToString() ?? "";
+            string currentUsername = row.Cells["Tên đăng nhập"].Value?.ToString() ?? "";
+            string currentFullName = row.Cells["Họ và tên"].Value?.ToString() ?? "";
             string currentEmail = row.Cells["Email"].Value?.ToString() ?? "";
-            string currentRole = row.Cells["UserType"].Value?.ToString() ?? "";
-            int userId = int.TryParse(row.Cells["UserID"].Value?.ToString(), out int id) ? id : 0;
+            string currentRole = row.Cells["Vai trò"].Value?.ToString() ?? "";
+            int userId = int.TryParse(row.Cells["Mã"].Value?.ToString(), out int id) ? id : 0;
 
             if (userId == 0)
             {
@@ -519,8 +508,8 @@ namespace LibraryManagement.Main_Forms
             try
             {
                 var filtered = dt.AsEnumerable().Where(row =>
-                    (row["Username"]?.ToString() ?? "").ToLower().Contains(searchText) ||
-                    (row["FullName"]?.ToString() ?? "").ToLower().Contains(searchText) ||
+                    (row["Tên đăng nhập"]?.ToString() ?? "").ToLower().Contains(searchText) ||
+                    (row["Họ và tên"]?.ToString() ?? "").ToLower().Contains(searchText) ||
                     (row["Email"]?.ToString() ?? "").ToLower().Contains(searchText)
                 ).CopyToDataTable();
 
@@ -547,7 +536,7 @@ namespace LibraryManagement.Main_Forms
             try
             {
                 var filtered = dt.AsEnumerable().Where(row =>
-                    (row["UserType"]?.ToString() ?? "").Equals(role, StringComparison.OrdinalIgnoreCase)
+                    (row["Vai trò"]?.ToString() ?? "").Equals(role, StringComparison.OrdinalIgnoreCase)
                 ).CopyToDataTable();
 
                 dgvUsers.DataSource = filtered;
@@ -616,7 +605,7 @@ namespace LibraryManagement.Main_Forms
             }
 
             var row = dgvUsers.SelectedRows[0];
-            string recipient = row.Cells["Username"]?.Value?.ToString() ?? "Unknown";
+            string recipient = row.Cells["Tên đăng nhập"]?.Value?.ToString() ?? "Unknown";
             string email = row.Cells["Email"]?.Value?.ToString() ?? "";
 
             using Form msgForm = new Form

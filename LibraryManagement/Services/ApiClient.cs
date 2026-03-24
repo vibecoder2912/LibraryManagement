@@ -46,6 +46,17 @@ public class ApiClient
         _logger = logger ?? new ConsoleLogger();
         _diagnosticLogger = new DiagnosticLogger("LibraryManagement.log");
         ValidateApiConfiguration();
+        
+        // ✅ CRITICAL FIX: Automatically set token from AppConfig if available
+        if (!string.IsNullOrEmpty(AppConfig.JwtToken))
+        {
+            SetAuthorizationToken(AppConfig.JwtToken);
+            _diagnosticLogger.Log($"[API_CLIENT] ✓ Token loaded from AppConfig: {AppConfig.JwtToken.Substring(0, 20)}...");
+        }
+        else
+        {
+            _diagnosticLogger.Log($"[API_CLIENT] ⚠️  No token in AppConfig (user may not be authenticated)");
+        }
     }
 
     private void ValidateApiConfiguration()
@@ -149,6 +160,36 @@ public class ApiClient
         {
             _logger.LogError("GetBookStatistics failed", ex);
             return new ApiResponse<List<BookStatisticsDto>> { Success = false, Message = $"Error: {ex.Message}" };
+        }
+    }
+
+    public async Task<ApiResponse<BookDto>> AddBookAsync(string title, string author, string category, int totalQuantity)
+    {
+        try
+        {
+            var request = new { title, author, category, totalQuantity };
+            var response = await _httpClient.PostAsJsonAsync("/api/books", request);
+            return await HandleResponse<BookDto>(response);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError("AddBook failed", ex);
+            return new ApiResponse<BookDto> { Success = false, Message = $"Error: {ex.Message}" };
+        }
+    }
+
+    public async Task<ApiResponse<object>> UpdateBookAsync(int bookId, string title, string author, string category, int totalQuantity)
+    {
+        try
+        {
+            var request = new { title, author, category, totalQuantity };
+            var response = await _httpClient.PutAsJsonAsync($"/api/books/{bookId}", request);
+            return await HandleResponse<object>(response);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError("UpdateBook failed", ex);
+            return new ApiResponse<object> { Success = false, Message = $"Error: {ex.Message}" };
         }
     }
 
@@ -492,8 +533,14 @@ public class ApiClient
 
             if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
             {
+                _diagnosticLogger.LogError($"[RESPONSE_HANDLER] ❌ 401 UNAUTHORIZED - Session expired or token invalid", null);
+                _diagnosticLogger.Log($"[RESPONSE_HANDLER] Current token: {(string.IsNullOrEmpty(AppConfig.JwtToken) ? "NULL" : AppConfig.JwtToken.Substring(0, 20) + "...")}");
                 AppConfig.ClearAuthentication();
-                return new ApiResponse<T> { Success = false, Message = "Session expired. Please login again." };
+                return new ApiResponse<T> 
+                { 
+                    Success = false, 
+                    Message = "Phiên làm việc hết hạn. Vui lòng đăng nhập lại." 
+                };
             }
 
             if (!response.IsSuccessStatusCode)
@@ -511,7 +558,7 @@ public class ApiClient
                 {
                     _diagnosticLogger.LogError($"[RESPONSE_HANDLER] Failed to parse error response", parseEx);
                 }
-                return new ApiResponse<T> { Success = false, Message = $"Server error ({(int)response.StatusCode}): {content}" };
+                return new ApiResponse<T> { Success = false, Message = $"Lỗi máy chủ ({(int)response.StatusCode}): {content}" };
             }
 
             var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
@@ -519,7 +566,7 @@ public class ApiClient
             if (result == null)
             {
                 _diagnosticLogger.Log($"[RESPONSE_HANDLER] Deserialization returned null");
-                return new ApiResponse<T> { Success = false, Message = "Failed to parse response" };
+                return new ApiResponse<T> { Success = false, Message = "Không thể phân tích phản hồi" };
             }
 
             _diagnosticLogger.Log($"[RESPONSE_HANDLER] Success - Message: {result.Message}");

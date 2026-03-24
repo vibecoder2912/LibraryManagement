@@ -100,8 +100,8 @@ namespace LibraryManagement
             }
 
             var row = dgvAvailable.SelectedRows[0];
-            int bookId = Convert.ToInt32(row.Cells["BookID"].Value);
-            string bookTitle = row.Cells["Title"]?.Value?.ToString() ?? "";
+            int bookId = Convert.ToInt32(row.Cells["Mã sách"].Value);
+            string bookTitle = row.Cells["Tiêu đề"]?.Value?.ToString() ?? "";
 
             using var form = new FormBorrowInput(bookTitle);
             if (form.ShowDialog() != DialogResult.OK)
@@ -122,15 +122,11 @@ namespace LibraryManagement
                     return;
                 }
 
-                string msg = quantity == 1 
-                    ? "Mượn sách thành công (Duyệt tự động)!" 
-                    : result.Message ?? "Yêu cầu mượn đã được gửi!";
-                
-                MessageBox.Show(msg, "Thành công",
+                MessageBox.Show("Yêu cầu mượn sách đã gửi. Chờ duyệt từ thủ thư.", "Thành công",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                RoleFormHelper.LoadAvailableBooks(dgvAvailable);
-                RoleFormHelper.LoadBorrowedBooks(dgvborrowed, _userId);
+                await RoleFormHelper.LoadAvailableBooks(dgvAvailable);
+                await RoleFormHelper.LoadBorrowedBooks(dgvborrowed, _userId);
 
             }
             catch (Exception ex)
@@ -154,10 +150,10 @@ namespace LibraryManagement
             string bookTitle = "";
 
             // Extract RequestID and BookTitle from grid
-            if (dgvborrowed.Columns.Contains("RequestID"))
-                requestId = Convert.ToInt32(row.Cells["RequestID"].Value);
-            if (dgvborrowed.Columns.Contains("Title"))
-                bookTitle = row.Cells["Title"]?.Value?.ToString() ?? "Unknown";
+            if (dgvborrowed.Columns.Contains("Mã yêu cầu"))
+                requestId = Convert.ToInt32(row.Cells["Mã yêu cầu"].Value);
+            if (dgvborrowed.Columns.Contains("Tiêu đề"))
+                bookTitle = row.Cells["Tiêu đề"]?.Value?.ToString() ?? "Unknown";
 
             if (requestId == 0)
             {
@@ -192,8 +188,8 @@ namespace LibraryManagement
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 // Refresh both grids
-                RoleFormHelper.LoadAvailableBooks(dgvAvailable);
-                RoleFormHelper.LoadBorrowedBooks(dgvborrowed, _userId);
+                await RoleFormHelper.LoadAvailableBooks(dgvAvailable);
+                await RoleFormHelper.LoadBorrowedBooks(dgvborrowed, _userId);
 
             }
             catch (Exception ex)
@@ -217,10 +213,10 @@ namespace LibraryManagement
             int bookId = 0;
             string bookTitle = "";
 
-            if (dgvborrowed.Columns.Contains("BookID"))
-                bookId = Convert.ToInt32(row.Cells["BookID"].Value);
-            if (dgvborrowed.Columns.Contains("Title"))
-                bookTitle = row.Cells["Title"]?.Value?.ToString() ?? "Unknown";
+            if (dgvborrowed.Columns.Contains("Mã sách"))
+                bookId = Convert.ToInt32(row.Cells["Mã sách"].Value);
+            if (dgvborrowed.Columns.Contains("Tiêu đề"))
+                bookTitle = row.Cells["Tiêu đề"]?.Value?.ToString() ?? "Unknown";
 
             if (bookId == 0)
             {
@@ -282,8 +278,8 @@ namespace LibraryManagement
             try
             {
                 var filtered = dt.AsEnumerable().Where(row =>
-                    (row["Title"]?.ToString() ?? "").ToLower().Contains(searchText) ||
-                    (row["BookID"]?.ToString() ?? "").Contains(searchText)
+                    (row["Tiêu đề"]?.ToString() ?? "").ToLower().Contains(searchText) ||
+                    (row["Mã sách"]?.ToString() ?? "").Contains(searchText)
                 ).CopyToDataTable();
 
                 dgvAvailable.DataSource = filtered;
@@ -309,7 +305,7 @@ namespace LibraryManagement
             try
             {
                 var filtered = dt.AsEnumerable().Where(row =>
-                    (row["Category"]?.ToString() ?? "").Equals(category, StringComparison.OrdinalIgnoreCase)
+                    (row["Danh mục"]?.ToString() ?? "").Equals(category, StringComparison.OrdinalIgnoreCase)
                 ).CopyToDataTable();
 
                 dgvAvailable.DataSource = filtered;
@@ -335,7 +331,7 @@ namespace LibraryManagement
             try
             {
                 var filtered = dt.AsEnumerable().Where(row =>
-                    (row["Author"]?.ToString() ?? "").ToLower().Contains(author.ToLower())
+                    (row["Tác giả"]?.ToString() ?? "").ToLower().Contains(author.ToLower())
                 ).CopyToDataTable();
 
                 dgvAvailable.DataSource = filtered;
@@ -365,8 +361,8 @@ namespace LibraryManagement
             try
             {
                 var filtered = dt.AsEnumerable().Where(row =>
-                    (row["Title"]?.ToString() ?? "").ToLower().Contains(searchText) ||
-                    (row["BookID"]?.ToString() ?? "").Contains(searchText)
+                    (row["Tiêu đề"]?.ToString() ?? "").ToLower().Contains(searchText) ||
+                    (row["Mã sách"]?.ToString() ?? "").Contains(searchText)
                 ).CopyToDataTable();
 
                 dgvborrowed.DataSource = filtered;
@@ -392,7 +388,7 @@ namespace LibraryManagement
             try
             {
                 var filtered = dt.AsEnumerable().Where(row =>
-                    (row["Category"]?.ToString() ?? "").Equals(category, StringComparison.OrdinalIgnoreCase)
+                    (row["Danh mục"]?.ToString() ?? "").Equals(category, StringComparison.OrdinalIgnoreCase)
                 ).CopyToDataTable();
 
                 dgvborrowed.DataSource = filtered;
@@ -418,7 +414,7 @@ namespace LibraryManagement
             try
             {
                 var filtered = dt.AsEnumerable().Where(row =>
-                    (row["Author"]?.ToString() ?? "").ToLower().Contains(author.ToLower())
+                    (row["Tác giả"]?.ToString() ?? "").ToLower().Contains(author.ToLower())
                 ).CopyToDataTable();
 
                 dgvborrowed.DataSource = filtered;
@@ -443,10 +439,10 @@ namespace LibraryManagement
             int requestId = 0;
             string bookTitle = "";
 
-            if (dgvborrowed.Columns.Contains("RequestID"))
-                requestId = Convert.ToInt32(row.Cells["RequestID"]?.Value ?? 0);
-            if (dgvborrowed.Columns.Contains("Title"))
-                bookTitle = row.Cells["Title"]?.Value?.ToString() ?? "";
+            if (dgvborrowed.Columns.Contains("Mã yêu cầu"))
+                requestId = Convert.ToInt32(row.Cells["Mã yêu cầu"]?.Value ?? 0);
+            if (dgvborrowed.Columns.Contains("Tiêu đề"))
+                bookTitle = row.Cells["Tiêu đề"]?.Value?.ToString() ?? "";
 
             if (requestId == 0)
             {
@@ -505,8 +501,8 @@ namespace LibraryManagement
             try
             {
                 var filtered = dt.AsEnumerable().Where(row =>
-                    (row["Title"]?.ToString() ?? "").ToLower().Contains(searchText) ||
-                    (row["BookID"]?.ToString() ?? "").Contains(searchText)
+                    (row["Tiêu đề"]?.ToString() ?? "").ToLower().Contains(searchText) ||
+                    (row["Mã sách"]?.ToString() ?? "").Contains(searchText)
                 ).CopyToDataTable();
 
                 dgvhistory.DataSource = filtered;
@@ -532,7 +528,7 @@ namespace LibraryManagement
             try
             {
                 var filtered = dt.AsEnumerable().Where(row =>
-                    (row["Category"]?.ToString() ?? "").Equals(category, StringComparison.OrdinalIgnoreCase)
+                    (row["Danh mục"]?.ToString() ?? "").Equals(category, StringComparison.OrdinalIgnoreCase)
                 ).CopyToDataTable();
 
                 dgvhistory.DataSource = filtered;
@@ -600,10 +596,10 @@ namespace LibraryManagement
                 if (dgvAvailable.DataSource is DataTable availableBooks)
                 {
                     var rows = availableBooks.Select(
-                        $"Title = '{form.BookTitle.Replace("'", "''")}' AND Author = '{form.BookAuthor.Replace("'", "''")}'");
+                        $"[Tiêu đề] = '{form.BookTitle.Replace("'", "''")}' AND [Tác giả] = '{form.BookAuthor.Replace("'", "''")}'");
                     if (rows.Length > 0)
                     {
-                        bookId = Convert.ToInt32(rows[0]["BookID"]);
+                        bookId = Convert.ToInt32(rows[0]["Mã sách"]);
                     }
                 }
 

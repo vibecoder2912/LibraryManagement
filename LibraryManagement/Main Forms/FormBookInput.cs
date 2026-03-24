@@ -14,9 +14,22 @@ namespace LibraryManagement.Main_Forms
         public string Author { get; private set; } = string.Empty;
         public string Category { get; private set; } = string.Empty;
         public int TotalQuantity { get; private set; }
+
+        // Constructor for Add mode
         public FormBookInput()
         {
             InitializeComponent();
+        }
+
+        // Constructor for Edit mode
+        public FormBookInput(string title, string author, string category, int totalQuantity)
+        {
+            InitializeComponent();
+            txtTitle.Text = title;
+            txtAuthor.Text = author;
+            txtCategory.Text = category;
+            txtTotalQuantity.Text = totalQuantity.ToString();
+            this.Text = "Cập nhật thông tin sách";
         }
 
         private void btnOK_Click(object sender, EventArgs e)
