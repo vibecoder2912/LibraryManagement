@@ -1,4 +1,4 @@
-﻿namespace LibraryManagement.Main_Forms
+namespace LibraryManagement.Main_Forms
 {
     partial class Librarian
     {
@@ -1440,7 +1440,7 @@
             label51.Name = "label51";
             label51.Size = new Size(91, 88);
             label51.TabIndex = 25;
-            label51.Text = "Tên sách";
+            label51.Text = "Tiêu đề";
             // 
             // textBox30
             // 
@@ -1488,7 +1488,7 @@
             label58.Name = "label58";
             label58.Size = new Size(91, 88);
             label58.TabIndex = 2;
-            label58.Text = "Loại sách";
+            label58.Text = "Danh mục";
             // 
             // label59
             // 
@@ -1762,7 +1762,7 @@
             label3.Name = "label3";
             label3.Size = new Size(93, 48);
             label3.TabIndex = 32;
-            label3.Text = "Tên sách";
+            label3.Text = "Tiêu đề";
             // 
             // label4
             // 
@@ -1782,7 +1782,7 @@
             label5.Name = "label5";
             label5.Size = new Size(93, 48);
             label5.TabIndex = 30;
-            label5.Text = "Loại sách";
+            label5.Text = "Danh mục";
             // 
             // label6
             // 
@@ -2235,3 +2235,6 @@
         private TextBox textBox27;
     }
 }
+
+
+

@@ -55,7 +55,6 @@ namespace LibraryManagement
             btnBorrow = new Button();
             txtStatus = new TextBox();
             label7 = new Label();
-            txtReturnDate = new TextBox();
             label6 = new Label();
             txtBorrowDate = new TextBox();
             label5 = new Label();
@@ -67,6 +66,7 @@ namespace LibraryManagement
             label2 = new Label();
             label1 = new Label();
             txtBookId = new TextBox();
+            dateTimePicker1 = new DateTimePicker();
             tabPage2 = new TabPage();
             splitContainer2 = new SplitContainer();
             tableLayoutPanel3 = new TableLayoutPanel();
@@ -409,7 +409,6 @@ namespace LibraryManagement
             tableLayoutPanel1.Controls.Add(tableLayoutPanel5, 1, 7);
             tableLayoutPanel1.Controls.Add(txtStatus, 1, 6);
             tableLayoutPanel1.Controls.Add(label7, 0, 6);
-            tableLayoutPanel1.Controls.Add(txtReturnDate, 1, 5);
             tableLayoutPanel1.Controls.Add(label6, 0, 5);
             tableLayoutPanel1.Controls.Add(txtBorrowDate, 1, 4);
             tableLayoutPanel1.Controls.Add(label5, 0, 4);
@@ -421,6 +420,7 @@ namespace LibraryManagement
             tableLayoutPanel1.Controls.Add(label2, 0, 1);
             tableLayoutPanel1.Controls.Add(label1, 0, 0);
             tableLayoutPanel1.Controls.Add(txtBookId, 1, 0);
+            tableLayoutPanel1.Controls.Add(dateTimePicker1, 1, 5);
             tableLayoutPanel1.Dock = DockStyle.Fill;
             tableLayoutPanel1.Location = new Point(0, 0);
             tableLayoutPanel1.Margin = new Padding(3, 4, 3, 4);
@@ -465,6 +465,7 @@ namespace LibraryManagement
             btnBorrow.TabIndex = 0;
             btnBorrow.Text = "Mượn";
             btnBorrow.UseVisualStyleBackColor = true;
+            btnBorrow.Click += btnBorrow_Click;
             // 
             // txtStatus
             // 
@@ -485,15 +486,6 @@ namespace LibraryManagement
             label7.Size = new Size(94, 89);
             label7.TabIndex = 18;
             label7.Text = "Trạng thái";
-            // 
-            // txtReturnDate
-            // 
-            txtReturnDate.Dock = DockStyle.Fill;
-            txtReturnDate.Location = new Point(103, 354);
-            txtReturnDate.Margin = new Padding(3, 4, 3, 4);
-            txtReturnDate.Name = "txtReturnDate";
-            txtReturnDate.Size = new Size(581, 27);
-            txtReturnDate.TabIndex = 11;
             // 
             // label6
             // 
@@ -604,6 +596,15 @@ namespace LibraryManagement
             txtBookId.ReadOnly = true;
             txtBookId.Size = new Size(581, 27);
             txtBookId.TabIndex = 1;
+            // 
+            // dateTimePicker1
+            // 
+            dateTimePicker1.Dock = DockStyle.Fill;
+            dateTimePicker1.Format = DateTimePickerFormat.Short;
+            dateTimePicker1.Location = new Point(103, 353);
+            dateTimePicker1.Name = "dateTimePicker1";
+            dateTimePicker1.Size = new Size(581, 27);
+            dateTimePicker1.TabIndex = 22;
             // 
             // tabPage2
             // 
@@ -851,6 +852,7 @@ namespace LibraryManagement
             btnReturn.TabIndex = 1;
             btnReturn.Text = "Trả";
             btnReturn.UseVisualStyleBackColor = true;
+            btnReturn.Click += btnReturn_Click;
             // 
             // textBox1
             // 
@@ -1598,7 +1600,6 @@ namespace LibraryManagement
         private Button btnBorrow;
         private TextBox txtStatus;
         private Label label7;
-        private TextBox txtReturnDate;
         private Label label6;
         private TextBox txtBorrowDate;
         private Label label5;
@@ -1695,5 +1696,6 @@ namespace LibraryManagement
         private DataGridView dgvborrowed;
         private DataGridView dgvhistory;
         private ComboBox comboBox5;
+        private DateTimePicker dateTimePicker1;
     }
 }

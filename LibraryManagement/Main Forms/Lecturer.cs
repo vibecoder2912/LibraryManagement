@@ -35,11 +35,11 @@ namespace LibraryManagement
             dgvhistory.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
 
             dgvAvailable.SelectionChanged += (s, e) =>
-                RoleFormHelper.PopulateDetailFromGrid(dgvAvailable, txtBookId, txtTitle, txtAuthor, txtCategory, txtBorrowDate, txtReturnDate, txtStatus);
+                RoleFormHelper.PopulateDetailFromGrid(dgvAvailable, txtBookId, txtTitle, txtAuthor, txtCategory, txtBorrowDate, null, txtStatus);
             dgvborrowed.SelectionChanged += (s, e) =>
-                RoleFormHelper.PopulateDetailFromGrid(dgvborrowed, txtBookId, txtTitle, txtAuthor, txtCategory, txtBorrowDate, txtReturnDate, txtStatus);
+                RoleFormHelper.PopulateDetailFromGrid(dgvborrowed, txtBookId, txtTitle, txtAuthor, txtCategory, txtBorrowDate, null, txtStatus);
             dgvhistory.SelectionChanged += (s, e) =>
-                RoleFormHelper.PopulateDetailFromGrid(dgvhistory, txtBookId, txtTitle, txtAuthor, txtCategory, txtBorrowDate, txtReturnDate, txtStatus);
+                RoleFormHelper.PopulateDetailFromGrid(dgvhistory, txtBookId, txtTitle, txtAuthor, txtCategory, txtBorrowDate, null, txtStatus);
 
             dgvborrowed.CellFormatting += (s, e) => RoleFormHelper.FormatBorrowedRow(dgvborrowed, e);
 
@@ -76,9 +76,14 @@ namespace LibraryManagement
                 await RoleFormHelper.LoadBorrowedBooks(dgvborrowed, _userId);
                 _originalBorrowedBooks = (dgvborrowed.DataSource as DataTable)?.Copy();
 
+                // Load Tab 3 (Lịch sử) - History of completed and rejected requests
+                await RoleFormHelper.LoadRequestHistory(dgvhistory);
+                _originalHistory = (dgvhistory.DataSource as DataTable)?.Copy();
+
                 // Populate comboboxes now that data is loaded
                 PopulateTab1Filters();
                 PopulateTab2Filters();
+                PopulateTab3Filters();
                 PopulateTab4Filters();
             }
             catch (Exception ex)
@@ -108,8 +113,9 @@ namespace LibraryManagement
 
         private void PopulateTab3Filters()
         {
-            // Tab 3 (History) filters already handled by existing ComboBox1_SelectedIndexChanged and CbRequest_SelectedIndexChanged handlers
-            // No need to populate here - existing handlers work correctly
+            // Tab 3 (History) only supports filtering by title via search
+            // The ComboBox1_SelectedIndexChanged handler expects "Danh mục" column, but history table doesn't have it
+            // So we skip populating comboboxes for history tab
         }
 
         private void PopulateTab4Filters()
@@ -124,11 +130,14 @@ namespace LibraryManagement
                     textBox17.ReadOnly = true;
                 }
 
+                // Populate "Loại sách" combobox from available books
+                RoleFormHelper.PopulateComboBoxFromGrid(comboBox5, dgvAvailable, "Danh mục");
+
                 // Clear other input fields by finding them
                 var textBox21Control = this.Controls.Find("textBox21", true).FirstOrDefault() as TextBox;
                 var textBox20Control = this.Controls.Find("textBox20", true).FirstOrDefault() as TextBox;
                 var numericControl = this.Controls.Find("numericUpDown1", true).FirstOrDefault() as NumericUpDown;
-                
+
                 if (textBox21Control != null) textBox21Control.Text = "";
                 if (textBox20Control != null) textBox20Control.Text = "";
                 if (numericControl != null) numericControl.Value = 1;
@@ -153,17 +162,15 @@ namespace LibraryManagement
             int bookId = Convert.ToInt32(row.Cells["Mã sách"].Value);
             string bookTitle = row.Cells["Tiêu đề"]?.Value?.ToString() ?? "";
 
-            using var form = new FormBorrowInput(bookTitle);
-            if (form.ShowDialog() != DialogResult.OK)
+            // Use new borrow dialog with date selection instead of just quantity
+            if (!RoleFormHelper.ShowBorrowDialog(bookTitle, out DateTime borrowDate, out DateTime returnDate, out int quantity))
                 return;
-
-            int quantity = form.Quantity;
 
             try
             {
                 var apiClient = new LibraryManagement.Services.ApiClient();
                 var result = await apiClient.SubmitRequestAsync(
-                    bookId, "Muon", null, null, null, null, quantity);
+                    bookId, "Muon", borrowDate.ToString("yyyy-MM-dd"), returnDate.ToString("yyyy-MM-dd"), null, null, quantity);
 
                 if (!result.Success)
                 {
@@ -542,7 +549,7 @@ namespace LibraryManagement
             // Allow lecturer to submit book requests (add new books, request specific books)
             // Note: comboBox3 is in Tab 4 (Yêu cầu sách tab), contains "Thêm sách" or "Tái bản"
             string requestType = (comboBox3?.SelectedItem?.ToString() ?? "").Trim();
-            
+
             if (string.IsNullOrEmpty(requestType))
             {
                 MessageBox.Show("Vui lòng chọn loại yêu cầu.", "Thông báo",
@@ -552,20 +559,22 @@ namespace LibraryManagement
 
             try
             {
-                switch (requestType)
+                // Map Vietnamese display text to request types - use more robust comparison
+                // Normalize and compare case-insensitively
+                string normalizedType = requestType.ToLower().Trim();
+
+                if (normalizedType.Contains("thêm") && normalizedType.Contains("sách"))
                 {
-                    case "Thêm sách":
-                    case "ThemSachMoi":
-                        await SubmitNewBookRequestAsync();
-                        break;
-                    case "Tái bản":
-                    case "TaiBan":
-                        await SubmitReimprintRequestAsync();
-                        break;
-                    default:
-                        MessageBox.Show("Loại yêu cầu không được hỗ trợ.", "Lỗi",
-                            MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        break;
+                    await SubmitNewBookRequestAsync();
+                }
+                else if (normalizedType.Contains("tái") && normalizedType.Contains("bản"))
+                {
+                    await SubmitReimprintRequestAsync();
+                }
+                else
+                {
+                    MessageBox.Show($"Loại yêu cầu '{requestType}' không được hỗ trợ.", "Lỗi",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
             }
             catch (Exception ex)
@@ -580,88 +589,35 @@ namespace LibraryManagement
         // ════════════════════════════════════════════════════════════
         private async void BtnRequestBook_Click(object? sender, EventArgs e)
         {
-            // Show dialog to request a new book
-            using var form = new FormRequestNewBook();
-            if (form.ShowDialog() != DialogResult.OK)
-                return;
+            // Navigate user to Tab 4 (Yêu cầu sách) where they can submit requests
+            MessageBox.Show(
+                "Vui lòng sử dụng Tab 'Yêu cầu sách' (Tab 4) để gửi yêu cầu sách.\n\n" +
+                "Bạn có thể:\n" +
+                "1. Yêu cầu sách mới (Thêm sách)\n" +
+                "2. Yêu cầu tái bản sách có sẵn (Tái bản)\n" +
+                "3. Mượn sách (Mượn)",
+                "Gửi Yêu Cầu Sách",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
 
+            // Try to navigate to Tab 4 if tabControl exists
             try
             {
-                int bookId = 0;
-
-                // Check if book exists in the loaded available books
-                if (dgvAvailable.DataSource is DataTable availableBooks)
+                // Find the tab control and set active tab to Tab 4 (index 3)
+                var tabControl = this.Controls.Find("tabControl1", false).FirstOrDefault() as TabControl;
+                if (tabControl != null && tabControl.TabPages.Count > 3)
                 {
-                    var rows = availableBooks.Select(
-                        $"[Tiêu đề] = '{form.BookTitle.Replace("'", "''")}' AND [Tác giả] = '{form.BookAuthor.Replace("'", "''")}'");
-                    if (rows.Length > 0)
-                    {
-                        bookId = Convert.ToInt32(rows[0]["Mã sách"]);
-                    }
+                    tabControl.SelectedIndex = 3;
                 }
-
-                if (bookId > 0)
-                {
-                    // Book exists - ask if want to reprint
-                    var choice = MessageBox.Show(
-                        $"Sách \"{form.BookTitle}\" đã có trong thư viện.\n" +
-                        "Bạn có muốn yêu cầu tái bản không?",
-                        "Sách đã tồn tại",
-                        MessageBoxButtons.YesNo,
-                        MessageBoxIcon.Question);
-
-                    if (choice == DialogResult.Yes)
-                    {
-                        // Submit reprint request
-                        var apiClient = new LibraryManagement.Services.ApiClient();
-                        var result = await apiClient.SubmitRequestAsync(
-                            bookId, "TaiBan", null, null, null, null, form.RequestedQuantity);
-
-                        if (!result.Success)
-                        {
-                            MessageBox.Show($"Lỗi xử lý yêu cầu tái bản:\n{result.Message}", "Lỗi",
-                                MessageBoxButtons.OK, MessageBoxIcon.Error);
-                            return;
-                        }
-
-                        MessageBox.Show(result.Message ?? "Yêu cầu tái bản đã được gửi!", "Thành công",
-                            MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    }
-                }
-                else
-                {
-                    // Book doesn't exist - submit add new book request
-                    var apiClient = new LibraryManagement.Services.ApiClient();
-                    var result = await apiClient.SubmitRequestAsync(
-                        null, "ThemSachMoi", null, form.BookTitle, form.BookAuthor, form.BookCategory,
-                        form.RequestedQuantity);
-
-                    if (!result.Success)
-                    {
-                        MessageBox.Show($"Lỗi xử lý yêu cầu sách mới:\n{result.Message}", "Lỗi",
-                            MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        return;
-                    }
-
-                    MessageBox.Show(result.Message ?? "Yêu cầu thêm sách mới đã được gửi!", "Thành công",
-                        MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-
-                // Refresh data
-                await RoleFormHelper.LoadAvailableBooks(dgvAvailable);
             }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Lỗi xử lý yêu cầu sách:\n{ex.Message}", "Lỗi",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            catch { }
         }
 
         private void CbRequest_SelectedIndexChanged(object? sender, EventArgs e)
         {
             // Handle request type selection - show/hide relevant fields
             string requestType = (cbrequest?.SelectedItem?.ToString() ?? "").Trim();
-            
+
             // Show relevant UI elements based on request type
             MessageBox.Show($"Loại yêu cầu được chọn: {requestType}\n\n" +
                             "Vui lòng điền thông tin yêu cầu và nhấn 'Gửi yêu cầu'.",
@@ -697,7 +653,7 @@ namespace LibraryManagement
 
                 MessageBox.Show(result.Message ?? "Yêu cầu đã được gửi thành công!",
                     "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                
+
                 // Clear input fields
                 if (txtTitle != null) txtTitle.Text = "";
                 if (txtAuthor != null) txtAuthor.Text = "";
@@ -737,7 +693,7 @@ namespace LibraryManagement
 
                 MessageBox.Show(result.Message ?? "Yêu cầu tái bản đã được gửi thành công!",
                     "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                
+
                 // Clear input fields
                 if (txtTitle != null) txtTitle.Text = "";
             }
@@ -746,6 +702,16 @@ namespace LibraryManagement
                 MessageBox.Show($"Lỗi gửi yêu cầu tái bản:\n{ex.Message}", "Lỗi",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        private void btnBorrow_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnReturn_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

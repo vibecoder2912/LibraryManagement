@@ -27,6 +27,10 @@ namespace LibraryManagement.Main_Forms
         private DataGridView dgvBooks => dgvbook;
         private DataGridView dgvBorrowing => dataGridView2;
         private DataGridView dgvHistory => dgvhistory;
+        
+        // Inline editing state for books
+        private bool _isBookEditMode = false;
+        private int _currentEditingBookId = 0;
 
         public Librarian(string username)
         {
@@ -45,14 +49,31 @@ namespace LibraryManagement.Main_Forms
             dgvhistory.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
 
             // Wire up grid selection events to populate detail pane
-            dataGridView1.SelectionChanged += (s, e) =>
-                RoleFormHelper.PopulateDetailFromGrid(dataGridView1, txtrole, txtbookid, txtbookname, txtAuthor, txtCategory, txtRequestDate, txtSoluong);
-            dgvbook.SelectionChanged += (s, e) =>
-                RoleFormHelper.PopulateDetailFromGrid(dgvbook, txtrole, txtbookid, txtbookname, txtAuthor, txtCategory, txtRequestDate, txtSoluong);
+            // Tab 1: Pending Requests - fetch fresh data from API
+            dataGridView1.SelectionChanged += async (s, e) =>
+            {
+                if (dataGridView1.SelectedRows.Count > 0 && int.TryParse(dataGridView1.SelectedRows[0].Cells["Mã yêu cầu"].Value?.ToString(), out int requestId))
+                {
+                    await RoleFormHelper.PopulateRequestDetailFromApiAsync(requestId, txtbookid, txtusername, txtbookname, txtAuthor, txtCategory, txtrequest, txtRequestDate, txtSoluong, txtrole);
+                }
+            };
+            
+            // Tab 2: Books - fetch fresh data from API
+            dgvbook.SelectionChanged += async (s, e) =>
+            {
+                if (dgvbook.SelectedRows.Count > 0 && int.TryParse(dgvbook.SelectedRows[0].Cells["Mã sách"].Value?.ToString(), out int bookId))
+                {
+                    await RoleFormHelper.PopulateBookDetailFromApiAsync(bookId, txtbookid, txtbookname, txtAuthor, txtCategory);
+                }
+            };
+            
+            // Tab 3: Borrowing Records - use existing PopulateDetailFromGrid
             dataGridView2.SelectionChanged += (s, e) =>
-                RoleFormHelper.PopulateDetailFromGrid(dataGridView2, txtrole, txtbookid, txtbookname, txtAuthor, txtCategory, txtRequestDate, txtSoluong);
+                RoleFormHelper.PopulateDetailFromGrid(dataGridView2, txtbookid, txtbookname, txtAuthor, txtCategory, txtRequestDate, null, txtSoluong);
+            
+            // Tab 4: History - use existing PopulateDetailFromGrid
             dgvhistory.SelectionChanged += (s, e) =>
-                RoleFormHelper.PopulateDetailFromGrid(dgvhistory, txtrole, txtbookid, txtbookname, txtAuthor, txtCategory, txtRequestDate, txtSoluong);
+                RoleFormHelper.PopulateDetailFromGrid(dgvhistory, txtbookid, txtbookname, txtAuthor, txtCategory, txtRequestDate, null, txtSoluong);
 
             // Add search/filter UI to each tab
             RoleFormHelper.AddSearchBar(tabPage1, dataGridView1);
@@ -75,6 +96,9 @@ namespace LibraryManagement.Main_Forms
                 await LoadBooks();
                 await LoadBorrowingBooks();
                 await LoadHistory();
+
+                // Check availability and highlight unavailable books in pending requests
+                RoleFormHelper.CheckAndHighlightUnavailableBooks(dgvyccd, dgvBooks);
 
                 // Populate comboboxes now that data is loaded
                 PopulateTab1Filters();
@@ -238,120 +262,163 @@ namespace LibraryManagement.Main_Forms
         }
 
         // ════════════════════════════════════════════════════════════
-        //  NÚT THÊM SÁCH (btnAddBook)
+        //  NÚT THÊM SÁCH (btnAddBook) - INLINE EDITING
         // ════════════════════════════════════════════════════════════
         private async void BtnAddBook_Click(object? sender, EventArgs e)
         {
-            using (var formBookInput = new FormBookInput())
-            {
-                if (formBookInput.ShowDialog() == DialogResult.OK)
-                {
-                    try
-                    {
-                        var apiClient = new ApiClient();
-                        var result = await apiClient.AddBookAsync(
-                            formBookInput.BookTitle,
-                            formBookInput.Author,
-                            formBookInput.Category,
-                            formBookInput.TotalQuantity);
-
-                        if (result.Success)
-                        {
-                            MessageBox.Show(
-                                $"Thêm sách thành công!\n\nTiêu đề: {formBookInput.BookTitle}\nTác giả: {formBookInput.Author}",
-                                "Thành công",
-                                MessageBoxButtons.OK,
-                                MessageBoxIcon.Information);
-
-                            // Refresh the books grid
-                            await LoadBooks();
-                        }
-                        else
-                        {
-                            MessageBox.Show(
-                                $"Lỗi thêm sách:\n{result.Message}",
-                                "Lỗi",
-                                MessageBoxButtons.OK,
-                                MessageBoxIcon.Error);
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show(
-                            $"Lỗi thêm sách:\n{ex.Message}",
-                            "Lỗi",
-                            MessageBoxButtons.OK,
-                            MessageBoxIcon.Error);
-                    }
-                }
-            }
+            // Clear the right panel and enter edit mode for new book
+            txtbookid.Clear();
+            txtbookname.Clear();
+            txtAuthor.Clear();
+            txtCategory.Clear();
+            txtSoluong.Clear();
+            dgvBooks.ClearSelection();
+            
+            _currentEditingBookId = 0;
+            EnterBookEditMode(isNewBook: true);
+            
+            // Focus on first field for user input
+            txtbookname.Focus();
         }
 
         // ════════════════════════════════════════════════════════════
-        //  NÚT CẬP NHẬT SÁCH (btnUpdateBook)
+        //  NÚT CẬP NHẬT SÁCH (btnUpdateBook) - INLINE EDITING
         // ════════════════════════════════════════════════════════════
         private async void BtnUpdateBook_Click(object? sender, EventArgs e)
         {
-            if (dgvBooks.SelectedRows.Count == 0)
+            if (!_isBookEditMode)
             {
-                MessageBox.Show(
-                    "Vui lòng chọn một sách để cập nhật!",
-                    "Thông báo",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
+                // Enter edit mode for selected book
+                if (dgvBooks.SelectedRows.Count == 0)
+                {
+                    MessageBox.Show(
+                        "Vui lòng chọn một sách để cập nhật!",
+                        "Thông báo",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+                    return;
+                }
+
+                var selectedRow = dgvBooks.SelectedRows[0];
+                if (int.TryParse(selectedRow.Cells[0].Value?.ToString(), out int bookId))
+                {
+                    _currentEditingBookId = bookId;
+                    EnterBookEditMode(isNewBook: false);
+                    txtbookname.Focus();
+                }
                 return;
             }
 
+            // Save changes
             try
             {
-                var selectedRow = dgvBooks.SelectedRows[0];
-                int bookId = Convert.ToInt32(selectedRow.Cells[0].Value);
-                string title = selectedRow.Cells[1].Value?.ToString() ?? "";
-                string author = selectedRow.Cells[2].Value?.ToString() ?? "";
-                string category = selectedRow.Cells[3].Value?.ToString() ?? "";
-                int totalQuantity = Convert.ToInt32(selectedRow.Cells[4].Value);
-
-                using (var formBookInput = new FormBookInput(title, author, category, totalQuantity))
+                string title = txtbookname.Text.Trim();
+                string author = txtAuthor.Text.Trim();
+                string category = txtCategory.Text.Trim();
+                
+                if (!int.TryParse(txtSoluong.Text.Trim(), out int quantity) || quantity <= 0)
                 {
-                    if (formBookInput.ShowDialog() == DialogResult.OK)
+                    MessageBox.Show("Số lượng phải là số dương!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                if (string.IsNullOrWhiteSpace(title) || string.IsNullOrWhiteSpace(author) || string.IsNullOrWhiteSpace(category))
+                {
+                    MessageBox.Show("Vui lòng nhập đầy đủ thông tin sách!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                var apiClient = new ApiClient();
+                dynamic result;
+
+                if (_currentEditingBookId == 0)
+                {
+                    // Add new book
+                    result = await apiClient.AddBookAsync(title, author, category, quantity);
+                    if (result.Success)
                     {
-                        var apiClient = new ApiClient();
-                        var result = await apiClient.UpdateBookAsync(
-                            bookId,
-                            formBookInput.BookTitle,
-                            formBookInput.Author,
-                            formBookInput.Category,
-                            formBookInput.TotalQuantity);
-
-                        if (result.Success)
-                        {
-                            MessageBox.Show(
-                                $"Cập nhật sách thành công!\n\nTiêu đề: {formBookInput.BookTitle}\nTác giả: {formBookInput.Author}",
-                                "Thành công",
-                                MessageBoxButtons.OK,
-                                MessageBoxIcon.Information);
-
-                            // Refresh the books grid
-                            await LoadBooks();
-                        }
-                        else
-                        {
-                            MessageBox.Show(
-                                $"Lỗi cập nhật sách:\n{result.Message}",
-                                "Lỗi",
-                                MessageBoxButtons.OK,
-                                MessageBoxIcon.Error);
-                        }
+                        MessageBox.Show(
+                            $"Thêm sách thành công!\n\nTiêu đề: {title}\nTác giả: {author}",
+                            "Thành công",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Information);
                     }
                 }
+                else
+                {
+                    // Update existing book
+                    result = await apiClient.UpdateBookAsync(_currentEditingBookId, title, author, category, quantity);
+                    if (result.Success)
+                    {
+                        MessageBox.Show(
+                            $"Cập nhật sách thành công!\n\nTiêu đề: {title}\nTác giả: {author}",
+                            "Thành công",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Information);
+                    }
+                }
+
+                if (!result.Success)
+                {
+                    MessageBox.Show(
+                        $"Lỗi: {result.Message}",
+                        "Lỗi",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                    return;
+                }
+
+                ExitBookEditMode();
+                await LoadBooks();
             }
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    $"Lỗi cập nhật sách:\n{ex.Message}",
+                    $"Lỗi: {ex.Message}",
                     "Lỗi",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
+            }
+        }
+
+        // ════════════════════════════════════════════════════════════
+        //  HELPER METHODS FOR BOOK INLINE EDITING
+        // ════════════════════════════════════════════════════════════
+        private void EnterBookEditMode(bool isNewBook)
+        {
+            _isBookEditMode = true;
+            
+            // Enable editing of book fields
+            txtbookname.ReadOnly = false;
+            txtAuthor.ReadOnly = false;
+            txtCategory.ReadOnly = false;
+            txtSoluong.ReadOnly = false;
+                        
+            // Update button text and color to indicate save action
+            if (button1 != null)
+            {
+                button1.Text = "Lưu";
+                button1.BackColor = Color.LightGreen;
+            }
+        }
+
+        private void ExitBookEditMode()
+        {
+            _isBookEditMode = false;
+            _currentEditingBookId = 0;
+            
+            // Disable editing of book fields
+            txtbookid.ReadOnly = true;
+            txtbookname.ReadOnly = true;
+            txtAuthor.ReadOnly = true;
+            txtCategory.ReadOnly = true;
+            txtSoluong.ReadOnly = true;
+            
+            // Restore button text and color
+            if (button1 != null)
+            {
+                button1.Text = "Cập nhật";
+                button1.BackColor = SystemColors.Control;
             }
         }
 

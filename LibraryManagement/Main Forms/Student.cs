@@ -115,11 +115,9 @@ namespace LibraryManagement
             int bookId = Convert.ToInt32(row.Cells["Mã sách"].Value);
             string bookTitle = row.Cells["Tiêu đề"]?.Value?.ToString() ?? "";
 
-            using var form = new FormBorrowInput(bookTitle);
-            if (form.ShowDialog() != DialogResult.OK)
+            // Use inline quantity dialog instead of FormBorrowInput
+            if (!RoleFormHelper.ShowQuantityDialog(bookTitle, out int quantity))
                 return;
-
-            int quantity = form.Quantity;
 
             try
             {

@@ -1,4 +1,4 @@
-﻿namespace LibraryManagement.Main_Forms
+namespace LibraryManagement.Main_Forms
 {
     partial class Admin
     {
@@ -374,6 +374,7 @@
             btndelete.TabIndex = 2;
             btndelete.Text = "Xoá";
             btndelete.UseVisualStyleBackColor = true;
+            btndelete.Click += btndelete_Click;
             // 
             // btnchange
             // 
@@ -385,6 +386,7 @@
             btnchange.TabIndex = 1;
             btnchange.Text = "Sửa";
             btnchange.UseVisualStyleBackColor = true;
+            btnchange.Click += btnchange_Click;
             // 
             // cbtype
             // 
@@ -590,6 +592,7 @@
             btnsend.TabIndex = 21;
             btnsend.Text = "Gửi";
             btnsend.UseVisualStyleBackColor = true;
+            btnsend.Click += btnsend_Click;
             // 
             // label31
             // 

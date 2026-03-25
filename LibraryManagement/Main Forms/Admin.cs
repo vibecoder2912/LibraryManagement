@@ -12,6 +12,10 @@ namespace LibraryManagement.Main_Forms
     public partial class Admin : Form
     {
         private readonly string _username;
+        private bool _isEditMode = false;
+        private int _currentEditingUserId = 0;
+        private TextBox? _txtFullName;
+        private TextBox? _txtEmail;
 
         public Admin(string username)
         {
@@ -30,20 +34,54 @@ namespace LibraryManagement.Main_Forms
         private async void Admin_Load(object? sender, EventArgs e)
         {
             this.Text = $"Quản trị viên - {_username}";
+            
+            // Create additional textbox controls for Full Name and Email
+            // Add them programmatically as they're not in the Designer
+            _txtFullName = new TextBox 
+            { 
+                Name = "txtFullName", 
+                ReadOnly = true,
+                Dock = DockStyle.Top,
+                Height = 27,
+                Margin = new Padding(3, 4, 3, 4)
+            };
+            _txtEmail = new TextBox 
+            { 
+                Name = "txtEmail", 
+                ReadOnly = true,
+                Dock = DockStyle.Top,
+                Height = 27,
+                Margin = new Padding(3, 4, 3, 4)
+            };
+
+            // Add them to the form's control for now (we'll position properly later)
+            // For now, just keep them hidden and use them for data storage
+            this.Controls.Add(_txtFullName);
+            this.Controls.Add(_txtEmail);
+            _txtFullName.Visible = false;
+            _txtEmail.Visible = false;
+            
             await LoadUsersAsync();
             
-            // Wire row selection event for user details
+            // Wire row selection event for user details - use async handler
             if (dgvAvailable != null)
             {
                 dgvAvailable.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-                dgvAvailable.SelectionChanged += (s, e) => OnUserRowSelected();
+                dgvAvailable.SelectionChanged += async (s, e) => await OnUserRowSelectedAsync();
             }
 
             // Wire selection events for other DataGridView controls if they exist
             if (dataGridView1 != null)
             {
                 dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-                dataGridView1.SelectionChanged += (s, e) => OnUserRowSelected();
+                dataGridView1.SelectionChanged += async (s, e) => await OnUserRowSelectedAsync();
+            }
+
+            // Populate role combobox if it exists
+            if (cbrole != null)
+            {
+                cbrole.Items.Clear();
+                cbrole.Items.AddRange(new object[] { "Student", "Lecturer", "Librarian", "Admin" });
             }
         }
 
@@ -61,22 +99,23 @@ namespace LibraryManagement.Main_Forms
                     return;
                 }
 
-                if (result.Data != null)
-                {
-                    var dt = new DataTable();
-                    dt.Columns.Add("Mã", typeof(int));
-                    dt.Columns.Add("Tên đăng nhập", typeof(string));
-                    dt.Columns.Add("Họ và tên", typeof(string));
-                    dt.Columns.Add("Vai trò", typeof(string));
-                    dt.Columns.Add("Email", typeof(string));
+                // Always create DataTable with proper columns, even if no data
+                var dt = new DataTable();
+                dt.Columns.Add("Mã", typeof(int));
+                dt.Columns.Add("Tên đăng nhập", typeof(string));
+                dt.Columns.Add("Họ và tên", typeof(string));
+                dt.Columns.Add("Vai trò", typeof(string));
+                dt.Columns.Add("Email", typeof(string));
 
+                if (result.Data != null && result.Data.Count > 0)
+                {
                     foreach (var user in result.Data)
                     {
                         dt.Rows.Add(user.UserID, user.Username, user.FullName, user.UserType, user.Email);
                     }
-
-                    dgvAvailable.DataSource = dt;
                 }
+
+                dgvAvailable.DataSource = dt;
             }
             catch (Exception ex)
             {
@@ -85,20 +124,72 @@ namespace LibraryManagement.Main_Forms
             }
         }
 
-        private void OnUserRowSelected()
+        private async Task OnUserRowSelectedAsync()
         {
             if (dgvAvailable.SelectedRows.Count == 0)
             {
-                txtuserId.Clear();
-                txtusername.Clear();
-                cbrole.SelectedIndex = -1;
+                ClearUserDetailPanel();
                 return;
             }
 
             var row = dgvAvailable.SelectedRows[0];
-            txtuserId.Text = row.Cells["Mã"].Value?.ToString() ?? "";
-            txtusername.Text = row.Cells["Tên đăng nhập"].Value?.ToString() ?? "";
-            cbrole.Text = row.Cells["Vai trò"].Value?.ToString() ?? "";
+            
+            // Extract user ID from grid
+            if (!int.TryParse(row.Cells["Mã"].Value?.ToString(), out int userId))
+            {
+                ClearUserDetailPanel();
+                return;
+            }
+
+            try
+            {
+                // Fetch fresh user details from API instead of reading grid cells
+                var apiClient = new ApiClient();
+                var result = await apiClient.GetUserByIdAsync(userId);
+
+                if (!result.Success || result.Data == null)
+                {
+                    MessageBox.Show($"Không thể tải thông tin người dùng:\n{result.Message}", "Lỗi",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    ClearUserDetailPanel();
+                    return;
+                }
+
+                // Populate detail panel with fresh API data (properly aligned)
+                var user = result.Data;
+                txtuserId.Text = user.UserID.ToString();
+                txtusername.Text = user.Username ?? "";
+                if (_txtFullName != null)
+                    _txtFullName.Text = user.FullName ?? "";
+                if (_txtEmail != null)
+                    _txtEmail.Text = user.Email ?? "";
+                cbrole.Text = user.RoleName ?? "";
+                
+                // Store the current user ID for inline editing
+                _currentEditingUserId = userId;
+                
+                // Exit edit mode when selecting a new row
+                ExitEditMode();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Lỗi khi tải thông tin người dùng:\n{ex.Message}", "Lỗi",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ClearUserDetailPanel();
+            }
+        }
+
+
+        private void ClearUserDetailPanel()
+        {
+            txtuserId.Clear();
+            txtusername.Clear();
+            if (_txtFullName != null) _txtFullName.Clear();
+            if (_txtEmail != null) _txtEmail.Clear();
+            cbrole.SelectedIndex = -1;
+            cbtype.SelectedIndex = -1;
+            _currentEditingUserId = 0;
+            ExitEditMode();
         }
 
         private async void BtnDeleteUser_Click(object? sender, EventArgs e)
@@ -232,53 +323,63 @@ namespace LibraryManagement.Main_Forms
         }
 
         // ════════════════════════════════════════════════════════════
-        //  UPDATE USER
+        //  UPDATE USER (INLINE EDITING)
         // ════════════════════════════════════════════════════════════
         private async void BtnEditUser_Click(object? sender, EventArgs e)
         {
-            if (dgvAvailable.SelectedRows.Count == 0)
+            // If not in edit mode, enter edit mode
+            if (!_isEditMode)
             {
-                MessageBox.Show("Vui lòng chọn người dùng cần sửa.", "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                if (dgvAvailable.SelectedRows.Count == 0)
+                {
+                    MessageBox.Show("Vui lòng chọn người dùng cần sửa.", "Thông báo",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                
+                EnterEditMode();
                 return;
             }
 
-            var row = dgvAvailable.SelectedRows[0];
-            string currentUsername = row.Cells["Tên đăng nhập"].Value?.ToString() ?? "";
-            string currentFullName = row.Cells["Họ và tên"].Value?.ToString() ?? "";
-            string currentEmail = row.Cells["Email"].Value?.ToString() ?? "";
-            string currentRole = row.Cells["Vai trò"].Value?.ToString() ?? "";
-            int userId = int.TryParse(row.Cells["Mã"].Value?.ToString(), out int id) ? id : 0;
-
-            if (userId == 0)
+            // If in edit mode, save changes
+            if (_currentEditingUserId == 0)
             {
                 MessageBox.Show("Không thể xác định ID của người dùng.", "Lỗi",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            using var dlg = BuildUserDialog("Sửa người dùng", currentUsername, currentFullName,
-                currentEmail, currentRole, showPassword: false);
+            // Validate fields
+            string fullName = _txtFullName?.Text.Trim() ?? "";
+            string email = _txtEmail?.Text.Trim() ?? "";
+            string role = cbrole.SelectedItem?.ToString() ?? "";
 
-            // Disable username editing for existing users
-            if (dlg.Controls.Find("txtUsername", true).FirstOrDefault() is TextBox txtUser)
-                txtUser.ReadOnly = true;
+            if (string.IsNullOrWhiteSpace(fullName))
+            {
+                MessageBox.Show("Họ và tên không được để trống.", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
-            if (dlg.ShowDialog() != DialogResult.OK) return;
-
-            var (_, fullName, email, role, _) = ExtractUserDialogValues(dlg);
+            if (string.IsNullOrWhiteSpace(email))
+            {
+                MessageBox.Show("Email không được để trống.", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
             try
             {
                 var updateDto = new UpdateUserDto
                 {
-                    FullName = string.IsNullOrWhiteSpace(fullName) ? currentUsername : fullName,
+                    FullName = fullName,
                     Email = email,
-                    Phone = null
+                    Phone = null,
+                    UserType = string.IsNullOrWhiteSpace(role) ? null : role
                 };
 
                 var apiClient = new ApiClient();
-                var result = await apiClient.UpdateUserAsync(userId, updateDto);
+                var result = await apiClient.UpdateUserAsync(_currentEditingUserId, updateDto);
 
                 if (!result.Success)
                 {
@@ -289,6 +390,8 @@ namespace LibraryManagement.Main_Forms
 
                 MessageBox.Show("Đã cập nhật thông tin người dùng.", "Thành công",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
+                
+                ExitEditMode();
                 await LoadUsersAsync();
             }
             catch (Exception ex)
@@ -296,6 +399,32 @@ namespace LibraryManagement.Main_Forms
                 MessageBox.Show($"Lỗi cập nhật người dùng:\n{ex.Message}", "Lỗi",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        private void EnterEditMode()
+        {
+            _isEditMode = true;
+            btnchange.Text = "Lưu";
+            btnchange.BackColor = Color.LightGreen;
+            
+            // Enable editing of textboxes
+            txtusername.ReadOnly = true; // Username stays read-only for existing users
+            if (_txtFullName != null) _txtFullName.ReadOnly = false;
+            if (_txtEmail != null) _txtEmail.ReadOnly = false;
+            cbrole.Enabled = true;
+        }
+
+        private void ExitEditMode()
+        {
+            _isEditMode = false;
+            btnchange.Text = "Sửa";
+            btnchange.BackColor = SystemColors.Control;
+            
+            // Disable editing of textboxes
+            txtusername.ReadOnly = true;
+            if (_txtFullName != null) _txtFullName.ReadOnly = true;
+            if (_txtEmail != null) _txtEmail.ReadOnly = true;
+            cbrole.Enabled = false;
         }
 
         // ════════════════════════════════════════════════════════════
@@ -617,6 +746,22 @@ namespace LibraryManagement.Main_Forms
         private void menuToolStripMenuItem_Click(object sender, EventArgs e)
         {
 
+        }
+
+        // Designer-expected event handlers for button clicks
+        private void btndelete_Click(object? sender, EventArgs e)
+        {
+            BtnDeleteUser_Click(sender, e);
+        }
+
+        private void btnchange_Click(object? sender, EventArgs e)
+        {
+            BtnEditUser_Click(sender, e);
+        }
+
+        private void btnsend_Click(object? sender, EventArgs e)
+        {
+            BtnSendMessage_Click(sender, e);
         }
     }
 }

@@ -45,10 +45,56 @@ namespace LibraryManagement
         }
 
         /// <summary>
+        /// Populate request detail fields from selected DataGridView row (for pending requests)
+        /// </summary>
+        public static void PopulateRequestDetailFromGrid(DataGridView grid, TextBox txtRequestId, TextBox txtSenderName,
+            TextBox txtBookTitle, TextBox txtAuthor, TextBox txtCategory, TextBox txtRequestType, TextBox txtRequestDate, TextBox txtQuantity)
+        {
+            try
+            {
+                if (grid.SelectedRows.Count == 0)
+                {
+                    ClearRequestDetailFields(txtRequestId, txtSenderName, txtBookTitle, txtAuthor, txtCategory, txtRequestType, txtRequestDate, txtQuantity);
+                    return;
+                }
+
+                var row = grid.SelectedRows[0];
+                txtRequestId.Text = row.Cells["Mã yêu cầu"]?.Value?.ToString() ?? "";
+                txtSenderName.Text = row.Cells["Tên người gửi"]?.Value?.ToString() ?? "";
+                txtBookTitle.Text = row.Cells["Tiêu đề"]?.Value?.ToString() ?? "";
+                txtAuthor.Text = row.Cells["Tác giả"]?.Value?.ToString() ?? "";
+                txtCategory.Text = row.Cells["Danh mục"]?.Value?.ToString() ?? "";
+                txtRequestType.Text = row.Cells["Loại yêu cầu"]?.Value?.ToString() ?? "";
+                txtRequestDate.Text = row.Cells["Ngày yêu cầu"]?.Value?.ToString() ?? "";
+                txtQuantity.Text = row.Cells["Số lượng yêu cầu"]?.Value?.ToString() ?? "";
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("[PopulateRequestDetailFromGrid] Error populating request details", ex);
+            }
+        }
+
+        /// <summary>
+        /// Clear all request detail text fields
+        /// </summary>
+        private static void ClearRequestDetailFields(TextBox txtRequestId, TextBox txtSenderName, TextBox txtBookTitle,
+            TextBox txtAuthor, TextBox txtCategory, TextBox txtRequestType, TextBox txtRequestDate, TextBox txtQuantity)
+        {
+            txtRequestId.Clear();
+            txtSenderName.Clear();
+            txtBookTitle.Clear();
+            txtAuthor.Clear();
+            txtCategory.Clear();
+            txtRequestType.Clear();
+            txtRequestDate.Clear();
+            txtQuantity.Clear();
+        }
+
+        /// <summary>
         /// Populate detail fields from selected DataGridView row
         /// </summary>
         public static void PopulateDetailFromGrid(DataGridView grid, TextBox txtBookId, TextBox txtTitle,
-            TextBox txtAuthor, TextBox txtCategory, TextBox txtBorrowDate, TextBox txtReturnDate, TextBox txtStatus)
+            TextBox txtAuthor, TextBox txtCategory, TextBox txtBorrowDate, TextBox? txtReturnDate, TextBox txtStatus)
         {
             try
             {
@@ -64,7 +110,8 @@ namespace LibraryManagement
                 txtAuthor.Text = row.Cells["Tác giả"]?.Value?.ToString() ?? "";
                 txtCategory.Text = row.Cells["Danh mục"]?.Value?.ToString() ?? "";
                 txtBorrowDate.Text = row.Cells["Ngày mượn"]?.Value?.ToString() ?? "";
-                txtReturnDate.Text = row.Cells["Ngày trả"]?.Value?.ToString() ?? "";
+                if (txtReturnDate != null)
+                    txtReturnDate.Text = row.Cells["Ngày trả"]?.Value?.ToString() ?? "";
                 txtStatus.Text = row.Cells["Trạng thái"]?.Value?.ToString() ?? "";
             }
             catch (Exception ex)
@@ -77,14 +124,14 @@ namespace LibraryManagement
         /// Clear all detail text fields
         /// </summary>
         private static void ClearDetailFields(TextBox txtBookId, TextBox txtTitle, TextBox txtAuthor,
-            TextBox txtCategory, TextBox txtBorrowDate, TextBox txtReturnDate, TextBox txtStatus)
+            TextBox txtCategory, TextBox txtBorrowDate, TextBox? txtReturnDate, TextBox txtStatus)
         {
             txtBookId.Clear();
             txtTitle.Clear();
             txtAuthor.Clear();
             txtCategory.Clear();
             txtBorrowDate.Clear();
-            txtReturnDate.Clear();
+            txtReturnDate?.Clear();
             txtStatus.Clear();
         }
 
@@ -224,24 +271,29 @@ namespace LibraryManagement
                     return;
                 }
 
+                // Always create DataTable with proper columns, even if no data
+                var dt = new System.Data.DataTable();
+                dt.Columns.Add("Mã sách", typeof(int));
+                dt.Columns.Add("Tiêu đề", typeof(string));
+                dt.Columns.Add("Tác giả", typeof(string));
+                dt.Columns.Add("Danh mục", typeof(string));
+                dt.Columns.Add("Tổng số", typeof(int));
+                dt.Columns.Add("Còn lại", typeof(int));
+
                 if (result.Data != null && result.Data.Count > 0)
                 {
-                    var dt = new System.Data.DataTable();
-                    dt.Columns.Add("Mã sách", typeof(int));
-                    dt.Columns.Add("Tiêu đề", typeof(string));
-                    dt.Columns.Add("Tác giả", typeof(string));
-                    dt.Columns.Add("Danh mục", typeof(string));
-                    dt.Columns.Add("Tổng số", typeof(int));
-                    dt.Columns.Add("Còn lại", typeof(int));
-
                     foreach (var book in result.Data)
                     {
                         dt.Rows.Add(book.BookID, book.Title, book.Author, book.Category, book.TotalQuantity, book.AvailableQuantity);
                     }
-
-                    grid.DataSource = dt;
                     _logger.Log($"[LoadAvailableBooks] Loaded {result.Data.Count} available books");
                 }
+                else
+                {
+                    _logger.Log("[LoadAvailableBooks] No available books found");
+                }
+
+                grid.DataSource = dt;
             }
             catch (Exception ex)
             {
@@ -268,19 +320,20 @@ namespace LibraryManagement
                     return;
                 }
 
+                // Always create DataTable with proper columns, even if no data
+                var dt = new System.Data.DataTable();
+                dt.Columns.Add("Mã yêu cầu", typeof(int));
+                dt.Columns.Add("Mã sách", typeof(int));
+                dt.Columns.Add("Tiêu đề", typeof(string));
+                dt.Columns.Add("Tác giả", typeof(string));
+                dt.Columns.Add("Danh mục", typeof(string));
+                dt.Columns.Add("Ngày mượn", typeof(DateTime));
+                dt.Columns.Add("Hạn trả", typeof(DateTime));
+                dt.Columns.Add("Trạng thái", typeof(string));
+                dt.Columns.Add("Còn lại", typeof(string));
+
                 if (result.Data != null && result.Data.Count > 0)
                 {
-                    var dt = new System.Data.DataTable();
-                    dt.Columns.Add("Mã yêu cầu", typeof(int));
-                    dt.Columns.Add("Mã sách", typeof(int));
-                    dt.Columns.Add("Tiêu đề", typeof(string));
-                    dt.Columns.Add("Tác giả", typeof(string));
-                    dt.Columns.Add("Danh mục", typeof(string));
-                    dt.Columns.Add("Ngày mượn", typeof(DateTime));
-                    dt.Columns.Add("Hạn trả", typeof(DateTime));
-                    dt.Columns.Add("Trạng thái", typeof(string));
-                    dt.Columns.Add("Còn lại", typeof(string));
-
                     foreach (var request in result.Data)
                     {
                         // Calculate days remaining and overdue status
@@ -319,25 +372,29 @@ namespace LibraryManagement
                         );
                     }
 
-                    grid.DataSource = dt;
-                    
-                    // Apply red highlighting for overdue books
-                    foreach (DataGridViewRow row in grid.Rows)
-                    {
-                        string status = row.Cells[8].Value?.ToString() ?? "";
-                        if (status.Contains("QUÁHẠN"))
-                        {
-                            row.DefaultCellStyle.BackColor = System.Drawing.Color.LightCoral;
-                            row.DefaultCellStyle.ForeColor = System.Drawing.Color.DarkRed;
-                        }
-                        else if (status.Contains("Sắp hết"))
-                        {
-                            row.DefaultCellStyle.BackColor = System.Drawing.Color.LightYellow;
-                            row.DefaultCellStyle.ForeColor = System.Drawing.Color.DarkOrange;
-                        }
-                    }
-                    
                     _logger.Log($"[LoadBorrowedBooks] Loaded {result.Data.Count} borrowed books for user {userId}");
+                }
+                else
+                {
+                    _logger.Log($"[LoadBorrowedBooks] No borrowed books found for user {userId}");
+                }
+
+                grid.DataSource = dt;
+                
+                // Apply red highlighting for overdue books
+                foreach (DataGridViewRow row in grid.Rows)
+                {
+                    string status = row.Cells[8].Value?.ToString() ?? "";
+                    if (status.Contains("QUÁHẠN"))
+                    {
+                        row.DefaultCellStyle.BackColor = System.Drawing.Color.LightCoral;
+                        row.DefaultCellStyle.ForeColor = System.Drawing.Color.DarkRed;
+                    }
+                    else if (status.Contains("Sắp hết"))
+                    {
+                        row.DefaultCellStyle.BackColor = System.Drawing.Color.LightYellow;
+                        row.DefaultCellStyle.ForeColor = System.Drawing.Color.DarkOrange;
+                    }
                 }
             }
             catch (Exception ex)
@@ -365,24 +422,29 @@ namespace LibraryManagement
                     return;
                 }
 
+                // Always create DataTable with proper columns, even if no data
+                var dt = new System.Data.DataTable();
+                dt.Columns.Add("Mã sách", typeof(int));
+                dt.Columns.Add("Tiêu đề", typeof(string));
+                dt.Columns.Add("Tác giả", typeof(string));
+                dt.Columns.Add("Danh mục", typeof(string));
+                dt.Columns.Add("Tổng số", typeof(int));
+                dt.Columns.Add("Còn lại", typeof(int));
+
                 if (result.Data != null && result.Data.Count > 0)
                 {
-                    var dt = new System.Data.DataTable();
-                    dt.Columns.Add("Mã sách", typeof(int));
-                    dt.Columns.Add("Tiêu đề", typeof(string));
-                    dt.Columns.Add("Tác giả", typeof(string));
-                    dt.Columns.Add("Danh mục", typeof(string));
-                    dt.Columns.Add("Tổng số", typeof(int));
-                    dt.Columns.Add("Còn lại", typeof(int));
-
                     foreach (var book in result.Data)
                     {
                         dt.Rows.Add(book.BookID, book.Title, book.Author, book.Category, book.TotalQuantity, book.AvailableQuantity);
                     }
-
-                    grid.DataSource = dt;
                     _logger.Log($"[LoadAllBooks] Loaded {result.Data.Count} books");
                 }
+                else
+                {
+                    _logger.Log("[LoadAllBooks] No books found");
+                }
+
+                grid.DataSource = dt;
             }
             catch (Exception ex)
             {
@@ -409,19 +471,20 @@ namespace LibraryManagement
                     return;
                 }
 
+                // Always create DataTable with proper columns, even if no data
+                var dt = new System.Data.DataTable();
+                dt.Columns.Add("Mã yêu cầu", typeof(int));
+                dt.Columns.Add("Tên người gửi", typeof(string));
+                dt.Columns.Add("Tiêu đề", typeof(string));
+                dt.Columns.Add("Tác giả", typeof(string));
+                dt.Columns.Add("Danh mục", typeof(string));
+                dt.Columns.Add("Loại yêu cầu", typeof(string));
+                dt.Columns.Add("Ngày yêu cầu", typeof(DateTime));
+                dt.Columns.Add("Trạng thái", typeof(string));
+                dt.Columns.Add("Số lượng yêu cầu", typeof(int));
+
                 if (result.Data != null && result.Data.Count > 0)
                 {
-                    var dt = new System.Data.DataTable();
-                    dt.Columns.Add("Mã yêu cầu", typeof(int));
-                    dt.Columns.Add("Tên người gửi", typeof(string));
-                    dt.Columns.Add("Tiêu đề", typeof(string));
-                    dt.Columns.Add("Tác giả", typeof(string));
-                    dt.Columns.Add("Danh mục", typeof(string));
-                    dt.Columns.Add("Loại yêu cầu", typeof(string));
-                    dt.Columns.Add("Ngày yêu cầu", typeof(DateTime));
-                    dt.Columns.Add("Trạng thái", typeof(string));
-                    dt.Columns.Add("Số lượng yêu cầu", typeof(int));
-
                     foreach (var request in result.Data)
                     {
                         dt.Rows.Add(
@@ -436,10 +499,14 @@ namespace LibraryManagement
                             request.RequestedQuantity ?? 1
                         );
                     }
-
-                    grid.DataSource = dt;
                     _logger.Log($"[LoadPendingRequests] Loaded {result.Data.Count} pending requests");
                 }
+                else
+                {
+                    _logger.Log("[LoadPendingRequests] No pending requests found");
+                }
+
+                grid.DataSource = dt;
             }
             catch (Exception ex)
             {
@@ -466,18 +533,19 @@ namespace LibraryManagement
                     return;
                 }
 
+                // Always create DataTable with proper columns, even if no data
+                var dt = new System.Data.DataTable();
+                dt.Columns.Add("Mã yêu cầu", typeof(int));
+                dt.Columns.Add("Tên người gửi", typeof(string));
+                dt.Columns.Add("Tiêu đề", typeof(string));
+                dt.Columns.Add("Tác giả", typeof(string));
+                dt.Columns.Add("Ngày mượn", typeof(DateTime));
+                dt.Columns.Add("Ngày hết hạn", typeof(DateTime));
+                dt.Columns.Add("Trạng thái", typeof(string));
+                dt.Columns.Add("Ngày còn lại", typeof(int));
+
                 if (result.Data != null && result.Data.Count > 0)
                 {
-                    var dt = new System.Data.DataTable();
-                    dt.Columns.Add("Mã yêu cầu", typeof(int));
-                    dt.Columns.Add("Tên người gửi", typeof(string));
-                    dt.Columns.Add("Tiêu đề", typeof(string));
-                    dt.Columns.Add("Tác giả", typeof(string));
-                    dt.Columns.Add("Ngày mượn", typeof(DateTime));
-                    dt.Columns.Add("Ngày hết hạn", typeof(DateTime));
-                    dt.Columns.Add("Trạng thái", typeof(string));
-                    dt.Columns.Add("Ngày còn lại", typeof(int));
-
                     foreach (var request in result.Data)
                     {
                         dt.Rows.Add(
@@ -491,10 +559,14 @@ namespace LibraryManagement
                             request.DaysRemaining ?? 0
                         );
                     }
-
-                    grid.DataSource = dt;
                     _logger.Log($"[LoadAllBorrowingBooks] Loaded {result.Data.Count} borrowing books");
                 }
+                else
+                {
+                    _logger.Log("[LoadAllBorrowingBooks] No borrowing books found");
+                }
+
+                grid.DataSource = dt;
             }
             catch (Exception ex)
             {
@@ -557,10 +629,15 @@ namespace LibraryManagement
                     }
                 }
 
+                grid.DataSource = dt;
+                
                 if (dt.Rows.Count > 0)
                 {
-                    grid.DataSource = dt;
                     _logger.Log($"[LoadRequestHistory] Loaded {dt.Rows.Count} history records");
+                }
+                else
+                {
+                    _logger.Log("[LoadRequestHistory] No history records found");
                 }
             }
             catch (Exception ex)
@@ -752,5 +829,380 @@ namespace LibraryManagement
                 _logger.LogError("[PopulateComboBoxFromGrid] Error populating ComboBox", ex);
             }
         }
+
+        /// <summary>
+        /// Show a dialog to input borrow quantity without using FormBorrowInput
+        /// </summary>
+        public static bool ShowQuantityDialog(string bookTitle, out int quantity)
+        {
+            quantity = 1;
+
+            using var form = new Form
+            {
+                Text = "Nhập số lượng mượn",
+                Size = new System.Drawing.Size(400, 180),
+                StartPosition = FormStartPosition.CenterParent,
+                FormBorderStyle = FormBorderStyle.FixedDialog,
+                MaximizeBox = false,
+                MinimizeBox = false
+            };
+
+            var lblBook = new Label
+            {
+                Text = $"Sách: {bookTitle}",
+                Left = 15,
+                Top = 15,
+                Width = 350,
+                Height = 20,
+                AutoSize = false
+            };
+
+            var lblQuantity = new Label
+            {
+                Text = "Số lượng:",
+                Left = 15,
+                Top = 50,
+                AutoSize = true
+            };
+
+            var numQuantity = new NumericUpDown
+            {
+                Value = 1,
+                Minimum = 1,
+                Maximum = 100,
+                Left = 100,
+                Top = 48,
+                Width = 100
+            };
+
+            var btnOk = new Button
+            {
+                Text = "OK",
+                Left = 150,
+                Top = 100,
+                Width = 75,
+                DialogResult = DialogResult.OK
+            };
+
+            var btnCancel = new Button
+            {
+                Text = "Hủy",
+                Left = 235,
+                Top = 100,
+                Width = 75,
+                DialogResult = DialogResult.Cancel
+            };
+
+            form.Controls.AddRange(new Control[] { lblBook, lblQuantity, numQuantity, btnOk, btnCancel });
+            form.AcceptButton = btnOk;
+            form.CancelButton = btnCancel;
+
+            if (form.ShowDialog() == DialogResult.OK)
+            {
+                quantity = (int)numQuantity.Value;
+                return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// Show a dialog to input borrow details: borrow date, return date, and quantity
+        /// Returns today's date for borrow date, allows setting return date with constraints
+        /// </summary>
+        public static bool ShowBorrowDialog(string bookTitle, out DateTime borrowDate, out DateTime returnDate, out int quantity)
+        {
+            borrowDate = DateTime.Now;
+            returnDate = DateTime.Now.AddDays(1);
+            quantity = 1;
+
+            using var form = new Form
+            {
+                Text = "Chi tiết mượn sách",
+                Size = new System.Drawing.Size(450, 300),
+                StartPosition = FormStartPosition.CenterParent,
+                FormBorderStyle = FormBorderStyle.FixedDialog,
+                MaximizeBox = false,
+                MinimizeBox = false
+            };
+
+            var lblBook = new Label
+            {
+                Text = $"Sách: {bookTitle}",
+                Left = 15,
+                Top = 15,
+                Width = 400,
+                Height = 20,
+                AutoSize = false
+            };
+
+            var lblBorrowDate = new Label
+            {
+                Text = "Ngày mượn:",
+                Left = 15,
+                Top = 50,
+                AutoSize = true
+            };
+
+            var dtpBorrowDate = new DateTimePicker
+            {
+                Value = DateTime.Now,
+                Format = DateTimePickerFormat.Custom,
+                CustomFormat = "dd/MM/yyyy",
+                Left = 150,
+                Top = 48,
+                Width = 250,
+                Enabled = false  // Make read-only - users cannot change borrow date
+            };
+
+            var lblReturnDate = new Label
+            {
+                Text = "Ngày trả:",
+                Left = 15,
+                Top = 90,
+                AutoSize = true
+            };
+
+            var dtpReturnDate = new DateTimePicker
+            {
+                Value = DateTime.Now.AddDays(1),
+                Format = DateTimePickerFormat.Custom,
+                CustomFormat = "dd/MM/yyyy",
+                Left = 150,
+                Top = 88,
+                Width = 250,
+                MinDate = DateTime.Now.AddDays(1),
+                MaxDate = DateTime.Now.AddDays(7)
+            };
+
+            var lblQuantity = new Label
+            {
+                Text = "Số lượng:",
+                Left = 15,
+                Top = 130,
+                AutoSize = true
+            };
+
+            var numQuantity = new NumericUpDown
+            {
+                Value = 1,
+                Minimum = 1,
+                Maximum = 100,
+                Left = 150,
+                Top = 128,
+                Width = 100
+            };
+
+            var btnOk = new Button
+            {
+                Text = "OK",
+                Left = 200,
+                Top = 180,
+                Width = 75,
+                DialogResult = DialogResult.OK
+            };
+
+            var btnCancel = new Button
+            {
+                Text = "Hủy",
+                Left = 285,
+                Top = 180,
+                Width = 75,
+                DialogResult = DialogResult.Cancel
+            };
+
+            form.Controls.AddRange(new Control[] { lblBook, lblBorrowDate, dtpBorrowDate, lblReturnDate, dtpReturnDate, lblQuantity, numQuantity, btnOk, btnCancel });
+            form.AcceptButton = btnOk;
+            form.CancelButton = btnCancel;
+
+            if (form.ShowDialog() == DialogResult.OK)
+            {
+                borrowDate = dtpBorrowDate.Value;
+                returnDate = dtpReturnDate.Value;
+                quantity = (int)numQuantity.Value;
+                return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// Check pending requests against available quantity and highlight unavailable books in red
+        /// Updates status column to "Không khả dụng" if requested quantity > available quantity
+        /// </summary>
+        public static void CheckAndHighlightUnavailableBooks(DataGridView dgvPendingRequests, DataGridView dgvBooks)
+        {
+            try
+            {
+                if (dgvPendingRequests.DataSource is not System.Data.DataTable dtRequests) return;
+                if (dgvBooks.DataSource is not System.Data.DataTable dtBooks) return;
+
+                foreach (DataGridViewRow row in dgvPendingRequests.Rows)
+                {
+                    if (row.Index < 0 || row.Index >= dtRequests.Rows.Count) continue;
+
+                    var dataRow = dtRequests.Rows[row.Index];
+                    
+                    // Get requested quantity and book ID
+                    int requestedQty = 0;
+                    int bookId = 0;
+                    
+                    if (int.TryParse(dataRow["Số lượng yêu cầu"]?.ToString() ?? "0", out int qty))
+                        requestedQty = qty;
+                    
+                    // Try to get book ID from the DataTable
+                    if (dataRow.Table.Columns.Contains("Mã sách") && int.TryParse(dataRow["Mã sách"]?.ToString() ?? "0", out int bId))
+                        bookId = bId;
+                    
+                    if (bookId == 0 || requestedQty == 0) continue;
+
+                    // Find corresponding book in books grid to get available quantity
+                    int availableQty = 0;
+                    foreach (DataRow bookRow in dtBooks.Rows)
+                    {
+                        if (int.TryParse(bookRow["Mã sách"]?.ToString() ?? "0", out int bid) && bid == bookId)
+                        {
+                            if (int.TryParse(bookRow["Còn lại"]?.ToString() ?? "0", out int av))
+                            {
+                                availableQty = av;
+                            }
+                            break;
+                        }
+                    }
+
+                    // If requested > available, mark as unavailable
+                    if (requestedQty > availableQty)
+                    {
+                        row.DefaultCellStyle.BackColor = System.Drawing.Color.LightCoral;
+                        row.DefaultCellStyle.ForeColor = System.Drawing.Color.DarkRed;
+                        row.DefaultCellStyle.Font = new System.Drawing.Font(row.DefaultCellStyle.Font ?? new System.Drawing.Font("Arial", 10), System.Drawing.FontStyle.Bold);
+                        
+                        // Update status column if it exists
+                        if (dgvPendingRequests.Columns.Contains("Trạng thái"))
+                        {
+                            row.Cells["Trạng thái"].Value = "Không khả dụng";
+                        }
+                        else if (dgvPendingRequests.Columns.Contains("Status"))
+                        {
+                            row.Cells["Status"].Value = "Không khả dụng";
+                        }
+                        
+                        _logger.Log($"[CheckAndHighlightUnavailableBooks] Book ID {bookId} marked unavailable - Requested: {requestedQty}, Available: {availableQty}");
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("[CheckAndHighlightUnavailableBooks] Error checking availability", ex);
+            }
+        }
+
+        /// <summary>
+        /// Asynchronously populate book details by fetching from API (ensures proper alignment)
+        /// </summary>
+        public static async Task PopulateBookDetailFromApiAsync(int bookId, TextBox txtBookId, TextBox txtTitle,
+            TextBox txtAuthor, TextBox txtCategory, TextBox? txtBorrowDate = null, TextBox? txtReturnDate = null, TextBox? txtStatus = null)
+        {
+            try
+            {
+                var result = await _apiClient.GetBooksAsync(onlyAvailable: false);
+                
+                if (!result.Success || result.Data == null)
+                {
+                    MessageBox.Show($"Lỗi tải thông tin sách:\n{result.Message}", "Lỗi",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                // Find the book by ID
+                var book = result.Data.FirstOrDefault(b => b.BookID == bookId);
+                if (book == null)
+                {
+                    MessageBox.Show($"Không tìm thấy sách với ID {bookId}", "Lỗi",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                // Populate detail fields with fresh API data
+                txtBookId.Text = book.BookID.ToString();
+                txtTitle.Text = book.Title ?? "";
+                txtAuthor.Text = book.Author ?? "";
+                txtCategory.Text = book.Category ?? "";
+                
+                _logger.Log($"[PopulateBookDetailFromApiAsync] Populated details for book {bookId}");
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("[PopulateBookDetailFromApiAsync] Error populating book details", ex);
+            }
+        }
+
+        /// <summary>
+        /// Asynchronously populate request details by fetching from API (ensures proper alignment)
+        /// Includes fetching the sender's role from user data
+        /// </summary>
+        public static async Task PopulateRequestDetailFromApiAsync(int requestId, TextBox txtRequestId, TextBox txtSenderName,
+            TextBox txtBookTitle, TextBox txtAuthor, TextBox txtCategory, TextBox txtRequestType, TextBox txtRequestDate, TextBox txtQuantity, TextBox txtSenderRole = null)
+        {
+            try
+            {
+                var result = await _apiClient.GetPendingRequestsAsync();
+
+                if (!result.Success || result.Data == null)
+                {
+                    MessageBox.Show($"Lỗi tải thông tin yêu cầu:\n{result.Message}", "Lỗi",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                // Find the request by ID
+                var request = result.Data.FirstOrDefault(r => r.RequestID == requestId);
+                if (request == null)
+                {
+                    MessageBox.Show($"Không tìm thấy yêu cầu với ID {requestId}", "Lỗi",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                // Populate detail fields with fresh API data (properly aligned)
+                txtRequestId.Text = request.RequestID.ToString();
+                txtSenderName.Text = request.SenderName ?? "";
+                txtBookTitle.Text = request.BookTitle ?? "";
+                txtAuthor.Text = request.BookAuthor ?? "";
+                txtCategory.Text = request.BookCategory ?? "";
+                txtRequestType.Text = request.RequestType ?? "";
+                txtRequestDate.Text = request.RequestDate.ToString("dd/MM/yyyy") ?? "";
+                txtQuantity.Text = (request.RequestedQuantity ?? 1).ToString();
+
+                // Fetch sender's role if txtSenderRole is provided
+                if (txtSenderRole != null && request.SenderID > 0)
+                {
+                    try
+                    {
+                        var userResult = await _apiClient.GetUserByIdAsync(request.SenderID);
+                        if (userResult.Success && userResult.Data != null)
+                        {
+                            txtSenderRole.Text = userResult.Data.RoleName ?? "";
+                        }
+                        else
+                        {
+                            txtSenderRole.Text = "";
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        _logger.LogError("[PopulateRequestDetailFromApiAsync] Error fetching sender role", ex);
+                        txtSenderRole.Text = "";
+                    }
+                }
+
+                _logger.Log($"[PopulateRequestDetailFromApiAsync] Populated details for request {requestId}");
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("[PopulateRequestDetailFromApiAsync] Error populating request details", ex);
+            }
+        }
     }
 }
+
