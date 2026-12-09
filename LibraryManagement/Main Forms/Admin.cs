@@ -256,14 +256,14 @@ namespace LibraryManagement.Main_Forms
                 return;
             }
 
-            var confirm = MessageBox.Show($"Đặt lại mật khẩu cho '{username}' thành 'REMOVED'?", "Xác nhận",
+            var confirm = MessageBox.Show($"Đặt lại mật khẩu cho '{username}' thành '123456'?", "Xác nhận",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (confirm != DialogResult.Yes) return;
 
             try
             {
                 var apiClient = new ApiClient();
-                var result = await apiClient.ResetUserPasswordAsync(userId, "REMOVED");
+                var result = await apiClient.ResetUserPasswordAsync(userId, "123456");
 
                 if (!result.Success)
                 {
@@ -272,7 +272,7 @@ namespace LibraryManagement.Main_Forms
                     return;
                 }
 
-                MessageBox.Show($"Đã đặt lại mật khẩu cho '{username}' thành 'REMOVED'.", "Thành công",
+                MessageBox.Show($"Đã đặt lại mật khẩu cho '{username}' thành '123456'.", "Thành công",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)

@@ -361,3 +361,14 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Project-specific generated / local-only files
+bin/
+obj/
+publish/
+PubTmp/
+.vs/
+*.user
+*.pubxml.user
+*.bak*
+a.out

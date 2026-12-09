@@ -78,7 +78,7 @@ namespace LibraryManagement
         {
             // 1. Get form values
             string username = usernametb.Text.Trim();
-            string password = REMOVED;
+            string password = passtb.Text;
             string confirmPassword = passtbagain.Text;
             string email = emailtb.Text.Trim();
             string? phone = null; // Phone is optional

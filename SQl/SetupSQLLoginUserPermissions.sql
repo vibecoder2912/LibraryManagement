@@ -4,7 +4,7 @@
 
 -- IMPORTANT: Replace these values with your actual credentials
 DECLARE @LoginName NVARCHAR(128) = N'library_api_user';
-DECLARE @Password NVARCHAR(128) = N'REMOVED'; -- Change this!
+DECLARE @Password NVARCHAR(128) = N'YourSecurePassword123!@#'; -- Change this!
 DECLARE @DatabaseName NVARCHAR(128) = N'LibraryMngt';
 
 -- Part 1: Create Login (Server level)
@@ -84,4 +84,4 @@ PRINT N'';
 PRINT N'Setup completed!';
 PRINT N'';
 PRINT N'Update your connection string to:';
-PRINT N'Server=tcp:library-mgmt-sql.database.windows.net,1433;Initial Catalog=LibraryMngt;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;User Id=' + @LoginName + N';Password=REMOVED;';
+PRINT N'Server=tcp:library-mgmt-sql.database.windows.net,1433;Initial Catalog=LibraryMngt;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;User Id=' + @LoginName + N';Password=<your-password>;';

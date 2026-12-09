@@ -29,10 +29,10 @@ Authentication="Active Directory Default"
 1. Run `SetupSQLLoginUserPermissions.sql` as Server Admin
 2. Update these values in the script:
    - `@LoginName = 'library_api_user'` (SQL login name)
-   - `@Password = 'REMOVED (Strong password)
+   - `@Password = <your-strong-password> (Strong password)
 3. Update `appsettings.Production.json` connection string:
 ```json
-"DefaultConnection": "Server=tcp:library-mgmt-sql.database.windows.net,1433;Initial Catalog=LibraryMngt;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;User Id=library_api_user;Password=REMOVED;"
+"DefaultConnection": "Server=tcp:library-mgmt-sql.database.windows.net,1433;Initial Catalog=LibraryMngt;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;User Id=library_api_user;Password=<your-password>;"
 ```
 
 ## What These Scripts Do

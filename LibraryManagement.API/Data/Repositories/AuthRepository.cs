@@ -207,7 +207,7 @@ public class AuthRepository
             var account = new Account
             {
                 Username = username,
-                PasswordHash = REMOVED
+                PasswordHash = hashedPassword,
                 RoleID = role.RoleID,
                 Status = "Active",
                 CreatedDate = DateTime.UtcNow

@@ -50,8 +50,8 @@ public static class HashExistingPasswords
             string hashed = BCrypt.Net.BCrypt.HashPassword(password);
 
             using var updateCmd = new SqlCommand(
-                "UPDATE [Tài khoản] SET [Mật khẩu băm] = REMOVED WHERE [Tên đăng nhập] = @Username", conn);
-            updateCmd.Parameters.AddWithValue("REMOVED", hashed);
+                "UPDATE [Tài khoản] SET [Mật khẩu băm] = @Hash WHERE [Tên đăng nhập] = @Username", conn);
+            updateCmd.Parameters.AddWithValue("@Hash", hashed);
             updateCmd.Parameters.AddWithValue("@Username", username);
             updateCmd.ExecuteNonQuery();
 

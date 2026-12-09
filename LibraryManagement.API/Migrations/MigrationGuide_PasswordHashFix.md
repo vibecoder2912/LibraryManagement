@@ -149,10 +149,10 @@ Content-Type: application/json
 
 {
   "username": "testuser",
-  "password": "REMOVED",
+  "password": "TestPassword123",
   "fullName": "Test User",
   "email": "test@example.com",
-  "phone": "REMOVED789",
+  "phone": "123456789",
   "roleName": "Student"
 }
 ```
@@ -181,7 +181,7 @@ Content-Type: application/json
 
 {
   "username": "testuser",
-  "password": "REMOVED"
+  "password": "TestPassword123"
 }
 ```
 
@@ -207,7 +207,7 @@ Content-Type: application/json
 
 {
   "username": "testuser",
-  "password": "REMOVED"
+  "password": "WrongPassword"
 }
 ```
 
@@ -227,7 +227,7 @@ Expected response (HTTP 401):
 ```bash
 az keyvault secret set --vault-name your-keyvault \
   --name "SQLAZURE-CONNECTIONSTRING" \
-  --value "Server=tcp:yourserver.database.windows.net,1433;Initial Catalog=LibraryManagement;Persist Security Info=False;User ID=sqladmin;Password=REMOVED;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;"
+  --value "Server=tcp:yourserver.database.windows.net,1433;Initial Catalog=LibraryManagement;Persist Security Info=False;User ID=sqladmin;Password=YourPassword;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;"
 ```
 
 ### 2. Configure App Service

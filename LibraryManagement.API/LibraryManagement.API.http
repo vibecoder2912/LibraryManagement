@@ -7,7 +7,7 @@ Content-Type: application/json
 
 {
   "email": "student@example.com",
-  "password": "REMOVED"
+  "password": "password123"
 }
 
 ###
@@ -18,9 +18,9 @@ Content-Type: application/json
 
 {
   "email": "newuser@example.com",
-  "password": "REMOVED",
+  "password": "password123",
   "fullName": "New User",
-  "phone": "0REMOVED789",
+  "phone": "0123456789",
   "address": "123 Main St",
   "role": "Student"
 }

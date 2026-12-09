@@ -1,7 +1,7 @@
 """Password to bcrypt hash helper.
 
 Usage:
-  python hashpassword.py --password REMOVED
+  python hashpassword.py --password <your-password>
   python hashpassword.py
 
 Requires: pip install bcrypt

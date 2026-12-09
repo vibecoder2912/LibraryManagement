@@ -61,7 +61,7 @@ namespace LibraryManagement
         private async void Loginbtn_Click(object sender, EventArgs e)
         {
             string username = usernametb.Text.Trim();
-            string password = REMOVED;
+            string password = passtb.Text;
 
             // --- Validate input ---
             if (string.IsNullOrWhiteSpace(username))

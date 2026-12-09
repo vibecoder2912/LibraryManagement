@@ -12,18 +12,13 @@ WHERE [Tên vai trò] IN (N'Admin', N'Librarian');
 -- ---------------------------------------------------------------------------
 -- Step 2: Generate password hashes (outside of SQL, do this in app code or console)
 -- ---------------------------------------------------------------------------
--- You need Bcrypt password hashes for the passwords:
--- admin / REMOVED
--- thuthu / REMOVED
---
--- Example using C# and BCrypt.Net:
--- var hashAdmin = BCrypt.Net.BCrypt.HashPassword("REMOVED");
--- var hashLibrarian = BCrypt.Net.BCrypt.HashPassword("REMOVED");
---
--- Replace the placeholder values below with the real hash strings.
+-- Choose strong passwords for the seed accounts and generate a BCrypt hash for each.
+-- Use tools/hashpassword.cs (BCrypt.Net): pass the password as an argument or paste it
+-- at the prompt, then copy the printed hash below.
+-- Do not commit real plaintext passwords or their generated hashes.
 
-DECLARE @AdminHash NVARCHAR(MAX) = N'REMOVED';
-DECLARE @LibrarianHash NVARCHAR(MAX) = N'REMOVED';
+DECLARE @AdminHash NVARCHAR(MAX) = N'<PASTE_BCRYPT_HASH_FOR_ADMIN>';
+DECLARE @LibrarianHash NVARCHAR(MAX) = N'<PASTE_BCRYPT_HASH_FOR_LIBRARIAN>';
 
 -- ---------------------------------------------------------------------------
 -- Step 3: Find role IDs

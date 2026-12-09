@@ -32,7 +32,7 @@ namespace LibraryManagement
 
         private void Verifybtn_Click(object? sender, EventArgs e)
         {
-            string newPassword = newREMOVED;
+            string newPassword = newpasstb.Text;
             string confirmPassword = newpassconfirmtb.Text;
 
             // ── Validation ──────────────────────────────────────────

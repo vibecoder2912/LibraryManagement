@@ -61,12 +61,15 @@ builder.Services.AddScoped<RequestRepository>();
 builder.Services.AddScoped<ApprovalRepository>();
 builder.Services.AddScoped<AdminRepository>();
 
-// Add JWT Authentication
+// Add JWT Authentication. The key comes from configuration: the Jwt__SecretKey
+// environment variable, appsettings*.json, or dotnet user-secrets in Development.
 var jwtOptions = builder.Configuration.GetSection("Jwt");
-var secretKey = jwtOptions["SecretKey"];
-if (string.IsNullOrEmpty(secretKey))
+var secretKey = builder.Configuration["Jwt:SecretKey"];
+if (string.IsNullOrWhiteSpace(secretKey))
 {
-    throw new InvalidOperationException("JWT secret key not configured. Check appsettings.json Jwt:SecretKey");
+    throw new InvalidOperationException(
+        "JWT signing key is not configured. Set the Jwt__SecretKey environment variable, " +
+        "or use 'dotnet user-secrets set \"Jwt:SecretKey\" <key>' in Development.");
 }
 
 var key = Encoding.ASCII.GetBytes(secretKey);
